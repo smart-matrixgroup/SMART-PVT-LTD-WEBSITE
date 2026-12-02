@@ -48,6 +48,7 @@ const kbFeatures = [
         <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="/blog">Blog</a></li>
       </ul>
     </nav>
     <div class="nav-end">
@@ -105,9 +106,11 @@ const kbFeatures = [
           <div class="stage-ring" aria-hidden="true"></div>
           <div class="head-wrap" aria-hidden="true">
             <div class="head-glow"></div>
-            <img class="head" src="/img/head-880.webp"
-              srcset="/img/head-440.webp 440w, /img/head-880.webp 880w" sizes="440px"
-              width="440" height="440" alt="" fetchpriority="high" decoding="async" />
+            <picture>
+              <source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+              <img class="head" src="/img/head-400.webp" srcset="/img/head-400.webp 400w, /img/head-800.webp 800w"
+                sizes="400px" width="400" height="400" alt="" fetchpriority="high" decoding="async" />
+            </picture>
             <span class="core-pulse"></span>
             <span class="core-pulse d2"></span>
           </div>
@@ -417,13 +420,10 @@ const kbFeatures = [
             <h3 class="h4">SMART on Google</h3>
             <p>Read reviews, see photos and get directions to our Trincomalee office. Worked with us? A short review helps other businesses find us.</p>
           </div>
-          {c.googleReviewUrl ? (
-            <a class="btn btn-dark" href={c.googleReviewUrl} target="_blank" rel="noopener">Open our Google profile</a>
-          ) : isDev ? (
-            <span class="dev-flag">Add googleReviewUrl in src/data/site.ts</span>
-          ) : (
-            <a class="btn btn-dark" href={waLink('Hi SMART, I would like to share feedback.')} target="_blank" rel="noopener">Share feedback</a>
-          )}
+          <div class="g-actions">
+            <a class="btn btn-ghost-d btn-sm" href={c.googleProfileUrl} target="_blank" rel="noopener">See our Google profile</a>
+            <a class="btn btn-primary btn-sm" href={c.googleReviewUrl} target="_blank" rel="noopener"><Icon name="star" size={18} stroke={2} /> Write a review</a>
+          </div>
         </div>
       </div>
     </section>
@@ -506,7 +506,7 @@ const kbFeatures = [
       </div>
       <div>
         <h4>Services</h4>
-        <ul>{services.slice(0, 5).map((s) => <li><button type="button" data-service={s.id}>{s.name}</button></li>)}</ul>
+        <ul>{services.map((s) => <li><a href={`/services/${s.id}`}>{s.name}</a></li>)}</ul>
       </div>
       <div>
         <h4>Company</h4>
@@ -514,6 +514,8 @@ const kbFeatures = [
           <li><a href="#about">About</a></li>
           <li><a href="#work">Our work</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="/software-company-trincomalee">Software company in Trincomalee</a></li>
+          <li><a href="/blog">Blog and guides</a></li>
         </ul>
       </div>
       <div>
@@ -574,7 +576,7 @@ const kbFeatures = [
           <p class="price"><Price vAttrs={{ "data-d": "price" }} /></p>
           <p class="price-note" data-d="note"></p>
         </div>
-        <a class="btn btn-primary" data-d="cta" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Ask about this</a>
+        <span class="dlg-acts"><a class="btn btn-ghost" data-d="more" href="/services">Full details</a><a class="btn btn-primary" data-d="cta" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Ask about this</a></span>
       </div>
     </div>
   </dialog>

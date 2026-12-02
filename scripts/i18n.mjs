@@ -6,7 +6,7 @@
 //
 // Dictionaries are src/i18n/ta.json and si.json: { "English text": "translation" }.
 // Text with no entry stays in English.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { SITE, LANGS, collect, loadDict, translateHtml } from './i18n-core.mjs';
 
 // Static output lives in dist/, or dist/client/ if a server adapter is ever added.
@@ -33,10 +33,17 @@ if (process.argv.includes('--extract')) {
   const today = new Date().toISOString().slice(0, 10);
   const alt = ['en', 'ta', 'si'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l === 'en' ? '/' : '/' + l}"/>`).join('')
     + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
-  const pages = [
-    [`${SITE}/`, '1.0', alt], [`${SITE}/ta`, '0.9', alt], [`${SITE}/si`, '0.9', alt],
-    [`${SITE}/privacy-policy`, '0.3', ''], [`${SITE}/terms`, '0.3', ''],
-  ];
+  const pages = [[`${SITE}/`, '1.0', alt], [`${SITE}/ta`, '0.9', alt], [`${SITE}/si`, '0.9', alt]];
+  // every other built page (services, location, blog, legal)
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? (['_astro', 'img', 'fonts', 'docs'].includes(e.name) ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]);
+  for (const f of walk(DIST)) {
+    if (!f.endsWith('.html')) continue;
+    const rel = f.slice(DIST.length).replace(/\.html$/, '').replace(/\/index$/, '');
+    if (['/index', '/ta', '/si', '/404', ''].includes(rel) || rel.startsWith('/google')) continue;
+    const pr = rel.startsWith('/services') || rel === '/software-company-trincomalee' ? '0.8' : rel.startsWith('/blog') ? '0.7' : '0.3';
+    pages.push([`${SITE}${rel}`, pr, '']);
+  }
   writeFileSync(`${DIST}/sitemap-0.xml`, '<?xml version="1.0" encoding="UTF-8"?>'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
     + pages.map(([u, p, a]) => `<url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority>${a}</url>`).join('')

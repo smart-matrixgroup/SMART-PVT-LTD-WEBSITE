@@ -1,0 +1,53 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { services, projects, company, directionsUrl } from '../data/site';
+import { locationSeo } from '../data/seo-pages';
+const c = company.contact;
+const live = projects.filter((p) => p.url && !p.phone);
+---
+<Page title={locationSeo.title} description={locationSeo.description} path="/software-company-trincomalee" h1={locationSeo.h1}
+  kicker="SMART [PVT] LTD" lede="A registered software and IT company with an office in Trincomalee, building websites, apps and business systems for the Eastern Province and the whole of Sri Lanka."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Software company in Trincomalee' }]} art="/img/head-400.webp">
+  <div class="pg-wrap">
+    <div class="pg-grid-2">
+      <div class="pg-card">
+        <h2>A local team you can visit</h2>
+        <p>Many businesses in Trincomalee have worked with developers they never met, and struggled to get changes made after launch. SMART is different: we are right here at {c.address}, {c.city} {c.postalCode}. You can walk in, call us on {c.phoneDisplay} or message us on WhatsApp.</p>
+        <p>We are a registered private limited company (Reg. No. {company.registration.number}), incorporated in {company.registration.incorporated.split(' ').slice(-1)}.</p>
+        <p><a href={directionsUrl} target="_blank" rel="noopener">Get directions to our office</a></p>
+      </div>
+      <div class="pg-card">
+        <h2>Our services</h2>
+        <ul class="pg-ticks">
+          {services.map((s) => <li><Icon name="check" size={18} stroke={2.4} /><span><a href={`/services/${s.id}`}>{s.name}</a>: {s.short}</span></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <section class="pg-section">
+      <h2>Websites and software made in Trincomalee</h2>
+      <p>Businesses in Trincomalee, Kinniya, Mutur, Nilaveli and Kantale come to us for professional websites, restaurant ordering systems, shop billing with our KadaBook app, WhatsApp automation and custom point-of-sale systems. We also work with clients in Batticaloa, Colombo, Jaffna and abroad over WhatsApp and video calls.</p>
+      <p>Every project starts with a free conversation. We agree one clear price within a published range, show you progress as we go, and stay on WhatsApp for support after launch.</p>
+      <div class="pg-chips">{locationSeo.areas.map((a) => <span class="pg-chip">{a}</span>)}</div>
+    </section>
+
+    <section class="pg-section">
+      <h2>Work you can open today</h2>
+      <div class="pg-grid-2">
+        {live.map((p) => (
+          <a class="pg-card" href={p.url} target="_blank" rel="noopener" style="text-decoration:none">
+            <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" style="width:100%;height:auto;border-radius:14px;margin-bottom:14px" />
+            <h3>{p.name}</h3>
+            <p style="margin:0">{p.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <h2>Opening hours</h2>
+      <ul class="pg-ticks">{c.hours.map((h) => <li><Icon name="clock" size={18} stroke={2} />{h.days}: {h.time}</li>)}</ul>
+    </section>
+  </div>
+</Page>

@@ -57,15 +57,15 @@ const reg = company.registration;
     <section class="m-tab is-active" data-tab="home" aria-label="Home">
       <div class="m-hero">
         <div class="m-hero-bg" aria-hidden="true"></div>
-        <img class="m-word" src="/img/wordmark-dark.webp" width="620" height="332" alt="SMART [PVT] LTD" />
+        <picture><source media="(min-width: 861px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img class="m-word" src="/img/wordmark-dark.webp" width="620" height="332" alt="SMART [PVT] LTD" /></picture>
         <div class="m-orbit-stage">
           <div class="m-halo" aria-hidden="true"></div>
-          <img class="m-head" src="/img/head-440.webp" width="440" height="440" alt="" fetchpriority="high" decoding="async" />
+          <picture><source media="(min-width: 861px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img class="m-head" src="/img/head-400.webp" width="400" height="400" alt="" fetchpriority="high" decoding="async" /></picture>
           <span class="m-core" aria-hidden="true"></span>
           <div class="m-orbit" aria-label="Services">
             {orbit.map((s, i) => (
               <button type="button" class="m-orb" style={`--i:${i};--n:${orbit.length}`} data-service={s.id} aria-label={s.name}>
-                <span class="ico orb"><img src={s.logo} width="40" height="40" alt="" /></span>
+                <span class="ico orb"><img src={s.logo} width="40" height="40" alt="" loading="lazy" /></span>
               </button>
             ))}
           </div>
@@ -365,15 +365,18 @@ const reg = company.registration;
 
       <ul class="m-group">
         <li>
-          {c.googleReviewUrl ? (
-            <a class="m-cell m-cell-btn" href={c.googleReviewUrl} target="_blank" rel="noopener">
-              <span class="t3d tone-amber" style="--s:34px"><Icon name="star" size={17} stroke={2} /></span>
-              <span class="m-cell-main"><b>SMART on Google</b><small>Reviews, photos and directions</small></span>
-              <Icon name="chev" size={16} stroke={2.4} class="m-chev" />
-            </a>
-          ) : isDev ? (
-            <span class="m-cell"><span class="dev-flag">Add googleReviewUrl in src/data/site.ts</span></span>
-          ) : null}
+          <a class="m-cell m-cell-btn" href={c.googleReviewUrl} target="_blank" rel="noopener">
+            <span class="t3d tone-amber" style="--s:34px"><Icon name="star" size={17} stroke={2} /></span>
+            <span class="m-cell-main"><b>Write a Google review</b><small>Worked with us? It takes one minute</small></span>
+            <Icon name="chev" size={16} stroke={2.4} class="m-chev" />
+          </a>
+        </li>
+        <li>
+          <a class="m-cell m-cell-btn" href={c.googleProfileUrl} target="_blank" rel="noopener">
+            <span class="t3d tone-blue" style="--s:34px"><Icon name="pin" size={17} stroke={2} /></span>
+            <span class="m-cell-main"><b>SMART on Google</b><small>Reviews, photos and directions</small></span>
+            <Icon name="chev" size={16} stroke={2.4} class="m-chev" />
+          </a>
         </li>
       </ul>
     </section>
@@ -408,7 +411,7 @@ const reg = company.registration;
       <a class="m-map m-rv" href={directionsUrl} target="_blank" rel="noopener" aria-label="Get directions to SMART on Google Maps">
         <iframe title="SMART office on the map" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"
           src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`}></iframe>
-        <span class="m-map-pin" aria-hidden="true"><img src="/img/head-180.webp" width="36" height="36" alt="" /></span>
+        <span class="m-map-pin" aria-hidden="true"><img src="/img/head-180.webp" width="36" height="36" alt="" loading="lazy" /></span>
         <span class="m-map-bar"><span class="t3d tone-orange" style="--s:36px"><Icon name="navigate" size={18} stroke={2} /></span><span><b>Get directions</b><small>Opens Google Maps from your location</small></span><Icon name="chev" size={18} stroke={2.4} /></span>
       </a>
 
@@ -429,6 +432,7 @@ const reg = company.registration;
       </div>
 
       <ul class="m-group">
+        <li><a class="m-cell m-cell-btn" href="/blog"><span class="t3d tone-indigo" style="--s:34px"><Icon name="book" size={17} stroke={2} /></span><span class="m-cell-main"><b>Guides and blog</b><small>Website prices, apps and more</small></span><Icon name="chev" size={16} stroke={2.4} class="m-chev" /></a></li>
         <li><a class="m-cell m-cell-btn" href="/privacy-policy"><span class="t3d tone-green" style="--s:34px"><Icon name="shield" size={17} stroke={2} /></span><span class="m-cell-main"><b>Privacy Policy</b></span><Icon name="chev" size={16} stroke={2.4} class="m-chev" /></a></li>
         <li><a class="m-cell m-cell-btn" href="/terms"><span class="t3d tone-slate" style="--s:34px"><Icon name="book" size={17} stroke={2} /></span><span class="m-cell-main"><b>Terms and Conditions</b></span><Icon name="chev" size={16} stroke={2.4} class="m-chev" /></a></li>
       </ul>
@@ -482,6 +486,7 @@ const reg = company.registration;
         <p class="m-sheet-p" data-s="forWho"></p>
         <h3 class="m-group-h">The problem it solves</h3>
         <p class="m-sheet-p" data-s="problem"></p>
+        <a class="m-sheet-more" data-s="more" href="/services">See full details and FAQ <Icon name="chev" size={15} stroke={2.6} /></a>
       </div>
       <div class="m-sheet-cta">
         <a class="m-btn m-btn-fill wide" data-s="cta" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} stroke={1.9} />Ask about this on WhatsApp</a>

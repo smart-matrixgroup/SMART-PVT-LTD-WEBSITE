@@ -13,7 +13,7 @@ interface Props {
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 const ogImage = `${SITE_URL}/og-image.jpg`;
-const sameAs = Object.values(company.social).filter(Boolean);
+const sameAs = [...Object.values(company.social), company.contact.googleProfileUrl].filter(Boolean);
 
 
 const org = {
@@ -129,8 +129,9 @@ const graph = [org, website, ...jsonLd];
 
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
     <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
-    <link rel="preload" as="image" href="/img/head-440.webp" type="image/webp" fetchpriority="high"
-      imagesrcset="/img/head-440.webp 440w, /img/head-880.webp 880w" imagesizes="(max-width: 860px) 240px, 520px" />
+    {path === '/' && <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 861px)"
+      href="/img/head-400.webp" imagesrcset="/img/head-400.webp 400w, /img/head-800.webp 800w" imagesizes="400px" />}
+    {path === '/' && <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 860px)" href="/img/head-400.webp" />}
 
     {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
     {an.gtmContainerId && (

@@ -247,10 +247,11 @@
 .ready .stage-ring { opacity: 1; scale: 1; }
 .head-wrap {
   position: absolute; inset: 15%; z-index: 10;
-  opacity: 0; scale: 0.86; filter: blur(16px);
-  transition: opacity 1.4s var(--ease-out), scale 1.6s var(--ease-out), filter 1.4s var(--ease-out);
+  opacity: 0.01; scale: 0.94;
+  transition: opacity 0.6s var(--ease-out), scale 0.9s var(--ease-out);
 }
-.ready .head-wrap { opacity: 1; scale: 1; filter: none; }
+.ready .head-wrap { opacity: 1; scale: 1; }
+.head-wrap picture { display: contents; }
 .head { width: 100%; height: 100%; object-fit: contain; animation: float 7s ease-in-out infinite; filter: drop-shadow(0 30px 60px rgba(4,8,23,0.6)); }
 @keyframes float { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
 .head-glow {
@@ -931,3 +932,7 @@
 
 /* footer social icons: room above (beats ".foot ul { margin: 0 }") */
 .foot ul.foot-social { margin-top: 26px; }
+
+.g-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+.dlg-acts { display: flex; gap: 10px; flex-wrap: wrap; }

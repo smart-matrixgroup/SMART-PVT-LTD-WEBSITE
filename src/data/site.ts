@@ -59,9 +59,11 @@ export const company = {
       { days: 'Sunday', time: 'WhatsApp only' },
     ],
     // Google Business Profile (reviews, directions, photos).
-    googleProfileUrl: 'https://share.google/J00mA7hLxUJEKLkek',
-    googleReviewUrl: 'https://share.google/J00mA7hLxUJEKLkek',
-    googleMapsUrl: 'https://share.google/J00mA7hLxUJEKLkek',
+    // Verified Google Business Profile (December 2026).
+    googleProfileUrl: 'https://share.google/iVvoUU4RrAvcCpmGm',
+    // Opens the "write a review" box directly.
+    googleReviewUrl: 'https://g.page/r/CcY0KwgmfBEtEBI/review',
+    googleMapsUrl: 'https://share.google/iVvoUU4RrAvcCpmGm',
   },
   /** Search engine ownership checks. Paste only the code from the verification meta tag. */
   seo: {

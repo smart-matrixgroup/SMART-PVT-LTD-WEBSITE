@@ -166,6 +166,7 @@ export function initMobile() {
       .join('');
     q('includes').querySelectorAll('span').forEach((sp, i) => (sp.textContent = s.includes[i]));
     (q('cta') as HTMLAnchorElement).href = waLink(ui('waAsk', { x: s.name }));
+    (q('more') as HTMLAnchorElement).href = `/services/${s.id}`;
     scroller.scrollTop = 0;
     sheet.style.removeProperty('--drag');
     wrap.hidden = false;

@@ -1,0 +1,22 @@
+---
+import Page from '../../layouts/Page.astro';
+const posts = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('./*.md', { eager: true }))
+  .sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date));
+---
+<Page title="Blog: Websites, Apps and Software Guides for Sri Lankan Businesses | SMART"
+  description="Practical guides from SMART in Trincomalee: website prices in Sri Lanka, restaurant ordering, shop billing apps, WhatsApp automation and choosing a software company."
+  path="/blog" h1="Guides for Sri Lankan businesses" kicker="SMART blog"
+  lede="Plain answers to the questions business owners ask us every week about websites, apps and software."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog' }]}>
+  <div class="pg-wrap">
+    <div class="pg-grid-2">
+      {posts.map((p) => (
+        <a class="pg-card" href={p.url} style="text-decoration:none;display:block">
+          <p class="pg-meta" style="margin-bottom:8px">{new Date(p.frontmatter.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <h2 style="font-size:22px">{p.frontmatter.title}</h2>
+          <p style="margin:0">{p.frontmatter.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Page>

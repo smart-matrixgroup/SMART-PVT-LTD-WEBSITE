@@ -1,0 +1,199 @@
+---
+// Layout for content pages: service pages, the location page and the blog.
+// One responsive design (phones and laptops), same brand as the home page.
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import Social from '../components/Social.astro';
+import { company, services, waLink, SITE_URL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  h1: string;
+  kicker?: string;
+  lede?: string;
+  crumbs: { name: string; href?: string }[];
+  jsonLd?: Record<string, unknown>[];
+  art?: string;
+  waText?: string;
+}
+const { title, description, path, h1, kicker, lede, crumbs, jsonLd = [], art, waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
+const c = company.contact;
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((cr, i) => ({ '@type': 'ListItem', position: i + 1, name: cr.name, item: `${SITE_URL}${cr.href ?? path}` })),
+};
+const year = new Date().getFullYear();
+---
+<Base title={title} description={description} path={path} jsonLd={[breadcrumbLd, ...jsonLd]}>
+  <div class="pg">
+    <header class="pg-nav">
+      <a href="/" class="pg-brand" aria-label="SMART home">
+        <img src="/img/head-180.webp" width="38" height="38" alt="" />
+        <img src="/img/wordmark-dark.webp" width="104" height="56" alt="SMART [PVT] LTD" class="pg-word" />
+      </a>
+      <nav aria-label="Main" class="pg-links">
+        <a href="/#services">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/blog">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="pg-cta" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> <span>WhatsApp</span></a>
+    </header>
+
+    <section class="pg-hero">
+      <div class="pg-hero-bg" aria-hidden="true"></div>
+      <div class="pg-wrap pg-hero-in">
+        <div>
+          <ol class="pg-crumbs" aria-label="Breadcrumb">
+            {crumbs.map((cr, i) => (
+              <li>{cr.href && i < crumbs.length - 1 ? <a href={cr.href}>{cr.name}</a> : <span aria-current="page">{cr.name}</span>}</li>
+            ))}
+          </ol>
+          {kicker && <p class="pg-kicker">{kicker}</p>}
+          <h1>{h1}</h1>
+          {lede && <p class="pg-lede">{lede}</p>}
+          <div class="pg-hero-cta">
+            <a class="pg-btn pg-btn-fill" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Chat on WhatsApp</a>
+            <a class="pg-btn pg-btn-ghost" href={`tel:${c.phone}`}><Icon name="call" size={18} /> {c.phoneDisplay}</a>
+          </div>
+        </div>
+        {art && <img class="pg-art" src={art} width="220" height="220" alt="" />}
+      </div>
+    </section>
+
+    <main class="pg-main">
+      <slot />
+    </main>
+
+    <section class="pg-band">
+      <div class="pg-wrap pg-band-in">
+        <div>
+          <h2>Tell us what you need.</h2>
+          <p>Message us on WhatsApp. A person from our Trincomalee office replies with a plan and an exact price.</p>
+        </div>
+        <a class="pg-btn pg-btn-fill" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Start on WhatsApp</a>
+      </div>
+    </section>
+
+    <footer class="pg-foot">
+      <div class="pg-wrap pg-foot-grid">
+        <div>
+          <img src="/img/logo-dark.webp" width="200" height="81" alt="SMART [PVT] LTD" loading="lazy" />
+          <p>{c.address}, {c.city} {c.postalCode}, {c.country}<br />{c.phoneDisplay} · {c.email}</p>
+          <Social size="sm" labels={false} />
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>{services.map((s) => <li><a href={`/services/${s.id}`}>{s.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/software-company-trincomalee">Software company in Trincomalee</a></li>
+            <li><a href="/blog">Blog and guides</a></li>
+            <li><a href="/privacy-policy">Privacy policy</a></li>
+            <li><a href="/terms">Terms and conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pg-wrap pg-copy">© {year} {company.legalName}. Reg. No. {company.registration.number}, Sri Lanka.</p>
+    </footer>
+
+    <a class="pg-wa" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat with SMART on WhatsApp"><Icon name="whatsapp" size={28} stroke={1.8} /></a>
+  </div>
+</Base>
+
+<style is:global>
+  .pg { --ink: #040817; --fg: #0a1230; --mut: #56627f; --line: #dbe1ec; --card: #fff; --bg: #f2f4f9;
+    background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .pg-wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .pg a { color: inherit; }
+  .pg-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 20px; padding: calc(10px + env(safe-area-inset-top)) max(20px, calc((100% - 1120px) / 2)) 10px;
+    background: rgba(4,8,23,0.86); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); color: #eef2f9; }
+  .pg-brand { display: flex; align-items: center; gap: 4px; text-decoration: none; }
+  .pg-word { width: 96px; height: auto; transform: translateY(-3px); }
+  .pg-links { display: flex; gap: 4px; margin-left: auto; }
+  .pg-links a { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(238,242,249,0.8); }
+  .pg-links a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .pg-cta { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; color: #fff !important; background: #25d366; }
+  @media (max-width: 760px) { .pg-links { display: none; } .pg-cta { margin-left: auto; } }
+
+  .pg-hero { position: relative; overflow: hidden; color: #eef2f9; padding: 56px 0 64px; }
+  .pg-hero-bg { position: absolute; inset: 0; background:
+    radial-gradient(rgba(150,190,255,0.14) 1px, transparent 1.3px) 0 0 / 24px 24px,
+    radial-gradient(700px 420px at 80% 30%, rgba(37,99,255,0.35), transparent 65%),
+    radial-gradient(500px 300px at 10% 110%, rgba(72,214,255,0.14), transparent 60%), #040817; }
+  .pg-hero-in { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+  .pg-crumbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 20px; padding: 0; font-size: 14px; color: rgba(238,242,249,0.6); }
+  .pg-crumbs li + li::before { content: '›'; margin-right: 6px; opacity: 0.6; }
+  .pg-crumbs a { text-decoration: none; } .pg-crumbs a:hover { color: #fff; }
+  .pg-kicker { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #48d6ff; }
+  .pg h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.035em; max-width: 20em; text-wrap: balance;
+    background: linear-gradient(180deg, #fff 20%, #c2cde2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pg-lede { margin: 18px 0 0; max-width: 40em; font-size: 18px; color: rgba(238,242,249,0.75); }
+  .pg-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .pg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .pg-btn-fill { color: #fff !important; background: linear-gradient(180deg, #3a74ff, #2563ff 55%, #1846d6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 30px -10px rgba(37,99,255,0.8); }
+  .pg-btn-ghost { color: #eef2f9 !important; box-shadow: inset 0 0 0 1px rgba(238,242,249,0.28); }
+  .pg-art { width: 200px; height: 200px; object-fit: contain; filter: drop-shadow(0 24px 40px rgba(37,99,255,0.5)); animation: pg-float 6s ease-in-out infinite; }
+  @keyframes pg-float { 50% { transform: translateY(-10px) rotate(-2deg); } }
+  @media (max-width: 760px) { .pg-hero-in { grid-template-columns: 1fr; } .pg-art { width: 110px; height: 110px; order: -1; } .pg-hero { padding: 36px 0 44px; } }
+
+  .pg-main { padding: 56px 0 72px; }
+  .pg-main h2 { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 14px; }
+  .pg-main h3 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .pg-main p { margin: 0 0 14px; color: #2b3554; }
+  .pg-card { background: var(--card); border-radius: 24px; padding: 28px; box-shadow: 0 1px 0 rgba(10,18,48,0.04), 0 24px 50px -36px rgba(10,18,48,0.4); }
+  .pg-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .pg-grid-2, .pg-grid-3 { grid-template-columns: 1fr; } }
+  .pg-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .pg-ticks li { display: flex; gap: 10px; align-items: flex-start; color: #2b3554; }
+  .pg-ticks svg { flex: none; margin-top: 5px; color: #2563ff; }
+  .pg-faq details { border-bottom: 1px solid var(--line); }
+  .pg-faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+  .pg-faq summary::after { content: '+'; font-size: 22px; line-height: 1; color: #2563ff; }
+  .pg-faq details[open] summary::after { content: '–'; }
+  .pg-faq summary::-webkit-details-marker { display: none; }
+  .pg-faq p { padding-bottom: 14px; }
+  .pg-section { margin-top: 56px; }
+  .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pg-chip { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #1846d6; background: rgba(37,99,255,0.08); }
+  .pg-related a { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .pg-related a:hover h3 { color: #2563ff; }
+  .pg-related img { width: 52px; height: 52px; flex: none; object-fit: contain; }
+  .pg-related p { margin: 2px 0 0; font-size: 15px; color: var(--mut); line-height: 1.5; }
+  .pg-price { display: flex; flex-wrap: wrap; gap: 24px; align-items: baseline; }
+  .pg-price b { font-family: var(--display); font-size: 26px; letter-spacing: -0.03em; }
+  .pg-price span { color: var(--mut); font-size: 15px; }
+
+  .pg-band { background: linear-gradient(150deg, #0a1236, #1846d6 140%); color: #fff; padding: 48px 0; }
+  .pg-band-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .pg-band h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -0.03em; }
+  .pg-band p { margin: 8px 0 0; color: rgba(255,255,255,0.78); max-width: 36em; }
+  .pg-foot { background: #02040d; color: rgba(238,242,249,0.72); padding: 56px 0 28px; font-size: 15px; }
+  .pg-foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; }
+  @media (max-width: 760px) { .pg-foot-grid { grid-template-columns: 1fr; } }
+  .pg-foot img { width: 200px; height: auto; }
+  .pg-foot h3 { color: #fff; font-size: 14px; font-weight: 600; margin: 4px 0 14px; }
+  .pg-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .pg-foot a { text-decoration: none; } .pg-foot a:hover { color: #fff; }
+  .pg-foot .social { margin-top: 16px; display: flex; gap: 10px; }
+  .pg-copy { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(238,242,249,0.45); }
+  .pg-wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff !important; background: #25d366; box-shadow: 0 14px 30px -10px rgba(37,211,102,0.7); }
+
+  /* blog article body */
+  .pg-article { max-width: 760px; margin: 0 auto; }
+  .pg-article h2 { margin-top: 40px; }
+  .pg-article ul, .pg-article ol { padding-left: 1.3em; color: #2b3554; }
+  .pg-article li { margin: 6px 0; }
+  .pg-article table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 15px; background: #fff; border-radius: 14px; overflow: hidden; }
+  .pg-article th, .pg-article td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .pg-article th { background: #eef3ff; font-weight: 600; }
+  .pg-article a { color: #2563ff; }
+  .pg-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--mut); margin-bottom: 28px; }
+</style>

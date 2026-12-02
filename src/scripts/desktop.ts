@@ -53,7 +53,7 @@ function initNav(root: HTMLElement) {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.nav-links a')];
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]')];
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -176,6 +176,7 @@ function initDialog(root: HTMLElement) {
     setPrice(q('price'), s.price);
     q('note').textContent = [s.priceNote, s.delivery && ui('readyIn', { x: s.delivery })].filter(Boolean).join(' ');
     (q('cta') as HTMLAnchorElement).href = waLink(ui('waAsk', { x: s.name }));
+    (q('more') as HTMLAnchorElement).href = `/services/${s.id}`;
     dlg.showModal();
   });
 
