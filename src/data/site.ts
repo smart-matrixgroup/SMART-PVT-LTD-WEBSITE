@@ -324,6 +324,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    // Shown as shalashian.com; the link opens the current live copy until the domain is connected.
+    // TODO(owner): change url to 'https://shalashian.com' once the domain points to the site.
+    name: 'shalashian.com',
+    url: 'https://smart-matrixgroup.github.io/SHALASHIAN-PORTFOLIO/',
+    kind: 'Portfolio Website',
+    summary: 'Portfolio for the Chairman and Managing Director of Matrix Group, a business and tax consultant.',
+    image: '/img/work-shalashian.webp',
+  },
+  {
     name: 'mehala.me',
     url: 'https://mehala.me',
     kind: 'Portfolio Website',

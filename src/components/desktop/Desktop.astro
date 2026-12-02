@@ -13,6 +13,9 @@ const c = company.contact;
 const mapQuery = [c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ');
 const year = new Date().getFullYear();
 const reg = company.registration;
+const webWork = projects.filter((p) => p.url && !p.phone);
+const oddWeb = webWork.length % 2 === 1;
+const firstWeb = webWork[0];
 const problems = [
   { id: 'portfolio-website', text: 'Nobody finds me online' },
   { id: 'restaurant-ordering', text: 'Delivery apps take my profit' },
@@ -276,7 +279,7 @@ const kbFeatures = [
               </div>
             </div>
             ) : (
-            <a class="work" href={p.url} target="_blank" rel="noopener" data-tilt>
+            <a class:list={['work', { 'work-feat': oddWeb && p === firstWeb }]} href={p.url} target="_blank" rel="noopener" data-tilt>
               <div class="browser">
                 <div class="browser-bar"><i></i><i></i><i></i><span>{p.name}</span></div>
                 <img src={p.image} width="1080" height="675" loading="lazy" decoding="async" alt={`Screenshot of ${p.name}`} />

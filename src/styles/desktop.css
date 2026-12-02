@@ -906,3 +906,10 @@
 .g-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 
 .dlg-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Newest project as a wide card when the count is odd, so the grid stays even */
+.work.work-feat { grid-column: 1 / -1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; }
+.work.work-feat .work-meta { flex-direction: column; margin-top: 0; }
+.work.work-feat .h4 { font-size: 30px; letter-spacing: -0.03em; }
+.work.work-feat .work-meta p { font-size: 17px; margin-top: 10px; max-width: 24em; }
+.work.work-feat .pill { order: -1; margin-bottom: 14px; }
