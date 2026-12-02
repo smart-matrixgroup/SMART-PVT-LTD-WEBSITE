@@ -5,6 +5,10 @@ description: A step-by-step guide to creating and improving a Google Business Pr
 date: 2026-11-22
 service: digital-marketing
 keywords: [Google Business Profile Sri Lanka, Google Maps business listing, local SEO Trincomalee, get business on Google]
+takeaways:
+  - Claim and verify your free profile
+  - Fill in categories, hours and real photos
+  - Ask real customers for reviews and reply to every one
 ---
 
 When someone nearby searches for "bakery near me" or "computer shop Trincomalee", Google shows a map with three businesses. Being in those three brings more customers than almost any ad. It starts with a free Google Business Profile.

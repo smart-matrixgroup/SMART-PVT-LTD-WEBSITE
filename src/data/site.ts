@@ -43,9 +43,9 @@ export const company = {
     { title: 'Long-term support', text: 'We stay with you after delivery. We do not disappear.', icon: 'whatsapp', tone: 'wa' },
   ] as { title: string; text: string; icon: IconName; tone: string }[],
   contact: {
-    phone: '+94789999687',
-    phoneDisplay: '+94 789 999 687',
-    whatsapp: '94789999687',
+    phone: '+94789999786',
+    phoneDisplay: '+94 78 999 9786',
+    whatsapp: '94789999786',
     landline: '+94262227878',
     landlineDisplay: '+94 26 222 7878',
     email: 'info@findoursmart.com',

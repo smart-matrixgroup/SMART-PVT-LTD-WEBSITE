@@ -5,6 +5,10 @@ description: A practical guide for Sri Lankan grocery, pharmacy and hardware sho
 date: 2026-11-24
 service: kadabook
 keywords: [billing app Sri Lanka, shop POS app Sri Lanka, credit book app, kadan book app, stock app Sri Lanka]
+takeaways:
+  - Start by moving credit (kadan) balances into the app
+  - Add your top 50 products first
+  - Keep the notebook for one week as backup
 ---
 
 Most small shops in Sri Lanka still run on a notebook: one for credit (kadan), one for stock and the owner's memory for everything else. It works until the book is lost, a customer disputes a balance or you want to know your real profit.

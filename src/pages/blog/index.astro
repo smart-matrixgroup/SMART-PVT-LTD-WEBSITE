@@ -1,22 +1,59 @@
 ---
 import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
+import { services } from '../../data/site';
 const posts = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('./*.md', { eager: true }))
   .sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date));
+const nice = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const tag = (id: string) => services.find((s) => s.id === id)?.name ?? 'Guide';
+const [first, ...rest] = posts;
 ---
 <Page title="Blog: Websites, Apps and Software Guides for Sri Lankan Businesses | SMART"
   description="Practical guides from SMART in Trincomalee: website prices in Sri Lanka, restaurant ordering, shop billing apps, WhatsApp automation and choosing a software company."
   path="/blog" h1="Guides for Sri Lankan businesses" kicker="SMART blog"
   lede="Plain answers to the questions business owners ask us every week about websites, apps and software."
-  crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog' }]}>
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog' }]} artId={first.frontmatter.service}>
   <div class="pg-wrap">
-    <div class="pg-grid-2">
-      {posts.map((p) => (
-        <a class="pg-card" href={p.url} style="text-decoration:none;display:block">
-          <p class="pg-meta" style="margin-bottom:8px">{new Date(p.frontmatter.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-          <h2 style="font-size:22px">{p.frontmatter.title}</h2>
-          <p style="margin:0">{p.frontmatter.description}</p>
+    <a class="bl-feat" href={first.url} data-pg-rv>
+      <span class="bl-feat-art"><ServiceArt id={first.frontmatter.service} /></span>
+      <span class="bl-feat-body">
+        <span class="bl-tag">Latest · {tag(first.frontmatter.service)}</span>
+        <h2>{first.frontmatter.title}</h2>
+        <p>{first.frontmatter.description}</p>
+        <span class="bl-foot"><span>{nice(first.frontmatter.date)}</span><em>Read guide <Icon name="arrow" size={16} stroke={2.4} /></em></span>
+      </span>
+    </a>
+    <div class="pg-grid-3 bl-grid">
+      {rest.map((p, i) => (
+        <a class="pg-card pg-related pg-feature bl-card" href={p.url} data-pg-rv style={`transition-delay:${(i % 3) * 80}ms`}>
+          <span class="pg-related-art"><ServiceArt id={p.frontmatter.service} /></span>
+          <span class="bl-card-body">
+            <span class="bl-tag">{tag(p.frontmatter.service)}</span>
+            <h3>{p.frontmatter.title}</h3>
+            <p>{p.frontmatter.description}</p>
+            <span class="bl-foot"><span>{nice(p.frontmatter.date)}</span><em>Read <Icon name="arrow" size={15} stroke={2.4} /></em></span>
+          </span>
         </a>
       ))}
     </div>
   </div>
 </Page>
+
+<style>
+  .bl-feat { display: grid; grid-template-columns: 1.1fr 1fr; border-radius: 28px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; box-shadow: 0 30px 60px -40px rgba(10,18,48,0.45); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+  .bl-feat:hover { transform: translateY(-4px); }
+  .bl-feat-art { position: relative; min-height: 320px; background: radial-gradient(80% 80% at 50% 40%, #eef4ff, #dbe5fb); }
+  .bl-feat-art :global(.sa) { inset: 8%; width: auto; height: auto; }
+  .bl-feat-body { display: grid; align-content: center; gap: 10px; padding: 36px 40px; }
+  .bl-feat-body h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); }
+  .bl-feat-body p { margin: 0; color: var(--mut); }
+  .bl-tag { justify-self: start; display: inline-flex; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #1846d6; background: #eef3ff; }
+  .bl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--mut); }
+  .bl-foot em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-weight: 700; color: #2563ff; }
+  .bl-grid { margin-top: 24px; }
+  .bl-card-body { display: grid; gap: 8px; padding: 20px 22px 22px; }
+  .bl-card-body h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.3; }
+  .bl-card-body p { margin: 0; font-size: 14.5px; color: var(--mut); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 860px) { .bl-feat { grid-template-columns: 1fr; } .bl-feat-art { min-height: 200px; } .bl-feat-body { padding: 24px 22px 26px; } }
+</style>

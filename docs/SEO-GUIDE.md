@@ -41,7 +41,7 @@ https://www.bing.com/webmasters → **Import from Google Search Console**. One c
 ### 4. Google Business Profile (this decides "software company Trincomalee" on Maps)
 - **Website**: `https://findoursmart.com`
 - **Primary category**: Software company. **Extra categories**: Website designer, Internet marketing service, Computer consultant
-- **Phones**: +94 26 222 7878 (main) and +94 789 999 687
+- **Phones**: +94 78 999 9786 (main, also WhatsApp) and +94 26 222 7878 (office landline)
 - **Address exactly as on the site**: 135C, 2nd Floor, Inner Harbour Road, Trincomalee 31000
 - **Hours**: Monday to Saturday 9:00 AM – 6:00 PM
 - **Services**: add all 8 services with the same names and price ranges as the site

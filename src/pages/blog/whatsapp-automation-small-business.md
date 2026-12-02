@@ -5,6 +5,10 @@ description: What a WhatsApp chatbot can and cannot do for a Sri Lankan business
 date: 2026-11-26
 service: whatsapp-ai
 keywords: [WhatsApp chatbot Sri Lanka, WhatsApp automation, WhatsApp Business API Sri Lanka, auto reply WhatsApp]
+takeaways:
+  - Start with the free WhatsApp Business tools
+  - An AI assistant answers prices, hours and orders instantly
+  - It should hand over to a person when unsure
 ---
 
 In Sri Lanka, WhatsApp is where customers ask questions, place orders and book appointments. When messages pile up, slow replies cost sales. Automation helps, as long as it is done carefully.

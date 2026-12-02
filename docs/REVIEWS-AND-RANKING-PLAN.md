@@ -80,7 +80,7 @@ Each page has its own title, description, H1, FAQ, structured data (Service, FAQ
 
 **Links from other sites (very important for ranking)**
 - Ask every client to put *"Website by SMART"* in their site footer linking to findoursmart.com (Mehala, Vaikunthan, Love Cake House, UN Campus). Ask first; it's their site
-- Same name, address and phone (exactly: `SMART [PVT] LTD, 135C, 2nd Floor, Inner Harbour Road, Trincomalee 31000`, `+94 789 999 687`) on Facebook, LinkedIn, TikTok, YouTube, Bing Places, Apple Business Connect, and Sri Lankan directories (e.g. Yamu, LankaYP, Hotfrog, Cylex)
+- Same name, address and phone (exactly: `SMART [PVT] LTD, 135C, 2nd Floor, Inner Harbour Road, Trincomalee 31000`, `+94 78 999 9786`) on Facebook, LinkedIn, TikTok, YouTube, Bing Places, Apple Business Connect, and Sri Lankan directories (e.g. Yamu, LankaYP, Hotfrog, Cylex)
 - Share every blog post on Facebook, LinkedIn and WhatsApp status
 
 **New content**

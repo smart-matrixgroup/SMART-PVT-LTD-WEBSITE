@@ -5,6 +5,10 @@ description: Real website prices in Sri Lanka for 2026, from a one-page portfoli
 date: 2026-12-02
 service: portfolio-website
 keywords: [website cost Sri Lanka, website price Sri Lanka 2026, web design price Trincomalee, cheap website Sri Lanka]
+takeaways:
+  - One-page websites cost about LKR 15,000 to 25,000
+  - Business websites start around LKR 50,000
+  - Always check who owns the domain and what renewal costs
 ---
 
 It is the first question almost every business owner asks us, and the honest answer is: it depends on what the website needs to do. Here are the real price ranges we see in Sri Lanka in 2026, and what moves a project up or down.

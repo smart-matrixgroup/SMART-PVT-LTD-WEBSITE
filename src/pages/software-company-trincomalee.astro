@@ -1,53 +1,140 @@
 ---
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
-import { services, projects, company, directionsUrl } from '../data/site';
+import ServiceArt from '../components/ServiceArt.astro';
+import { services, projects, company, directionsUrl, visibleTestimonials } from '../data/site';
 import { locationSeo } from '../data/seo-pages';
 const c = company.contact;
+const reg = company.registration;
 const live = projects.filter((p) => p.url && !p.phone);
+const mapQuery = [c.address, `${c.city} ${c.postalCode}`, c.country].join(', ');
+const quotes = visibleTestimonials.slice(0, 2);
+const why = [
+  { icon: 'pin', t1: '#fdba74', t2: '#ea580c', h: 'An office you can visit', p: `Walk in at ${c.address}, ${c.city}. Meet the people who build your system.` },
+  { icon: 'shield', t1: '#4ade80', t2: '#16a34a', h: 'A registered company', p: `SMART (Pvt) Ltd, Reg. No. ${reg.number}, incorporated ${reg.incorporated}.` },
+  { icon: 'chat', t1: '#60a5fa', t2: '#2563eb', h: 'Your language', p: 'Talk to us in Tamil, Sinhala or English. No jargon, no confusion.' },
+  { icon: 'whatsapp', t1: '#5df08f', t2: '#10a34f', h: 'Support after launch', p: 'We stay on WhatsApp after delivery. A real person replies.' },
+] as const;
+const facts = [
+  { k: 'Registered', v: reg.number },
+  { k: 'Office', v: 'Trincomalee' },
+  { k: 'Services', v: `${services.length} business solutions` },
+  { k: 'Languages', v: 'English · தமிழ் · සිංහල' },
+];
 ---
 <Page title={locationSeo.title} description={locationSeo.description} path="/software-company-trincomalee" h1={locationSeo.h1}
-  kicker="SMART [PVT] LTD" lede="A registered software and IT company with an office in Trincomalee, building websites, apps and business systems for the Eastern Province and the whole of Sri Lanka."
-  crumbs={[{ name: 'Home', href: '/' }, { name: 'Software company in Trincomalee' }]} art="/img/head-400.webp">
+  kicker="SMART [PVT] LTD"
+  lede="A registered software and IT company in Trincomalee. We build websites, apps, POS systems and WhatsApp automation for the Eastern Province and all of Sri Lanka."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Software company in Trincomalee' }]} art="/img/head-400.webp" facts={facts}>
   <div class="pg-wrap">
-    <div class="pg-grid-2">
-      <div class="pg-card">
-        <h2>A local team you can visit</h2>
-        <p>Many businesses in Trincomalee have worked with developers they never met, and struggled to get changes made after launch. SMART is different: we are right here at {c.address}, {c.city} {c.postalCode}. You can walk in, call us on {c.phoneDisplay} or message us on WhatsApp.</p>
-        <p>We are a registered private limited company (Reg. No. {company.registration.number}), incorporated in {company.registration.incorporated.split(' ').slice(-1)}.</p>
-        <p><a href={directionsUrl} target="_blank" rel="noopener">Get directions to our office</a></p>
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Why a local company</span><h2>A technology partner right here in Trincomalee</h2>
+        <p>Many local businesses have worked with developers they never met and struggled to get changes made after launch. We do it differently.</p></div>
+      <div class="pg-grid-4">
+        {why.map((w, i) => (
+          <article class="pg-card pg-feature" data-pg-rv style={`transition-delay:${i * 80}ms`}>
+            <span class="pg-tile" style={`--t1:${w.t1};--t2:${w.t2}`}><Icon name={w.icon} size={22} stroke={2} /></span>
+            <h3>{w.h}</h3><p>{w.p}</p>
+          </article>
+        ))}
       </div>
-      <div class="pg-card">
-        <h2>Our services</h2>
-        <ul class="pg-ticks">
-          {services.map((s) => <li><Icon name="check" size={18} stroke={2.4} /><span><a href={`/services/${s.id}`}>{s.name}</a>: {s.short}</span></li>)}
-        </ul>
-      </div>
-    </div>
-
-    <section class="pg-section">
-      <h2>Websites and software made in Trincomalee</h2>
-      <p>Businesses in Trincomalee, Kinniya, Mutur, Nilaveli and Kantale come to us for professional websites, restaurant ordering systems, shop billing with our KadaBook app, WhatsApp automation and custom point-of-sale systems. We also work with clients in Batticaloa, Colombo, Jaffna and abroad over WhatsApp and video calls.</p>
-      <p>Every project starts with a free conversation. We agree one clear price within a published range, show you progress as we go, and stay on WhatsApp for support after launch.</p>
-      <div class="pg-chips">{locationSeo.areas.map((a) => <span class="pg-chip">{a}</span>)}</div>
     </section>
 
-    <section class="pg-section">
-      <h2>Work you can open today</h2>
-      <div class="pg-grid-2">
-        {live.map((p) => (
-          <a class="pg-card" href={p.url} target="_blank" rel="noopener" style="text-decoration:none">
-            <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" style="width:100%;height:auto;border-radius:14px;margin-bottom:14px" />
-            <h3>{p.name}</h3>
-            <p style="margin:0">{p.summary}</p>
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">What we do</span><h2>Software and IT services in Trincomalee</h2>
+        <p>Each service has a clear price range. Tap one for full details, examples and answers.</p></div>
+      <div class="pg-grid-4 loc-svc">
+        {services.map((s, i) => (
+          <a class="pg-card pg-related pg-feature" href={`/services/${s.id}`} data-pg-rv style={`transition-delay:${(i % 4) * 70}ms`}>
+            <span class="pg-related-art"><ServiceArt id={s.id} /></span>
+            <span class="pg-related-body"><img src={s.logo} width="40" height="40" alt="" loading="lazy" /><span><h3>{s.name}</h3><p>{s.price}</p></span></span>
           </a>
         ))}
       </div>
     </section>
 
-    <section class="pg-section">
-      <h2>Opening hours</h2>
-      <ul class="pg-ticks">{c.hours.map((h) => <li><Icon name="clock" size={18} stroke={2} />{h.days}: {h.time}</li>)}</ul>
+    <section class="pg-sec loc-map-wrap" data-pg-rv>
+      <a class="loc-map" href={directionsUrl} target="_blank" rel="noopener" aria-label="Get directions to SMART on Google Maps">
+        <iframe title="SMART office on the map" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`}></iframe>
+        <span class="loc-pin" aria-hidden="true"><img src="/img/head-180.webp" width="40" height="40" alt="" /></span>
+      </a>
+      <div class="pg-card loc-visit">
+        <span class="pg-eyebrow">Visit us</span>
+        <h2>{c.address}, {c.city} {c.postalCode}</h2>
+        <ul class="loc-list">
+          <li><Icon name="call" size={18} stroke={2} /><a href={`tel:${c.phone}`}>{c.phoneDisplay}</a> (mobile and WhatsApp)</li>
+          {c.landlineDisplay && <li><Icon name="phone" size={18} stroke={2} /><a href={`tel:${c.landline}`}>{c.landlineDisplay}</a> (office)</li>}
+          <li><Icon name="mail" size={18} stroke={2} /><a href={`mailto:${c.email}`}>{c.email}</a></li>
+          {c.hours.map((h) => <li><Icon name="clock" size={18} stroke={2} />{h.days}: {h.time}</li>)}
+        </ul>
+        <a class="pg-btn pg-btn-fill" href={directionsUrl} target="_blank" rel="noopener"><Icon name="navigate" size={18} /> Get directions</a>
+      </div>
     </section>
+
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Areas we serve</span><h2>From Trincomalee to the whole island</h2>
+        <p>Businesses in Trincomalee town, Kinniya, Mutur, Nilaveli and Kantale visit our office. Clients in Batticaloa, Colombo, Jaffna, Kandy and abroad work with us over WhatsApp and video calls.</p></div>
+      <div class="pg-chips" data-pg-rv>{locationSeo.areas.map((a) => <span class="pg-chip"><Icon name="pin" size={15} stroke={2.2} />{a}</span>)}</div>
+    </section>
+
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Our work</span><h2>Websites you can open today</h2></div>
+      <div class="pg-grid-2">
+        {live.map((p) => (
+          <a class="pg-card loc-work pg-feature" href={p.url} target="_blank" rel="noopener" data-pg-rv>
+            <span class="loc-browser"><i></i><i></i><i></i><em>{p.name}</em></span>
+            <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" />
+            <span class="loc-work-meta"><b>{p.name}</b><small>{p.summary}</small></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {quotes.length > 0 && (
+      <section class="pg-sec">
+        <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Clients</span><h2>What our clients say</h2></div>
+        <div class="pg-grid-2">
+          {quotes.map((t) => (
+            <figure class="pg-card loc-quote" data-pg-rv>
+              <span class="loc-q" aria-hidden="true">“</span>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption><img src={t.photo} width="48" height="48" alt={t.name} loading="lazy" /><span><b>{t.name}</b><small>{t.role}</small></span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p style="margin-top:18px" data-pg-rv><a href={c.googleReviewUrl} target="_blank" rel="noopener">Worked with us? Leave a Google review</a></p>
+      </section>
+    )}
   </div>
 </Page>
+
+<style>
+  .loc-svc .pg-related-art { height: 120px; }
+  .loc-svc .pg-related-body p { color: #1846d6; font-weight: 600; font-size: 13.5px; }
+  .loc-map-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: stretch; }
+  .loc-map { position: relative; display: block; min-height: 380px; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(10,18,48,0.5); }
+  .loc-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .loc-pin { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #0a1230; box-shadow: 0 0 0 3px #48d6ff, 0 0 30px rgba(72,214,255,0.8); }
+  .loc-pin::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #48d6ff; animation: loc-pulse 2.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+  @keyframes loc-pulse { to { transform: scale(2.2); opacity: 0; } }
+  .loc-visit h2 { font-size: 24px; }
+  .loc-list { list-style: none; padding: 0; margin: 8px 0 24px; display: grid; gap: 12px; font-size: 15.5px; color: #36405e; }
+  .loc-list li { display: flex; gap: 12px; align-items: flex-start; }
+  .loc-list svg { flex: none; margin-top: 4px; color: #2563ff; }
+  .loc-list a { color: #0a1230; font-weight: 600; text-decoration: none; }
+  .loc-work { padding: 0; overflow: hidden; text-decoration: none; }
+  .loc-browser { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #eef2f9; font-size: 12px; color: var(--mut); }
+  .loc-browser i { width: 9px; height: 9px; border-radius: 50%; background: #cfd7e6; }
+  .loc-browser em { margin-left: 10px; font-style: normal; background: #fff; padding: 2px 12px; border-radius: 6px; }
+  .loc-work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .loc-work-meta { display: grid; gap: 4px; padding: 18px 22px 22px; }
+  .loc-work-meta small { color: var(--mut); font-size: 14.5px; line-height: 1.5; }
+  .loc-quote { margin: 0; display: flex; flex-direction: column; }
+  .loc-q { font-family: var(--display); font-size: 70px; line-height: 0.6; height: 28px; color: #2563ff; opacity: 0.25; }
+  .loc-quote blockquote { margin: 0; flex: 1; font-size: 16.5px; line-height: 1.7; color: #2b3554; }
+  .loc-quote figcaption { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+  .loc-quote img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(37,99,255,0.2); }
+  .loc-quote span { display: grid; } .loc-quote small { color: var(--mut); font-size: 13.5px; }
+  @media (max-width: 860px) { .loc-map-wrap { grid-template-columns: 1fr; } .loc-map { min-height: 260px; } }
+</style>

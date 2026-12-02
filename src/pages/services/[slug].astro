@@ -1,7 +1,9 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
-import { services, process, company, SITE_URL } from '../../data/site';
+import ServiceArt from '../../components/ServiceArt.astro';
+import { services, process, company, projects, SITE_URL } from '../../data/site';
+import type { IconName } from '../../data/site';
 import { serviceSeo } from '../../data/seo-pages';
 
 export function getStaticPaths() {
@@ -12,6 +14,10 @@ const seo = serviceSeo.find((p) => p.slug === slug)!;
 const s = services.find((x) => x.id === slug)!;
 const related = seo.related.map((id) => services.find((x) => x.id === id)!).filter(Boolean);
 const path = `/services/${slug}`;
+const tones = [['#60a5fa', '#2563eb'], ['#a78bfa', '#7c3aed'], ['#fdba74', '#ea580c'], ['#4ade80', '#16a34a']];
+const sectionIcons: IconName[] = ['spark', 'shield', 'chart', 'heart'];
+const work = projects.filter((p) => p.url && p.image && !p.phone).slice(0, 2);
+const showWork = ['portfolio-website', 'websites-web-apps', 'digital-marketing'].includes(slug!);
 
 const serviceLd = {
   '@context': 'https://schema.org',
@@ -29,69 +35,119 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: seo.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const facts = [
+  { k: 'Price range', v: s.price.replace(' / month', '/mo') },
+  { k: 'Ready in', v: s.delivery ?? 'Agreed in the plan' },
+  { k: 'Languages', v: 'English · தமிழ் · සිංහල' },
+  { k: 'Support', v: 'On WhatsApp' },
+];
 ---
 <Page title={seo.title} description={seo.description} path={path} h1={seo.h1} kicker={s.name} lede={seo.intro[0]}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/#services' }, { name: s.name }]}
-  jsonLd={[serviceLd, faqLd]} art={s.logo} waText={`Hi SMART, I'm interested in ${s.name}.`}>
+  jsonLd={[serviceLd, faqLd]} artId={s.id} badge={s.logo} facts={facts} waText={`Hi SMART, I'm interested in ${s.name}.`}>
   <div class="pg-wrap">
-    <div class="pg-grid-2">
-      <div class="pg-card">
+    <section class="pg-sec sv-intro" data-pg-rv>
+      <div class="pg-card sv-who">
+        <span class="pg-eyebrow">Who it is for</span>
+        <h2>{s.forWho}</h2>
         {seo.intro.slice(1).map((p) => <p>{p}</p>)}
-        <h2 style="margin-top:8px">Who it is for</h2>
-        <p>{s.forWho}</p>
-        <h3>The problem it solves</h3>
-        <p>{s.problem}</p>
+        <div class="sv-problem">
+          <span class="pg-tile" style="--t1:#fdba74;--t2:#ea580c;margin:0"><Icon name="info" size={22} stroke={2} /></span>
+          <div><b>The problem it solves</b><p>{s.problem}</p></div>
+        </div>
       </div>
-      <div class="pg-card">
-        <h2>What you get</h2>
-        <ul class="pg-ticks">{s.includes.map((i) => <li><Icon name="check" size={18} stroke={2.4} />{i}</li>)}</ul>
-        <div class="pg-price" style="margin-top:24px">
+      <div class="sv-side">
+        <div class="pg-price">
+          <small>Price range</small>
           <b>{s.price}</b>
           <span>{s.priceNote}{s.delivery && <> Ready in {s.delivery}.</>}</span>
         </div>
-        {s.url && <p style="margin-top:16px"><a href={s.url} target="_blank" rel="noopener">Visit {s.url.replace('https://', '')}</a></p>}
+        {s.url && <a class="pg-card sv-link" href={s.url} target="_blank" rel="noopener"><img src={s.logo} width="44" height="44" alt="" /> <span><b>Visit {s.url.replace('https://', '')}</b><small>The product's own website</small></span><Icon name="arrow" size={20} /></a>}
       </div>
-    </div>
+    </section>
 
-    {seo.sections.map((sec) => (
-      <section class="pg-section">
-        <h2>{sec.h}</h2>
-        {sec.p.map((p) => <p>{p}</p>)}
-      </section>
-    ))}
+    <section class="pg-sec" data-pg-rv>
+      <div class="pg-sec-head"><span class="pg-eyebrow">What you get</span><h2>Everything included in {s.name.toLowerCase()}</h2></div>
+      <ul class="pg-get">{s.includes.map((i) => <li><Icon name="check" size={14} stroke={3} />{i}</li>)}</ul>
+    </section>
 
-    <section class="pg-section">
-      <h2>How we work</h2>
-      <div class="pg-grid-2">
-        {process.map((p, i) => (
-          <div class="pg-card"><h3>{i + 1}. {p.title}</h3><p style="margin:0">{p.text}</p></div>
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Why it works</span><h2>Built for how Sri Lankan businesses really work</h2></div>
+      <div class:list={[seo.sections.length > 2 ? 'pg-grid-3' : 'pg-grid-2']}>
+        {seo.sections.map((sec, i) => (
+          <article class="pg-card pg-feature" data-pg-rv style={`transition-delay:${i * 80}ms`}>
+            <span class="pg-tile" style={`--t1:${tones[i % 4][0]};--t2:${tones[i % 4][1]}`}><Icon name={sectionIcons[i % 4]} size={22} stroke={2} /></span>
+            <h3>{sec.h}</h3>
+            {sec.p.map((p) => <p>{p}</p>)}
+          </article>
         ))}
       </div>
     </section>
 
-    <section class="pg-section pg-faq">
-      <h2>Questions about {s.name.toLowerCase()}</h2>
-      {seo.faqs.map((f) => (
-        <details><summary>{f.q}</summary><p>{f.a}</p></details>
-      ))}
+    {showWork && work.length > 0 && (
+      <section class="pg-sec">
+        <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Live examples</span><h2>Websites we built, online today</h2></div>
+        <div class="pg-grid-2">
+          {work.map((p) => (
+            <a class="pg-card sv-work" href={p.url} target="_blank" rel="noopener" data-pg-rv>
+              <span class="sv-browser"><i></i><i></i><i></i><em>{p.name}</em></span>
+              <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" />
+              <span class="sv-work-meta"><b>{p.name}</b><small>{p.summary}</small></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="pg-sec" data-pg-rv>
+      <div class="pg-sec-head"><span class="pg-eyebrow">How we work</span><h2>From first message to launch</h2></div>
+      <ol class="pg-steps">
+        {process.map((p, i) => (
+          <li style={`--t1:${tones[i][0]};--t2:${tones[i][1]}`}><span class="n">{i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+        ))}
+      </ol>
     </section>
 
-    <section class="pg-section">
-      <h2>Why choose SMART in Trincomalee</h2>
-      <p>SMART [PVT] LTD is a registered Sri Lankan company (Reg. No. {company.registration.number}) with an office at {company.contact.address}, {company.contact.city}. We work in English, Tamil and Sinhala, agree one clear price before we start, and stay on WhatsApp after launch.</p>
-      <div class="pg-chips">{seo.keywords.map((k) => <span class="pg-chip">{k}</span>)}</div>
+    <section class="pg-sec sv-faq-wrap">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Questions</span><h2>What people ask about {s.name.toLowerCase()}</h2>
+        <p>Registered company (Reg. No. {company.registration.number}) with an office at {company.contact.address}, {company.contact.city}. Not answered here? Ask on WhatsApp.</p></div>
+      <div class="pg-faq" data-pg-rv>
+        {seo.faqs.map((f, i) => (<details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
     </section>
 
-    <section class="pg-section">
-      <h2>Related services</h2>
-      <div class="pg-grid-3 pg-related">
+    <section class="pg-sec">
+      <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Related services</span><h2>Often combined with</h2></div>
+      <div class="pg-grid-3">
         {related.map((r) => (
-          <a class="pg-card" href={`/services/${r.id}`}>
-            <img src={r.logo} width="52" height="52" alt="" loading="lazy" />
-            <span><h3>{r.name}</h3><p>{r.short}</p></span>
+          <a class="pg-card pg-related pg-feature" href={`/services/${r.id}`} data-pg-rv>
+            <span class="pg-related-art"><ServiceArt id={r.id} /></span>
+            <span class="pg-related-body"><img src={r.logo} width="46" height="46" alt="" loading="lazy" /><span><h3>{r.name}</h3><p>{r.short}</p></span></span>
           </a>
         ))}
       </div>
     </section>
   </div>
 </Page>
+
+<style>
+  .sv-intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+  .sv-who h2 { font-size: clamp(22px, 2.2vw, 28px); }
+  .sv-problem { display: flex; gap: 16px; align-items: flex-start; margin-top: 22px; padding: 18px; border-radius: 18px; background: #fff7ef; box-shadow: inset 0 0 0 1px #fde3c8; }
+  .sv-problem b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .sv-problem p { margin: 0; font-size: 15.5px; }
+  .sv-side { display: grid; gap: 14px; position: sticky; top: 84px; }
+  .sv-link { display: flex; align-items: center; gap: 14px; padding: 18px 20px; text-decoration: none; }
+  .sv-link img { width: 44px; height: 44px; object-fit: contain; }
+  .sv-link span { flex: 1; display: grid; }
+  .sv-link small { color: var(--mut); font-size: 13.5px; }
+  .sv-work { padding: 0; overflow: hidden; text-decoration: none; }
+  .sv-browser { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: #eef2f9; font-size: 12px; color: var(--mut); }
+  .sv-browser i { width: 9px; height: 9px; border-radius: 50%; background: #cfd7e6; }
+  .sv-browser em { margin-left: 10px; font-style: normal; background: #fff; padding: 2px 12px; border-radius: 6px; }
+  .sv-work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+  .sv-work:hover img { transform: scale(1.03); }
+  .sv-work-meta { display: grid; gap: 4px; padding: 18px 22px 22px; }
+  .sv-work-meta small { color: var(--mut); font-size: 14.5px; line-height: 1.5; }
+  @media (max-width: 860px) { .sv-intro { grid-template-columns: 1fr; } .sv-side { position: static; } }
+</style>

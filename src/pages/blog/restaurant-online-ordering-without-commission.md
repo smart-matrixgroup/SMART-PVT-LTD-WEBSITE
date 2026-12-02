@@ -5,6 +5,10 @@ description: How Sri Lankan restaurants take online orders through their own QR 
 date: 2026-11-28
 service: restaurant-ordering
 keywords: [restaurant ordering system Sri Lanka, QR code menu Sri Lanka, food ordering website, no commission delivery Sri Lanka]
+takeaways:
+  - Your own QR menu sends orders straight to WhatsApp
+  - No commission on direct orders
+  - Use apps for new customers and your link for regulars
 ---
 
 Delivery apps help customers discover you, but a 20 to 30 percent commission on every order adds up fast. Many restaurants in Sri Lanka now run their own ordering page next to the apps, so regular customers order direct.

@@ -1,12 +1,19 @@
 ---
 // Layout for blog posts written in Markdown (src/pages/blog/*.md).
-// Frontmatter: title, description, date (YYYY-MM-DD), service (id, optional), keywords (list).
+// Frontmatter: title, description, date (YYYY-MM-DD), service (id), keywords (list), takeaways (list, optional).
 import Page from './Page.astro';
-import { SITE_URL, company, services } from '../data/site';
-const { frontmatter, url } = Astro.props;
-const path = url || `/blog/${frontmatter.slug}`;
+import Icon from '../components/Icon.astro';
+import ServiceArt from '../components/ServiceArt.astro';
+import { SITE_URL, company, services, waLink } from '../data/site';
+const { frontmatter, url, headings = [] } = Astro.props;
+const path = url;
 const svc = services.find((s) => s.id === frontmatter.service);
-const nice = new Date(frontmatter.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const nice = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const toc = headings.filter((h: { depth: number }) => h.depth === 2);
+const all = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('../pages/blog/*.md', { eager: true }));
+const more = all.filter((p) => p.url !== url).sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date)).slice(0, 3);
+const words = (await Astro.slots.render('default')).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const mins = Math.max(2, Math.round(words / 200));
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -17,27 +24,135 @@ const ld = {
   inLanguage: 'en-LK',
   mainEntityOfPage: `${SITE_URL}${path}`,
   image: `${SITE_URL}/og-image.jpg`,
+  wordCount: words,
   author: { '@type': 'Organization', name: company.name, url: SITE_URL },
   publisher: { '@id': `${SITE_URL}/#organization` },
   keywords: (frontmatter.keywords || []).join(', '),
 };
 ---
 <Page title={`${frontmatter.title} | SMART Blog`} description={frontmatter.description} path={path} h1={frontmatter.title}
-  kicker="SMART blog" lede={frontmatter.description}
-  crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: frontmatter.title }]} jsonLd={[ld]}>
-  <div class="pg-wrap">
-    <article class="pg-article">
-      <p class="pg-meta"><span>{nice}</span><span>By the SMART team, Trincomalee</span></p>
-      <slot />
-      {svc && (
-        <div class="pg-card" style="margin-top:40px;display:flex;gap:16px;align-items:center">
-          <img src={svc.logo} width="56" height="56" alt="" loading="lazy" style="flex:none;width:56px;height:56px;object-fit:contain" />
-          <div>
-            <h3 style="margin:0">{svc.name}</h3>
-            <p style="margin:4px 0 0">{svc.short} <a href={`/services/${svc.id}`}>See prices and details</a></p>
-          </div>
+  kicker={`Guide · ${mins} min read`} lede={frontmatter.description} artId={svc?.id} badge={svc?.logo}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: frontmatter.title }]} jsonLd={[ld]}
+  waText={svc ? `Hi SMART, I read your guide and I'm interested in ${svc.name}.` : undefined}>
+  <div class="pg-wrap bp">
+    <article class="bp-main">
+      <p class="bp-meta"><span><Icon name="clock" size={16} stroke={2} /> {mins} min read</span><span>{nice(frontmatter.date)}</span><span>By the SMART team, Trincomalee</span></p>
+      {frontmatter.takeaways && (
+        <div class="bp-take">
+          <b><Icon name="spark" size={18} stroke={2.2} /> Key points</b>
+          <ul>{frontmatter.takeaways.map((t: string) => <li>{t}</li>)}</ul>
         </div>
       )}
+      <div class="bp-body"><slot /></div>
+      {svc && (
+        <a class="bp-svc" href={`/services/${svc.id}`}>
+          <span class="bp-svc-art"><ServiceArt id={svc.id} /></span>
+          <span class="bp-svc-body">
+            <small>Our service</small>
+            <b>{svc.name}</b>
+            <span>{svc.short}</span>
+            <em>See prices and details <Icon name="arrow" size={16} stroke={2.4} /></em>
+          </span>
+        </a>
+      )}
     </article>
+
+    <aside class="bp-side">
+      {toc.length > 1 && (
+        <nav class="bp-toc" aria-label="On this page">
+          <b>On this page</b>
+          <ol>{toc.map((h: { slug: string; text: string }) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="bp-help">
+        <img src="/img/head-240.webp" width="64" height="64" alt="" loading="lazy" />
+        <b>Need help with this?</b>
+        <p>Ask the SMART team on WhatsApp. Free advice, clear prices.</p>
+        <a class="pg-btn pg-btn-wa" href={waLink(svc ? `Hi SMART, I read your guide and I'm interested in ${svc.name}.` : 'Hi SMART, I read your guide.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Ask on WhatsApp</a>
+      </div>
+    </aside>
   </div>
+
+  <section class="pg-wrap bp-more">
+    <div class="pg-sec-head"><span class="pg-eyebrow">Keep reading</span><h2>More guides</h2></div>
+    <div class="pg-grid-3">
+      {more.map((p) => {
+        const s2 = services.find((x) => x.id === p.frontmatter.service);
+        return (
+          <a class="pg-card pg-related pg-feature" href={p.url}>
+            <span class="pg-related-art">{s2 && <ServiceArt id={s2.id} />}</span>
+            <span class="pg-related-body"><span><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.description}</p></span></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
 </Page>
+
+<style is:global>
+  .bp { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .bp-main { min-width: 0; padding: 40px 44px 44px; border-radius: 28px; background: #fff; box-shadow: 0 1px 0 rgba(10,18,48,0.03), 0 30px 60px -40px rgba(10,18,48,0.4); }
+  .bp-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 26px; font-size: 14px; color: var(--mut); }
+  .bp-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .bp-take { margin: 0 0 30px; padding: 20px 22px; border-radius: 18px; background: linear-gradient(160deg, #eef4ff, #f6f0ff); box-shadow: inset 0 0 0 1px #dfe6fb; }
+  .bp-take b { display: flex; align-items: center; gap: 8px; color: #1846d6; font-size: 15px; }
+  .bp-take ul { margin: 10px 0 0; padding-left: 1.2em; color: #2b3554; font-size: 15.5px; }
+  .bp-body { font-size: 17.5px; line-height: 1.8; color: #2b3554; }
+  .bp-body > p:first-child { font-size: 19.5px; line-height: 1.7; color: #0a1230; }
+  .bp-body h2 { position: relative; margin: 48px 0 16px; padding-left: 18px; font-size: clamp(22px, 2.3vw, 28px); scroll-margin-top: 90px; }
+  .bp-body h2::before { content: ''; position: absolute; left: 0; top: 0.18em; bottom: 0.18em; width: 5px; border-radius: 5px; background: linear-gradient(180deg, #48d6ff, #2563ff); }
+  .bp-body h3 { margin-top: 28px; }
+  .bp-body p { color: #2b3554; }
+  .bp-body strong { color: #0a1230; }
+  .bp-body a { color: #2563ff; font-weight: 600; }
+  .bp-body ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
+  .bp-body ul li { position: relative; padding: 12px 16px 12px 48px; border-radius: 14px; background: #f6f8fd; box-shadow: inset 0 0 0 1px var(--line); line-height: 1.6; }
+  .bp-body ul li::before { content: ''; position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; border-radius: 50%;
+    background: #2563ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+  .bp-body ol { list-style: none; padding: 0; margin: 0 0 20px; counter-reset: st; display: grid; gap: 12px; }
+  .bp-body ol li { position: relative; counter-increment: st; padding: 14px 18px 14px 62px; border-radius: 16px; background: #fff; box-shadow: 0 1px 0 rgba(10,18,48,0.03), 0 14px 30px -24px rgba(10,18,48,0.4), inset 0 0 0 1px var(--line); line-height: 1.6; }
+  .bp-body ol li::before { content: counter(st); position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 30%; display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(145deg, #60a5fa, #2563eb); box-shadow: 0 8px 16px -6px #2563eb; }
+  .bp-body table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0 28px; font-size: 15px; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px -32px rgba(10,18,48,0.5); }
+  .bp-body th { background: linear-gradient(150deg, #0a1236, #1846d6); color: #fff; font-weight: 600; text-align: left; padding: 14px 16px; }
+  .bp-body td { padding: 13px 16px; border-top: 1px solid var(--line); background: #fff; }
+  .bp-body tr:nth-child(even) td { background: #f8faff; }
+  .bp-body td:nth-child(2) { font-weight: 700; color: #1846d6; white-space: nowrap; }
+  .bp-body blockquote { margin: 20px 0; padding: 18px 22px; border-radius: 16px; background: #fff7ef; box-shadow: inset 4px 0 0 #ea580c; color: #5a3a1c; }
+  .bp-body code { padding: 2px 6px; border-radius: 6px; background: #eef2fb; font-size: 0.9em; }
+  .bp-svc { display: grid; grid-template-columns: 200px 1fr; margin-top: 44px; border-radius: 22px; overflow: hidden; text-decoration: none; color: inherit; background: #f6f8fd; box-shadow: inset 0 0 0 1px var(--line); }
+  .bp-svc-art { position: relative; min-height: 150px; background: linear-gradient(180deg, #eef3ff, #dfe8fb); }
+  .bp-svc-art .sa { inset: 10%; width: auto; height: auto; }
+  .bp-svc-body { display: grid; gap: 4px; align-content: center; padding: 20px 24px; }
+  .bp-svc-body small { font-size: 13px; font-weight: 700; color: #2563ff; }
+  .bp-svc-body b { font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; }
+  .bp-svc-body > span { color: var(--mut); font-size: 15px; line-height: 1.5; }
+  .bp-svc-body em { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 15px; color: #2563ff; }
+  .bp-side { position: sticky; top: 84px; display: grid; gap: 16px; }
+  .bp-toc { padding: 22px; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px -36px rgba(10,18,48,0.4); }
+  .bp-toc b { font-size: 14px; color: var(--mut); }
+  .bp-toc ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; counter-reset: t; }
+  .bp-toc li { counter-increment: t; }
+  .bp-toc a { display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14.5px; line-height: 1.4; text-decoration: none; color: #2b3554; }
+  .bp-toc a::before { content: counter(t); flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #2563ff; background: #eef3ff; }
+  .bp-toc a:hover { background: #f3f6fc; color: #2563ff; }
+  .bp-help { display: grid; justify-items: start; gap: 6px; padding: 22px; border-radius: 22px; color: #fff; background: radial-gradient(100% 100% at 100% 0%, rgba(72,214,255,0.35), transparent 60%), linear-gradient(150deg, #0a1236, #1846d6 140%); }
+  .bp-help img { width: 58px; height: 58px; }
+  .bp-help b { font-family: var(--display); font-size: 19px; letter-spacing: -0.02em; }
+  .bp-help p { margin: 0 0 10px; font-size: 14.5px; color: rgba(255,255,255,0.8); line-height: 1.55; }
+  .bp-help .pg-btn { height: 46px; padding: 0 18px; font-size: 15px; }
+  .bp-more { margin-top: 80px; }
+  @media (max-width: 960px) {
+    .bp { grid-template-columns: 1fr; }
+    .bp-side { position: static; order: -1; }
+    .bp-help { display: none; }
+  }
+  @media (max-width: 640px) {
+    .bp-main { padding: 24px 18px 28px; border-radius: 22px; }
+    .bp-body { font-size: 16.5px; }
+    .bp-body > p:first-child { font-size: 18px; }
+    .bp-body table { display: block; overflow-x: auto; }
+    .bp-svc { grid-template-columns: 1fr; }
+    .bp-svc-art { min-height: 140px; }
+  }
+</style>
