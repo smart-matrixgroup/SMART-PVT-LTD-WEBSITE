@@ -2,6 +2,7 @@
 import Icon from '../Icon.astro';
 import Price from '../Price.astro';
 import Social from '../Social.astro';
+import GoogleReview from '../GoogleReview.astro';
 import ServiceArt from '../ServiceArt.astro';
 import LangSwitch from '../LangSwitch.astro';
 import '../../styles/desktop.css';
@@ -417,18 +418,9 @@ const kbFeatures = [
             ))}
           </div>
         )}
-        <div class="greview" data-rv="up">
-          <div class="g-stars" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={22} stroke={1.4} />)}
-          </div>
-          <div class="g-copy">
-            <h3 class="h4">SMART on Google</h3>
-            <p>Read reviews, see photos and get directions to our Trincomalee office. Worked with us? A short review helps other businesses find us.</p>
-          </div>
-          <div class="g-actions">
-            <a class="btn btn-ghost-d btn-sm" href={c.googleProfileUrl} target="_blank" rel="noopener">See our Google profile</a>
-            <a class="btn btn-primary btn-sm" href={c.googleReviewUrl} target="_blank" rel="noopener"><Icon name="star" size={18} stroke={2} /> Write a review</a>
-          </div>
+        <div class="grv-wrap" data-rv="up">
+          <GoogleReview variant="wide" />
+          <a class="grv-profile" href={c.googleProfileUrl} target="_blank" rel="noopener">See all our reviews and photos on Google <Icon name="arrow" size={16} stroke={2.4} /></a>
         </div>
       </div>
     </section>
@@ -508,6 +500,7 @@ const kbFeatures = [
         <p>{company.tagline}</p>
         <p class="foot-area">Software company in Trincomalee, Eastern Province, working with businesses across Sri Lanka and abroad.</p>
         <Social size="sm" labels={false} class="foot-social" />
+        <GoogleReview variant="pill" class="foot-review" />
       </div>
       <div>
         <h4>Services</h4>

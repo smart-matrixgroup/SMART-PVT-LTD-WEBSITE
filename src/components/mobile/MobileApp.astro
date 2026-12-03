@@ -2,6 +2,7 @@
 import Icon from '../Icon.astro';
 import Price from '../Price.astro';
 import Social from '../Social.astro';
+import GoogleReview from '../GoogleReview.astro';
 import LangSwitch from '../LangSwitch.astro';
 import '../../styles/mobile.css';
 import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl } from '../../data/site';
@@ -170,6 +171,7 @@ const reg = company.registration;
           </div>
         </>
       )}
+      <div class="m-grv m-rv"><GoogleReview variant="wide" /></div>
       <div class="m-home-social m-rv"><Social size="sm" labels={false} /></div>
       <p class="m-foot-note">{company.tagline}</p>
     </section>
@@ -402,6 +404,8 @@ const reg = company.registration;
         <li><a class="m-cell m-cell-btn" href={directionsUrl} target="_blank" rel="noopener"><span class="t3d tone-orange" style="--s:34px"><Icon name="pin" size={17} stroke={2} /></span><span class="m-cell-main"><small>Office</small><b>{mapQuery}</b></span></a></li>
         <li><span class="m-cell"><span class="t3d tone-indigo" style="--s:34px"><Icon name="clock" size={17} stroke={2} /></span><span class="m-cell-main"><small>Hours</small><b>{c.hours.map((h) => <>{h.days}: <span class="nw">{h.time}</span><br /></>)}</b></span></span></li>
       </ul>
+
+      <div class="m-grv m-rv"><GoogleReview variant="wide" /></div>
 
       <div class="m-card m-follow m-rv">
         <div class="m-card-h"><span class="t3d tone-pink" style="--s:34px"><Icon name="heart" size={17} stroke={2} /></span><b>Follow SMART</b></div>

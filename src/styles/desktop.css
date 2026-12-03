@@ -921,3 +921,9 @@
 .work-all { margin: 40px 0 0; text-align: center; }
 .quote.quote-wide { grid-column: 1 / -1; }
 .quote.quote-wide blockquote { font-size: 19px; }
+
+.grv-wrap { display: grid; gap: 14px; justify-items: center; }
+.grv-wrap .grv { width: 100%; }
+.grv-profile { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--electric); text-decoration: none; }
+.grv-profile:hover { text-decoration: underline; }
+.foot-review { margin-top: 16px; color: #fde68a; }

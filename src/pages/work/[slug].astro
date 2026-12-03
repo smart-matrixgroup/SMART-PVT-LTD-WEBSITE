@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
+import GoogleReview from '../../components/GoogleReview.astro';
 import { projects, services, visibleTestimonials, company, SITE_URL } from '../../data/site';
 import type { IconName } from '../../data/site';
 
@@ -103,6 +104,8 @@ const facts = [
         </figure>
       </section>
     )}
+
+    <section class="pg-sec" data-pg-rv><GoogleReview variant="wide" /></section>
 
     <section class="pg-sec">
       <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Services used</span><h2>Want something like this?</h2>

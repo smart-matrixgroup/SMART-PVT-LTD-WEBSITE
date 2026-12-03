@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
 import ServiceArt from '../components/ServiceArt.astro';
+import GoogleReview from '../components/GoogleReview.astro';
 import { services, projects, company, directionsUrl, visibleTestimonials } from '../data/site';
 import { locationSeo } from '../data/seo-pages';
 const c = company.contact;
@@ -103,7 +104,7 @@ const facts = [
             </figure>
           ))}
         </div>
-        <p style="margin-top:18px" data-pg-rv><a href={c.googleReviewUrl} target="_blank" rel="noopener">Worked with us? Leave a Google review</a></p>
+        <div style="margin-top:24px" data-pg-rv><GoogleReview variant="wide" /></div>
       </section>
     )}
   </div>
