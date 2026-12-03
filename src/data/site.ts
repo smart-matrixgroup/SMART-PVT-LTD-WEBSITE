@@ -312,63 +312,221 @@ export const services: Service[] = [
 ];
 
 export type Project = {
+  /** Case study URL: /work/<slug> */
+  slug: string;
+  /** Shown everywhere as the site name. Never show a raw GitHub URL here. */
   name: string;
+  /** Where "Visit site" goes (may differ from name until a domain is connected). */
   url?: string;
   kind: string;
+  client: string;
+  industry: string;
+  location: string;
+  year?: string;
   summary: string;
   image?: string;
   /** True when image is a tall phone screenshot, not a browser one. */
   phone?: boolean;
   status?: string;
+  /** Case study content */
+  challenge: string;
+  solution: string;
+  features: { title: string; text: string }[];
+  highlights: string[];
+  services: string[]; // service ids used
+  gallery: string[];  // 3 laptop screenshots, then a phone screenshot
+  testimonialName?: string;
+  seoTitle: string;
+  seoDescription: string;
 };
 
 export const projects: Project[] = [
   {
-    // Shown as shalashian.com; the link opens the current live copy until the domain is connected.
-    // TODO(owner): change url to 'https://shalashian.com' once the domain points to the site.
-    name: 'shalashian.com',
-    url: 'https://smart-matrixgroup.github.io/SHALASHIAN-PORTFOLIO/',
-    kind: 'Portfolio Website',
-    summary: 'Portfolio for the Chairman and Managing Director of Matrix Group, a business and tax consultant.',
-    image: '/img/work-shalashian.webp',
+    slug: 'scbcmatrix',
+    name: 'scbcmatrix.com',
+    url: 'https://scbcmatrix.com',
+    kind: 'Business Website',
+    client: 'S&C Business Consultants (Pvt) Ltd',
+    industry: 'Accounting, tax and business consultancy',
+    location: 'Sri Lanka',
+    summary: 'Website for an accounting and tax consultancy, with a live income tax calculator, 2025/26 tax rate guides and seven service pages.',
+    image: '/img/work-scbc.webp',
+    challenge: 'SCBC helps hundreds of Sri Lankan businesses with registration, accounts, tax and audits. Clients kept asking the same tax questions, and the firm needed a professional site that builds trust, explains each service clearly and brings in consultation requests.',
+    solution: 'We built a fast, professional business website with a free Income Tax Calculator right in the hero, a Tax Rates 2025/26 guide based on Inland Revenue figures, a dedicated page for each of the seven services and clear routes to a free consultation on WhatsApp.',
+    features: [
+      { title: 'Live income tax calculator', text: 'Visitors enter monthly or yearly income and instantly see tax-free relief, taxable income, effective rate and tax payable for the 2025/26 assessment year.' },
+      { title: 'Seven service pages', text: 'Company registration, accounting and bookkeeping, taxation, auditing, loan proposals, project reports and visa business proposals, each explained in plain language.' },
+      { title: 'Free resources hub', text: 'Tax Rates 2025/26 rate card, the full calculator and insight guides on Sri Lankan tax and compliance changes.' },
+      { title: 'Trust signals', text: 'Track record figures, the advantages of working with SCBC and client testimonials, placed where a first-time visitor needs reassurance.' },
+      { title: 'Consultation funnel', text: '"Get a free consultation" buttons on every section, WhatsApp chat and a client portal link for existing customers.' },
+      { title: 'Mobile first', text: 'A clean layout that works on any phone, so business owners can check their tax on the go.' },
+    ],
+    highlights: ['Income tax calculator', 'Tax rates 2025/26', '7 service pages', 'Free consultation on WhatsApp', 'Client portal link'],
+    services: ['websites-web-apps', 'digital-marketing'],
+    gallery: ['/img/work/scbc-0.webp', '/img/work/scbc-1.webp', '/img/work/scbc-2.webp', '/img/work/scbc-m.webp'],
+    testimonialName: 'Shalashian Deo',
+    seoTitle: 'SCBC website case study: accounting firm website with tax calculator | SMART',
+    seoDescription: 'How SMART built scbcmatrix.com for S&C Business Consultants: a Sri Lankan accounting and tax firm website with a live income tax calculator and 2025/26 tax guides.',
   },
   {
+    slug: 'shalashian',
+    name: 'shalashian.com',
+    // TODO(owner): change to 'https://shalashian.com' once the domain points to the site.
+    url: 'https://smart-matrixgroup.github.io/SHALASHIAN-PORTFOLIO/',
+    kind: 'Portfolio Website',
+    client: 'Shalashian Deo',
+    industry: 'Business and tax consultancy',
+    location: 'Trincomalee, Sri Lanka',
+    year: '2026',
+    summary: 'Executive portfolio for the Chairman and Managing Director of Matrix Group, a business and tax consultant.',
+    image: '/img/work-shalashian.webp',
+    challenge: 'As chairman of a five-company group, Shalashian needed one place that presents his credentials, his companies and his journey with the polish expected by investors, banks and corporate clients.',
+    solution: 'We designed a premium personal brand site with an animated portrait hero, his professional credentials, a Matrix Group section that links each company, a fourteen-year career timeline and a downloadable CV, with direct WhatsApp, call and email buttons.',
+    features: [
+      { title: 'Executive hero', text: 'Portrait with an animated orbit, title, key credentials (Registered Auditor, Authorised Tax Agent, CA Finalist, MAAT) and a "500+ clients served" badge.' },
+      { title: 'Matrix Group showcase', text: 'Five companies under one vision, each with its own card and link, including SCBC, Deo Matrix and Matrix Auditors.' },
+      { title: 'Career journey', text: 'A fourteen-year timeline from audit trainee in Trincomalee, through Big Four promotions, to founding SCBC and Matrix Group.' },
+      { title: 'Services', text: 'Corporate legal, income tax, and accounts and assurance, presented for business owners who need a trusted advisor.' },
+      { title: 'One-tap contact', text: 'Download CV as PDF, WhatsApp, call and email from anywhere on the page, plus all social profiles.' },
+    ],
+    highlights: ['Animated portrait hero', 'Group companies section', 'Career timeline', 'Downloadable CV', 'WhatsApp, call, email'],
+    services: ['portfolio-website'],
+    gallery: ['/img/work/shalashian-0.webp', '/img/work/shalashian-1.webp', '/img/work/shalashian-2.webp', '/img/work/shalashian-m.webp'],
+    seoTitle: 'Shalashian Deo portfolio website case study | SMART',
+    seoDescription: 'Executive portfolio website for Shalashian Deo, Chairman of Matrix Group, built by SMART in Trincomalee: animated hero, group companies, career timeline and CV download.',
+  },
+  {
+    slug: 'mehala',
     name: 'mehala.me',
     url: 'https://mehala.me',
     kind: 'Portfolio Website',
+    client: 'Mehala Thandayuthapani',
+    industry: 'Business development and operations',
+    location: 'Dubai, UAE',
     summary: 'Portfolio for a business development and operations professional based in Dubai.',
     image: '/img/work-mehala.webp',
+    challenge: 'Mehala was moving her career to Dubai and needed more than a CV: a site that shows seven years of UK and Sri Lankan experience, real projects and measurable impact to recruiters.',
+    solution: 'We built a recruiter-ready portfolio with impact figures up front, six capability areas, an interactive career timeline filtered by country, featured project case studies with galleries, and a contact form aimed at Dubai opportunities.',
+    features: [
+      { title: 'Measurable impact', text: 'Key results shown first, so a recruiter understands her value in seconds.' },
+      { title: 'Six capability areas', text: 'Business development, operations and process improvement, data and performance, customer experience, supplier quality and compliance, and people leadership.' },
+      { title: 'Filterable experience', text: 'Professional experience with All, UK and Sri Lanka filters and a clear career journey.' },
+      { title: 'Featured projects', text: 'Piccadilly Parlour, Ratata Café, Trincorini Restaurant and an easyJet flight food product launch, each with photos and a case study.' },
+      { title: 'Skills and proof', text: 'Top skills, education and certifications, with a downloadable resume.' },
+      { title: 'Contact for opportunities', text: 'A direct message form, copy-email button and WhatsApp, written for roles in Dubai.' },
+    ],
+    highlights: ['Impact metrics', 'Country filter', 'Project case studies', 'Resume download', 'Contact form'],
+    services: ['portfolio-website'],
+    gallery: ['/img/work/mehala-0.webp', '/img/work/mehala-1.webp', '/img/work/mehala-2.webp', '/img/work/mehala-m.webp'],
+    testimonialName: 'Mehala Thandayuthapani',
+    seoTitle: 'mehala.me portfolio website case study | SMART',
+    seoDescription: 'Recruiter-ready portfolio website for a Dubai-based business development professional: impact metrics, filterable experience, project case studies and contact form. Built by SMART.',
   },
   {
+    slug: 'vaikunthan',
     name: 'vaikunthan.com',
     url: 'https://vaikunthan.com',
     kind: 'Portfolio Website',
+    client: 'K. Vaikunthan',
+    industry: 'Real estate, contracting, manpower and energy',
+    location: 'Dubai and Sri Lanka',
     summary: 'Portfolio for a Sri Lankan business connector working between Dubai and Sri Lanka.',
     image: '/img/work-vaikunthan.webp',
+    challenge: 'Vaikunthan runs ventures in real estate, technical contracting, manpower and renewable energy across two countries. Investors and partners needed a single, confident overview and an easy way to connect.',
+    solution: 'We built a bold one-page site that presents each venture, the kinds of collaboration he offers and upcoming events, with a one-tap "Save contact" vCard and WhatsApp buttons throughout.',
+    features: [
+      { title: 'Ventures at a glance', text: 'Real estate and property advisory, electromechanical and technical contracting, human resources and manpower, renewable energy, and business setup and tourism.' },
+      { title: 'Collaboration', text: 'Clear routes for real estate deals, trading partnerships and subcontracting.' },
+      { title: 'Events', text: 'A section for Global Horizons, Sri Lanka 2026 and future meetings.' },
+      { title: 'Save contact', text: 'A one-tap .vcf download so partners can save his details straight to their phone.' },
+      { title: 'WhatsApp everywhere', text: 'Five WhatsApp touchpoints so a conversation is always one tap away.' },
+    ],
+    highlights: ['Ventures overview', 'Collaboration routes', 'Events section', 'Save contact (vCard)', 'WhatsApp'],
+    services: ['portfolio-website'],
+    gallery: ['/img/work/vaikunthan-0.webp', '/img/work/vaikunthan-1.webp', '/img/work/vaikunthan-2.webp', '/img/work/vaikunthan-m.webp'],
+    testimonialName: 'K. Vaikunthan',
+    seoTitle: 'vaikunthan.com business portfolio case study | SMART',
+    seoDescription: 'One-page business portfolio for K. Vaikunthan, Dubai and Sri Lanka: ventures, collaboration, events and one-tap vCard. Built by SMART, Trincomalee.',
   },
   {
+    slug: 'lovecakehouse',
     name: 'lovecakehouse.com',
     url: 'https://lovecakehouse.com',
     kind: 'Business Website',
+    client: 'Love Cake House',
+    industry: 'Bakery and cakes',
+    location: 'Trincomalee, Sri Lanka',
     summary: 'Website for a homemade cake shop in Trincomalee, with their full cake gallery and WhatsApp ordering.',
     image: '/img/work-lovecakehouse.webp',
+    challenge: 'Love Cake House shared cake photos on social media, but customers had no easy way to browse every design and order for a date.',
+    solution: 'We built a warm, photo-led website with a filterable cake menu, an "Order on WhatsApp" button on every cake, an order form with a date picker, and a map with directions to the shop.',
+    features: [
+      { title: 'Cake menu with filters', text: 'All cakes, birthday, wedding and anniversary, normal cakes and cupcakes, each with large photos.' },
+      { title: 'Order on WhatsApp', text: 'Every cake has its own WhatsApp button that opens a ready-to-send order message.' },
+      { title: 'Order form', text: 'Name, cake type, event date and notes, so orders arrive complete.' },
+      { title: 'Find the shop', text: 'Embedded Google Map with a Directions button.' },
+      { title: 'Our story', text: 'About and story sections that show the people behind the cakes.' },
+    ],
+    highlights: ['Filterable cake gallery', 'WhatsApp on every cake', 'Order form with date', 'Google Map', 'Local SEO'],
+    services: ['portfolio-website', 'digital-marketing'],
+    gallery: ['/img/work/lovecake-0.webp', '/img/work/lovecake-1.webp', '/img/work/lovecake-2.webp', '/img/work/lovecake-m.webp'],
+    testimonialName: 'Love Cake House',
+    seoTitle: 'Love Cake House website case study, Trincomalee | SMART',
+    seoDescription: 'Cake shop website for Love Cake House in Trincomalee: filterable cake gallery, WhatsApp ordering on every cake, order form and map. Built by SMART.',
   },
   {
+    slug: 'uncampus',
     name: 'uncampusacademy.com',
     url: 'https://uncampusacademy.com',
     kind: 'Business Website',
-    summary: 'Website for UnCampus Academy, an education academy.',
-    // TODO(owner): replace this cover with a real screenshot of the site.
+    client: 'UN Campus Academy',
+    industry: 'Education',
+    location: 'Sri Lanka',
+    year: '2025',
+    summary: 'Education website for UN Campus Academy, with course catalogue, applications, accreditations and student login.',
     image: '/img/work-uncampus.webp',
+    challenge: 'UN Campus needed a site that students and parents can trust: courses, accreditations, leadership and events in one place, with a simple way to apply and for students to log in.',
+    solution: 'We built a full education website with a course catalogue, online applications, accreditation and partner sections, leadership profiles, upcoming events, alumni, FAQs, a contact form, newsletter signup and a student login.',
+    features: [
+      { title: 'Course catalogue', text: 'IELTS preparation and diplomas in graphic design, business management and spoken English, each with its own page.' },
+      { title: 'Apply now', text: 'Application and enquiry forms reachable from every page.' },
+      { title: 'Accreditations', text: 'LAPT (London Academy of Professional Training), ISO certification, IDP IELTS partnership and ICVE certification shown clearly.' },
+      { title: 'People and events', text: 'Leadership profiles, upcoming events, collaborations and outstanding alumni.' },
+      { title: 'Student tools', text: 'Student login, newsletter signup, FAQs, working hours and WhatsApp chat.' },
+    ],
+    highlights: ['Course catalogue', 'Online applications', 'Accreditations', 'Events and alumni', 'Student login'],
+    services: ['websites-web-apps'],
+    gallery: ['/img/work/uncampus-0.webp', '/img/work/uncampus-1.webp', '/img/work/uncampus-2.webp', '/img/work/uncampus-m.webp'],
+    testimonialName: 'Prof. Balaratnam Rajeendran',
+    seoTitle: 'UN Campus Academy website case study | SMART',
+    seoDescription: 'Education website for UN Campus Academy: course catalogue, online applications, accreditations, events and student login. Built by SMART in 2025.',
   },
   {
+    slug: 'kadabook',
     name: 'KadaBook',
     url: 'https://kadabook.app',
     kind: 'Mobile App',
+    client: 'SMART (our own product)',
+    industry: 'Retail and shops',
+    location: 'Sri Lanka',
     summary: 'Our own shop billing and accounting app, built in Sri Lanka for Sri Lankan shops.',
     image: '/img/kadabook-ui-home.webp',
     phone: true,
     status: 'Coming to Google Play',
+    challenge: 'Most small shops still run on paper notebooks for sales, stock and credit, which makes daily profit and customer balances hard to track.',
+    solution: 'We designed and built KadaBook, a billing, stock and credit book app in English, Tamil and Sinhala, plus its product website kadabook.app with feature tours, screens and language versions.',
+    features: [
+      { title: 'Quick sale and receipts', text: 'Bill in seconds, print on Bluetooth printers or share on WhatsApp.' },
+      { title: 'Credit book', text: 'Customer balances with WhatsApp reminders.' },
+      { title: 'Stock and reports', text: 'Low stock filter and daily, weekly and monthly profit reports.' },
+      { title: 'Kitchen costing', text: 'Recipe and stock engine for food businesses.' },
+      { title: 'Three languages', text: 'The app and website work in English, Tamil and Sinhala.' },
+    ],
+    highlights: ['Billing and receipts', 'Credit book', 'Stock and reports', 'EN · TA · SI', 'kadabook.app website'],
+    services: ['kadabook', 'mobile-apps'],
+    gallery: ['/img/work/kadabook-0.webp', '/img/work/kadabook-1.webp', '/img/work/kadabook-2.webp', '/img/work/kadabook-m.webp'],
+    seoTitle: 'KadaBook app and website case study | SMART',
+    seoDescription: 'KadaBook, the shop billing and credit book app by SMART for Sri Lankan shops, and its product website kadabook.app in English, Tamil and Sinhala.',
   },
 ];
 
@@ -429,6 +587,16 @@ export type Testimonial = {
 };
 
 export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "SMART built scbcmatrix.com for S&C Business Consultants and my personal website, and both have changed how clients see us. They understood our accounting and tax business from the first meeting, turned complex services into clear pages, and added a live tax calculator our clients use every week. The work is fast, professional and exactly the standard I expect for Matrix Group. I recommend SMART to any business that wants a website it can be proud of.",
+    name: 'Shalashian Deo',
+    role: 'Chairman & Managing Director, Matrix Group · S&C Business Consultants',
+    photo: '/img/client-shalashian.webp',
+    site: 'https://scbcmatrix.com',
+    // Client gave permission to publish (confirmed by SMART, 4 Dec 2026).
+    approved: true,
+  },
   {
     quote:
       "I wanted a website that looked as professional as my CV, and SMART got it right the first time. They understood exactly the style I had in mind, kept me updated on WhatsApp the whole way, and the site was live within the week. I now share mehala.me with recruiters without a second thought.",

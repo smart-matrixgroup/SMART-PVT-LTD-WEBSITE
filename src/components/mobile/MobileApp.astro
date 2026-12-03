@@ -134,7 +134,7 @@ const reg = company.registration;
       <div class="m-sec-h m-rv"><h3>Live work</h3><button type="button" data-goto="work">See all</button></div>
       <div class="m-carousel">
         {projects.filter((p) => p.image && !p.phone).map((p) => (
-          <a class="m-wcard" href={p.url} target="_blank" rel="noopener">
+          <a class="m-wcard" href={`/work/${p.slug}`}>
             <span class="m-wcard-frame"><i></i><i></i><i></i></span>
             <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" decoding="async" />
             <span class="m-wcard-meta"><b>{p.name}</b><small>{p.kind}</small></span>
@@ -257,7 +257,7 @@ const reg = company.registration;
             )}
             <div class="m-work-body">
               <div><b>{p.name}</b><small>{p.status ?? p.kind}</small></div>
-              {p.url && <a class="m-pill-btn" href={p.url} target="_blank" rel="noopener">Visit</a>}
+              <a class="m-pill-btn" href={`/work/${p.slug}`}>Details</a>
             </div>
             <p>{p.summary}</p>
           </article>

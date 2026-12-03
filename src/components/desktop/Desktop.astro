@@ -239,7 +239,7 @@ const kbFeatures = [
       <div class="wrap">
         <div class="sec-head">
           <h2 id="work-title" class="h2">Live work you can open today.</h2>
-          <p class="lede" data-rv="up">Real clients, real sites, online today. Open them and judge for yourself.</p>
+          <p class="lede" data-rv="up">Real clients, real sites, online today. Open any project to see what we built for each client.</p>
         </div>
         <div class="work-grid" data-rv-group="lift">
           {projects.filter((p) => p.url).map((p) => (
@@ -279,7 +279,7 @@ const kbFeatures = [
               </div>
             </div>
             ) : (
-            <a class:list={['work', { 'work-feat': oddWeb && p === firstWeb }]} href={p.url} target="_blank" rel="noopener" data-tilt>
+            <a class:list={['work', { 'work-feat': oddWeb && p === firstWeb }]} href={`/work/${p.slug}`} data-tilt>
               <div class="browser">
                 <div class="browser-bar"><i></i><i></i><i></i><span>{p.name}</span></div>
                 <img src={p.image} width="1080" height="675" loading="lazy" decoding="async" alt={`Screenshot of ${p.name}`} />
@@ -291,10 +291,12 @@ const kbFeatures = [
                 </div>
                 <span class="pill">{p.status ?? p.kind}</span>
               </div>
+              <span class="work-more">View case study <Icon name="arrow" size={16} stroke={2.4} /></span>
             </a>
             )
           ))}
         </div>
+        <p class="work-all"><a class="btn btn-dark" href="/work">See all case studies</a></p>
       </div>
     </section>
 
@@ -402,7 +404,7 @@ const kbFeatures = [
         {visibleTestimonials.length > 0 && (
           <div class="quotes" data-rv-group="lift">
             {visibleTestimonials.map((t) => (
-              <figure class:list={['quote', { pending: !t.approved }]}>
+              <figure class:list={['quote', { pending: !t.approved, 'quote-wide': visibleTestimonials.length % 2 === 1 && t === visibleTestimonials[0] }]}>
                 {!t.approved && <span class="dev-flag">Waiting for client OK (dev only)</span>}
                 <span class="q-mark" aria-hidden="true">“</span>
                 <blockquote>{t.quote}</blockquote>
@@ -518,6 +520,7 @@ const kbFeatures = [
           <li><a href="#work">Our work</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="/software-company-trincomalee">Software company in Trincomalee</a></li>
+          <li><a href="/work">Case studies</a></li>
           <li><a href="/blog">Blog and guides</a></li>
         </ul>
       </div>

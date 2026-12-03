@@ -89,7 +89,7 @@ const facts = [
         <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Live examples</span><h2>Websites we built, online today</h2></div>
         <div class="pg-grid-2">
           {work.map((p) => (
-            <a class="pg-card sv-work" href={p.url} target="_blank" rel="noopener" data-pg-rv>
+            <a class="pg-card sv-work" href={`/work/${p.slug}`} data-pg-rv>
               <span class="sv-browser"><i></i><i></i><i></i><em>{p.name}</em></span>
               <img src={p.image} width="1080" height="675" alt={`Screenshot of ${p.name}`} loading="lazy" />
               <span class="sv-work-meta"><b>{p.name}</b><small>{p.summary}</small></span>

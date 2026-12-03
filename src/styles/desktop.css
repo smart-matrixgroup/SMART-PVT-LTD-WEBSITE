@@ -913,3 +913,11 @@
 .work.work-feat .h4 { font-size: 30px; letter-spacing: -0.03em; }
 .work.work-feat .work-meta p { font-size: 17px; margin-top: 10px; max-width: 24em; }
 .work.work-feat .pill { order: -1; margin-bottom: 14px; }
+
+.work-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 700; font-size: 15px; color: var(--electric); }
+.work-more svg { transition: transform 0.3s var(--ease-out); }
+.work:hover .work-more svg { transform: translateX(4px); }
+.work.work-feat .work-more { margin-top: 18px; }
+.work-all { margin: 40px 0 0; text-align: center; }
+.quote.quote-wide { grid-column: 1 / -1; }
+.quote.quote-wide blockquote { font-size: 19px; }
