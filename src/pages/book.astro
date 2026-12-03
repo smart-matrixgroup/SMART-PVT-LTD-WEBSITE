@@ -1,0 +1,101 @@
+---
+// Booking page for the Google Business Profile "Bookings" link.
+// The form opens WhatsApp with the request ready to send; nothing is stored on the server.
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { services, company, waLink } from '../data/site';
+const c = company.contact;
+const steps = [
+  { t: 'Pick a service and time', d: 'Choose what you need and when suits you.' },
+  { t: 'Send on WhatsApp', d: 'Your request opens in WhatsApp, ready to send.' },
+  { t: 'We confirm', d: 'A person from our team confirms the time, usually within an hour.' },
+];
+---
+<Page title="Book a Free Consultation | SMART Software Company, Trincomalee"
+  description="Book a free 30-minute consultation with SMART in Trincomalee: websites, apps, POS, WhatsApp automation and digital marketing. Visit our office, call or meet on WhatsApp."
+  path="/book" h1="Book a free consultation" kicker="Free · 30 minutes · No obligation"
+  lede="Tell us what you need. We'll talk through the options, show examples and give you an exact price. At our Trincomalee office, on a call, or on WhatsApp video."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Book a consultation' }]} art="/img/head-400.webp"
+  waText="Hi SMART, I'd like to book a free consultation.">
+  <div class="pg-wrap bk">
+    <form class="pg-card bk-form" data-book novalidate>
+      <h2>Your booking</h2>
+      <label>Your name<input name="name" autocomplete="name" required placeholder="e.g. Nimal Perera" /></label>
+      <label>Business name<input name="business" autocomplete="organization" placeholder="Optional" /></label>
+      <label>Service
+        <select name="service">{services.map((s) => <option>{s.name}</option>)}<option>Not sure yet</option></select>
+      </label>
+      <div class="bk-row">
+        <label>Preferred date<input type="date" name="date" required /></label>
+        <label>Preferred time
+          <select name="time"><option>Morning (9–12)</option><option>Afternoon (12–3)</option><option>Evening (3–6)</option></select>
+        </label>
+      </div>
+      <fieldset class="bk-mode">
+        <legend>How should we meet?</legend>
+        <label><input type="radio" name="mode" value="At your Trincomalee office" checked /><span><Icon name="pin" size={18} stroke={2} />At your office</span></label>
+        <label><input type="radio" name="mode" value="Phone call" /><span><Icon name="call" size={18} stroke={2} />Phone call</span></label>
+        <label><input type="radio" name="mode" value="WhatsApp video" /><span><Icon name="whatsapp" size={18} stroke={2} />WhatsApp video</span></label>
+      </fieldset>
+      <label>Anything we should know?<textarea name="note" rows="3" placeholder="Tell us a little about your business"></textarea></label>
+      <button class="pg-btn pg-btn-wa bk-send" type="submit"><Icon name="whatsapp" size={20} /> Send booking on WhatsApp</button>
+      <p class="bk-note">Opens WhatsApp with your booking ready. Prefer to call? <a href={`tel:${c.phone}`}>{c.phoneDisplay}</a></p>
+    </form>
+    <aside class="bk-side">
+      <ol class="bk-steps">{steps.map((s, i) => <li><span>{i + 1}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>)}</ol>
+      <div class="pg-card bk-info">
+        <h3>Opening hours</h3>
+        <ul>{c.hours.map((h) => <li><Icon name="clock" size={16} stroke={2} />{h.days}: {h.time}</li>)}</ul>
+        <h3>Office</h3>
+        <p>{c.address}, {c.city} {c.postalCode}</p>
+      </div>
+    </aside>
+  </div>
+</Page>
+
+<script define:vars={{ wa: c.whatsapp }}>
+  const f = document.querySelector('[data-book]');
+  const d = f.querySelector('[name=date]');
+  d.min = new Date().toISOString().slice(0, 10);
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const g = (n) => (f.querySelector(`[name=${n}]`)?.value || '').trim();
+    const mode = f.querySelector('[name=mode]:checked')?.value || '';
+    if (!g('name')) { f.querySelector('[name=name]').focus(); return; }
+    if (!g('date')) { d.focus(); return; }
+    const msg = [`Hi SMART, I'd like to book a free consultation.`, `Name: ${g('name')}`, g('business') && `Business: ${g('business')}`,
+      `Service: ${g('service')}`, `When: ${g('date')}, ${g('time')}`, `Meeting: ${mode}`, g('note') && `Note: ${g('note')}`].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .bk { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+  .bk-form { display: grid; gap: 16px; padding: 32px; }
+  .bk-form h2 { margin: 0 0 4px !important; }
+  .bk-form label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: #36405e; }
+  .bk-form input, .bk-form select, .bk-form textarea { font: inherit; font-size: 16px; font-weight: 500; color: #0a1230; padding: 13px 14px; border-radius: 14px; border: 0; background: #f4f7fd; box-shadow: inset 0 0 0 1px #dbe3f2; }
+  .bk-form input:focus, .bk-form select:focus, .bk-form textarea:focus { outline: none; box-shadow: inset 0 0 0 2px #2563ff; background: #fff; }
+  .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bk-mode { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .bk-mode legend { font-size: 14.5px; font-weight: 600; color: #36405e; margin-bottom: 6px; }
+  .bk-mode label { display: block; }
+  .bk-mode input { position: absolute; opacity: 0; }
+  .bk-mode span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 16px; text-align: center; font-size: 14px; background: #f4f7fd; box-shadow: inset 0 0 0 1px #dbe3f2; cursor: pointer; transition: box-shadow 0.2s, background-color 0.2s; }
+  .bk-mode svg { color: #2563ff; }
+  .bk-mode input:checked + span { background: #eef3ff; box-shadow: inset 0 0 0 2px #2563ff; color: #0a1230; }
+  .bk-mode input:focus-visible + span { outline: 2px solid #48d6ff; outline-offset: 2px; }
+  .bk-send { width: 100%; border: 0; cursor: pointer; margin-top: 4px; }
+  .bk-note { margin: 0 !important; text-align: center; font-size: 14px; color: var(--mut) !important; }
+  .bk-note a { color: #2563ff; font-weight: 600; }
+  .bk-side { display: grid; gap: 18px; position: sticky; top: 84px; }
+  .bk-steps { list-style: none; margin: 0; padding: 24px; border-radius: 24px; display: grid; gap: 18px; color: #fff; background: radial-gradient(100% 100% at 100% 0%, rgba(72,214,255,0.3), transparent 60%), linear-gradient(150deg, #0a1236, #1846d6 140%); }
+  .bk-steps li { display: flex; gap: 14px; }
+  .bk-steps li > span { flex: none; width: 34px; height: 34px; border-radius: 30%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; background: rgba(255,255,255,0.16); }
+  .bk-steps b { font-size: 16px; } .bk-steps p { margin: 2px 0 0 !important; font-size: 14.5px; color: rgba(255,255,255,0.78) !important; }
+  .bk-info h3 { font-size: 16px !important; margin-bottom: 8px !important; }
+  .bk-info ul { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; font-size: 15px; }
+  .bk-info li { display: flex; gap: 8px; align-items: center; } .bk-info li svg { color: #2563ff; }
+  .bk-info p { margin: 0 !important; font-size: 15px; }
+  @media (max-width: 860px) { .bk { grid-template-columns: 1fr; } .bk-side { position: static; } .bk-form { padding: 22px; } .bk-mode { grid-template-columns: 1fr; } .bk-mode span { flex-direction: row; justify-content: flex-start; padding: 12px 14px; } }
+</style>
