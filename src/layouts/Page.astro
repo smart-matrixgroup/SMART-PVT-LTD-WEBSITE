@@ -25,8 +25,12 @@ interface Props {
   badge?: string;
   waText?: string;
   facts?: { k: string; v: string }[];
+  /** Smaller second line inside the H1 (keeps the main line short). */
+  h1Sub?: string;
+  /** Case-study hero: live screenshot in a browser frame + phone. */
+  shot?: { img: string; phone?: string; label: string; url?: string };
 }
-const { title, description, path, h1, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
+const { title, description, path, h1, h1Sub, shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
   waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
 const c = company.contact;
 const breadcrumbLd = {
@@ -53,7 +57,7 @@ const year = new Date().getFullYear();
       <a class="pg-cta" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> <span>WhatsApp</span></a>
     </header>
 
-    <section class="pg-hero">
+    <section class:list={['pg-hero', { 'pg-hero-cs': shot, 'pg-h1-long': shot && h1.length > 15 }]}>
       <div class="pg-hero-bg" aria-hidden="true"><span class="pg-orb o1"></span><span class="pg-orb o2"></span></div>
       <div class="pg-wrap pg-hero-in">
         <div class="pg-hero-copy">
@@ -63,14 +67,24 @@ const year = new Date().getFullYear();
             ))}
           </ol>
           {kicker && <p class="pg-kicker"><span class="pg-dot"></span>{kicker}</p>}
-          <h1>{h1}</h1>
+          <h1>{h1}{h1Sub && <span class="pg-h1-sub">{h1Sub}</span>}</h1>
           {lede && <p class="pg-lede">{lede}</p>}
           <div class="pg-hero-cta">
             <a class="pg-btn pg-btn-fill" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Chat on WhatsApp</a>
             <a class="pg-btn pg-btn-ghost" href={`tel:${c.phone}`}><Icon name="call" size={18} /> {c.phoneDisplay}</a>
           </div>
         </div>
-        {(artId || art) && (
+        {shot && (
+          <div class="pg-shot">
+            <a class="pg-shot-browser" href={shot.url} target="_blank" rel="noopener" aria-label={`Visit ${shot.label} (opens in a new tab)`}>
+              <span class="pg-shot-bar"><i></i><i></i><i></i><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{shot.label}</em></span>
+              <img src={shot.img} width="1080" height="675" alt={`${shot.label} home page`} fetchpriority="high" />
+              <span class="pg-shot-open">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+            </a>
+            {shot.phone && <span class="pg-shot-phone" aria-hidden="true"><img src={shot.phone} width="390" height="844" alt="" /></span>}
+          </div>
+        )}
+        {!shot && (artId || art) && (
           <div class="pg-visual" aria-hidden="true">
             {artId ? (
               <div class="pg-mock">
@@ -194,6 +208,36 @@ const year = new Date().getFullYear();
   .pg-btn-ghost { color: #eef2f9 !important; box-shadow: inset 0 0 0 1px rgba(238,242,249,0.28); }
   .pg-btn-ghost:hover { background: rgba(255,255,255,0.06); }
 
+  .pg-h1-sub { display: block; margin-top: 14px; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.35; letter-spacing: -0.02em; font-weight: 500; background: none; -webkit-text-fill-color: rgba(238,242,249,0.72); color: rgba(238,242,249,0.72); }
+  .pg-hero-cs h1 { font-size: clamp(36px, 4.4vw, 60px); }
+  .pg-h1-long h1 { font-size: clamp(26px, 2.75vw, 40px); white-space: nowrap; }
+  .pg-h1-long .pg-h1-sub { white-space: normal; }
+  @media (max-width: 480px) { .pg-h1-long h1 { white-space: normal; overflow-wrap: anywhere; font-size: 28px; } }
+  .pg-hero-cs .pg-hero-in { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; }
+  .pg-shot { position: relative; padding: 0 0 34px 0; }
+  .pg-shot-browser { position: relative; display: block; border-radius: 18px; overflow: hidden; background: #fff; text-decoration: none;
+    box-shadow: 0 50px 90px -40px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.12), 0 0 80px -20px rgba(37,99,255,0.55);
+    transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .pg-shot-browser:hover { transform: perspective(1400px) rotateY(0) rotateX(0) translateY(-4px); }
+  .pg-shot-bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; background: #eef2f9; }
+  .pg-shot-bar i { width: 10px; height: 10px; border-radius: 50%; }
+  .pg-shot-bar i:nth-child(1) { background: #ff8a8a; } .pg-shot-bar i:nth-child(2) { background: #ffd27a; } .pg-shot-bar i:nth-child(3) { background: #7ee0a0; }
+  .pg-shot-bar em { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto; font-style: normal; font-size: 13px; font-weight: 600; color: #36405e; background: #fff; padding: 4px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px #dfe5f0; }
+  .pg-shot-bar em svg { color: #16a34a; }
+  .pg-shot-browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .pg-shot-open { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; background: rgba(4,8,23,0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.4s; }
+  .pg-shot-browser:hover .pg-shot-open { opacity: 1; transform: none; }
+  .pg-shot-phone { position: absolute; left: -36px; bottom: 0; width: 132px; padding: 6px; border-radius: 26px; background: linear-gradient(145deg, #f8fafc, #94a3b8); box-shadow: 0 30px 50px -16px rgba(0,0,0,0.75); animation: pg-float 7s ease-in-out infinite; }
+  .pg-shot-phone img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  @media (max-width: 860px) {
+    .pg-hero-cs .pg-hero-in { grid-template-columns: 1fr; gap: 30px; }
+    .pg-shot { padding: 0 0 20px 0; }
+    .pg-shot-browser { transform: none; }
+    .pg-shot-phone { left: auto; right: -6px; width: 84px; padding: 4px; border-radius: 18px; }
+    .pg-shot-phone img { border-radius: 14px; }
+    .pg-shot-open { opacity: 1; transform: none; font-size: 13px; padding: 7px 12px; }
+    .pg-h1-sub { font-size: 18px; margin-top: 10px; }
+  }
   .pg-visual { position: relative; justify-self: center; width: min(460px, 100%); }
   .pg-mock { position: relative; border-radius: 22px; background: linear-gradient(180deg, #f8faff, #e9effb); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.15), 0 0 80px -20px rgba(37,99,255,0.6); transform: perspective(1200px) rotateY(-10deg) rotateX(4deg); animation: pg-float 7s ease-in-out infinite; }
   .pg-mock-bar { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #dde5f3; }

@@ -42,20 +42,14 @@ const facts = [
   { k: 'Type', v: p.status ? `${p.kind} · ${p.status}` : p.kind },
 ];
 ---
-<Page title={p.seoTitle} description={p.seoDescription} path={path} h1={`${p.name}: ${p.kind.toLowerCase()} for ${p.client}`}
-  kicker={`Case study${p.year ? ` · ${p.year}` : ''}`} lede={p.summary}
+<Page title={p.seoTitle} description={p.seoDescription} path={path} h1={p.name} h1Sub={`${p.kind} for ${p.client}`}
+  shot={{ img: g0, phone: gm, label: visitLabel, url: p.url }}
+  kicker={`Case study · ${p.industry}${p.year ? ` · ${p.year}` : ''}`} lede={p.summary}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Our work', href: '/work' }, { name: p.name }]}
   jsonLd={[ld]} facts={facts} waText={`Hi SMART, I saw the ${p.name} project and I'd like something similar.`}>
   <div class="pg-wrap">
-    <section class="cs-show" data-pg-rv>
-      <a class="cs-browser" href={p.url} target="_blank" rel="noopener" aria-label={`Visit ${visitLabel} (opens in a new tab)`}>
-        <span class="cs-bar"><i></i><i></i><i></i><em>{visitLabel}</em></span>
-        <img src={g0} width="1080" height="675" alt={`${p.name} home page`} fetchpriority="high" />
-      </a>
-      <div class="cs-phone" aria-hidden="true"><img src={gm} width="390" height="844" alt="" loading="lazy" /></div>
-    </section>
 
-    <section class="pg-sec cs-story">
+    <section class="pg-sec cs-story" style="margin-top:0">
       <div class="pg-card cs-block" data-pg-rv>
         <span class="pg-tile" style="--t1:#fdba74;--t2:#ea580c"><Icon name="info" size={22} stroke={2} /></span>
         <span class="pg-eyebrow">The challenge</span>
