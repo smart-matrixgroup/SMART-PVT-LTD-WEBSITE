@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/i18n.mjs",
+    "build": "astro build && node scripts/i18n.mjs && node scripts/mobile-shell.mjs",
     "preview": "astro preview",
     "i18n:extract": "node scripts/i18n.mjs --extract"
   },

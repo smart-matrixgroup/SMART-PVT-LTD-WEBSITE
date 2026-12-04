@@ -454,7 +454,7 @@
 }
 .values { list-style: none; padding: 0; margin: 96px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .values li { padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
-.values h4 { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 22px 0 8px; }
+.values :is(h4, .it) { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 22px 0 8px; }
 .values p { margin: 0; font-size: 15px; color: rgba(238,242,249,0.66); }
 .process { margin-top: 140px; }
 .steps { position: relative; list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
@@ -466,7 +466,7 @@
   font-family: var(--display); font-weight: 500; background: var(--ink); color: var(--cyan);
   box-shadow: inset 0 0 0 1.5px rgba(72,214,255,0.5);
 }
-.steps h4 { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 24px 0 8px; }
+.steps :is(h4, .it) { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: -0.02em; margin: 24px 0 8px; }
 .steps p { margin: 0; color: rgba(238,242,249,0.66); font-size: 15px; }
 
 /* Trust */
@@ -793,7 +793,7 @@
 .cv-item:hover { transform: translateY(-6px); background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(150,190,255,0.25), 0 30px 50px -30px rgba(37,99,255,0.6); }
 .cv-item:hover .t3d { transform: rotate(-8deg) scale(1.06); }
 .cv-item .t3d { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.cv-item h4 { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; margin: 20px 0 8px; }
+.cv-item :is(h4, .it) { font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; margin: 20px 0 8px; }
 .cv-item p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(238,242,249,0.66); }
 
 .road { margin-top: 120px; }
@@ -806,7 +806,7 @@
 .road-step > :not(.road-dot) { margin-left: 0; }
 .road-when { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--cyan); }
 .road-when em { font-style: normal; font-weight: 500; color: rgba(238,242,249,0.55); }
-.road-step h4 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.03em; margin: 10px 0 18px; }
+.road-step :is(h4, .it) { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.03em; margin: 10px 0 18px; }
 .road-step ul { list-style: none; margin: 0; padding: 22px 22px 24px; display: grid; gap: 12px; border-radius: 22px; background: rgba(255,255,255,0.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
 .road-step.now ul { background: linear-gradient(160deg, rgba(37,99,255,0.18), rgba(8,14,40,0.4)); box-shadow: inset 0 0 0 1px rgba(72,214,255,0.3); }
 .road-step li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: rgba(238,242,249,0.78); }

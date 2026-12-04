@@ -73,7 +73,7 @@ Keep the name, address and phone exactly the same everywhere (website, Google, F
 - "Best software company Sri Lanka": very competitive. It takes months of reviews, links and new content. Nobody can guarantee position one, but every step above pushes towards it.
 
 ## Home page: one copy of the content (Dec 2026)
-- The phone "app" layout (`components/mobile/MobileApp.astro`) sits inside `<template id="m-tpl">` and is cloned in by an inline script only at ≤860px (and if a desktop window is narrowed). Crawlers without JS and desktop browsers see only the website layout, so there is no duplicate text, headings, links or alt-less images. Don't move it back out of the template.
+- The phone "app" layout (`components/mobile/MobileApp.astro`) sits inside `<template id="m-tpl">` (post-build `scripts/mobile-shell.mjs` turns it into `<script type="text/html">`, because Seobility counts template text) and is cloned in by an inline script only at ≤860px (and if a desktop window is narrowed). Crawlers without JS and desktop browsers see only the website layout, so there is no duplicate text, headings, links or alt-less images. Don't move it back out of the template.
 - Every `<img>` on the desktop home needs a real `alt`. Work cards are `<article>` with the title link stretched over the card (short, unique anchor text).
 - Footer/dialog labels are `<p class="foot-h">` / `<p class="dlg-h">`, not headings.
 - `/llms.txt` is generated from `site.ts` (`src/pages/llms.txt.ts`).

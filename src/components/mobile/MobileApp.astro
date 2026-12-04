@@ -505,7 +505,10 @@ const reg = company.registration;
 <script is:inline>
   (function () {
     var t = document.getElementById('m-tpl'), done = false;
-    window.__mApp = function () { if (done) return; done = true; t.after(t.content.cloneNode(true)); };
+    window.__mApp = function () {
+      if (done) return; done = true;
+      if (t.content) t.after(t.content.cloneNode(true)); else t.insertAdjacentHTML('afterend', t.textContent);
+    };
     if (matchMedia('(max-width: 860px)').matches) window.__mApp();
   })();
 </script>

@@ -200,7 +200,7 @@ const kbFeatures = [
               <h3 class="h3">KadaBook</h3>
               <p>Billing, stock and a credit book for every Sri Lankan shop, on the phone the owner already has. English, Tamil and Sinhala.</p>
               <div class="prod-links">
-                <a class="btn btn-primary btn-sm" href="https://kadabook.app" target="_blank" rel="noopener">Visit kadabook.app</a>
+                <a class="btn btn-primary btn-sm" href="/services/kadabook">KadaBook features</a>
                 <button type="button" class="link-btn" data-service="kadabook">What it does <Icon name="arrow" size={18} /></button>
               </div>
             </div>
@@ -338,7 +338,7 @@ const kbFeatures = [
             {company.values.map((v) => (
               <li class="cv-item">
                 <span class={`t3d tone-${v.tone}`} style="--s:50px"><Icon name={v.icon} size={24} stroke={1.9} /></span>
-                <h4>{v.title}</h4>
+                <p class="it">{v.title}</p>
                 <p>{v.text}</p>
               </li>
             ))}
@@ -352,7 +352,7 @@ const kbFeatures = [
               <li class:list={['road-step', { now: i === 0 }]}>
                 <span class="road-dot" aria-hidden="true"></span>
                 <span class="road-when">{r.stage} <em>{r.when}</em></span>
-                <h4>{r.title}</h4>
+                <p class="it">{r.title}</p>
                 <ul>{r.points.map((pt) => <li><Icon name="check" size={16} stroke={2.4} />{pt}</li>)}</ul>
               </li>
             ))}
@@ -387,7 +387,7 @@ const kbFeatures = [
             {process.map((p, i) => (
               <li>
                 <span class="step-n">{i + 1}</span>
-                <h4>{p.title}</h4>
+                <p class="it">{p.title}</p>
                 <p>{p.text}</p>
               </li>
             ))}
@@ -454,7 +454,7 @@ const kbFeatures = [
             <li><button type="button" class="c-row" data-tel={c.phone} aria-label={`Call ${c.phoneDisplay}`}><span class="t3d tone-blue"><Icon name="call" size={22} stroke={1.9} /></span><span class="c-txt"><small>Call</small><span class="c-num">{c.phoneDisplay}</span></span><span class="c-pill">Call now</span></button></li>
             <li><button type="button" class="c-row" data-tel={c.landline} aria-label={`Call the office on ${c.landlineDisplay}`}><span class="t3d tone-cyan"><Icon name="phone" size={22} stroke={1.9} /></span><span class="c-txt"><small>Office line</small><span class="c-num">{c.landlineDisplay}</span></span><span class="c-pill">Call now</span></button></li>
             <li><a href={`mailto:${c.email}`}><span class="t3d tone-violet"><Icon name="mail" size={22} stroke={1.9} /></span><span><small>Email</small>{c.email}</span></a></li>
-            <li><a href={directionsUrl} target="_blank" rel="noopener"><span class="t3d tone-orange"><Icon name="pin" size={22} stroke={1.9} /></span><span><small>Office</small>{[c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ')}</span></a></li>
+            <li><a href="#office-map"><span class="t3d tone-orange"><Icon name="pin" size={22} stroke={1.9} /></span><span><small>Office</small>{[c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ')}</span></a></li>
             <li><div><span class="t3d tone-indigo"><Icon name="clock" size={22} stroke={1.9} /></span><span><small>Hours</small>{c.hours.map((h) => <>{h.days}: {h.time}<br /></>)}</span></div></li>
           </ul>
           <div class="c-social" data-rv="up">
@@ -463,7 +463,7 @@ const kbFeatures = [
         </div>
 
         <form class="c-form" data-wa-form novalidate data-rv="lift">
-          <h3 class="h4">Quick message</h3>
+          <p class="h4">Quick message</p>
           <label>Your name<input name="name" autocomplete="name" required /></label>
           <label>Business name<input name="business" autocomplete="organization" /></label>
           <label>I am interested in
@@ -477,7 +477,7 @@ const kbFeatures = [
           <p class="form-note">Opens WhatsApp with your message ready to send.</p>
         </form>
 
-        <a class="map-card" data-rv="lift" href={directionsUrl} target="_blank" rel="noopener" aria-label="Get directions to SMART on Google Maps (opens in a new tab)">
+        <a id="office-map" class="map-card" data-rv="lift" href={directionsUrl} target="_blank" rel="noopener" aria-label="Get directions to SMART on Google Maps (opens in a new tab)">
           <iframe title="SMART office on the map" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"
             src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`}></iframe>
           <span class="map-shade" aria-hidden="true"></span>
