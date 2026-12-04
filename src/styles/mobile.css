@@ -205,7 +205,7 @@
 .m-pcard-price { margin-top: 8px; font-size: 17px; font-weight: 600; color: var(--tint); }
 .m-wcard { flex: none; width: 78vw; max-width: 320px; scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: var(--cell); }
 .m-wcard:active { opacity: 0.8; }
-.m-wcard img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top; }
+.m-wcard img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: top; }
 .m-wcard span { display: grid; padding: 12px 14px 14px; }
 .m-wcard small, .m-work small { color: var(--label-2); font-size: 13px; }
 
@@ -248,8 +248,8 @@ ol.m-group .m-cell-main small { -webkit-line-clamp: unset; }
 .m-work-list { display: grid; gap: 16px; margin: 0 16px; }
 .m-work { border-radius: 16px; overflow: hidden; background: var(--cell); }
 .m-work[hidden] { display: none; }
-.m-work img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.m-work-ph { aspect-ratio: 16 / 10; display: grid; place-items: center; background: linear-gradient(160deg, #0a1230, #1846d6); }
+.m-work img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.m-work-ph { aspect-ratio: 16 / 9; display: grid; place-items: center; background: linear-gradient(160deg, #0a1230, #1846d6); }
 .m-work-body { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 0; }
 .m-work-body div { display: grid; }
 .m-work-body b { font-size: 17px; font-weight: 600; }
@@ -699,7 +699,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .m-vmc p { font-size: 15px !important; opacity: 0.82; }
 
 /* KadaBook work card: keep logo small and the phone centred (beats .m-work img) */
-.m-work .m-work-ph { aspect-ratio: 16 / 10; }
+.m-work .m-work-ph { aspect-ratio: 16 / 9; }
 .m-work .m-work-ph-logo { position: absolute; left: 14px; top: 12px; width: 44px; height: 44px; aspect-ratio: 1; object-fit: contain; z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4)); }
 .m-work .m-work-ph-ui { position: absolute; left: 50%; top: 14%; width: 40%; height: auto; aspect-ratio: auto; translate: -50% 0; border-radius: 16px; object-fit: cover; object-position: top; box-shadow: 0 0 0 4px #1b2340, 0 20px 40px -10px rgba(0,0,0,0.6); }
 
@@ -721,10 +721,10 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .m-rdos { position: relative; margin: 22px 16px 0; padding: 20px 18px 18px; border-radius: 28px; overflow: hidden; color: #fff;
   background: radial-gradient(80% 50% at 90% 0%, rgba(72,214,255,0.35), transparent 70%), linear-gradient(160deg, #081236 0%, #10287a 70%, #1846d6 130%); box-shadow: 0 26px 50px -24px rgba(24,70,214,0.85); }
 .m-rdos-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #9fe7ff; background: rgba(72,214,255,0.14); box-shadow: inset 0 0 0 1px rgba(72,214,255,0.3); }
-.m-rdos-code { display: block; margin-top: 12px; font-family: var(--display); font-size: 58px; font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; background: linear-gradient(120deg, #fff 15%, #9fe7ff 55%, #5b8cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.m-rdos-full { display: block; margin-top: 4px; font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.m-rdos-code { display: block; margin-top: 10px; font-family: var(--display); font-size: 44px; font-weight: 700; line-height: 0.95; letter-spacing: -0.05em; background: linear-gradient(120deg, #fff 15%, #9fe7ff 55%, #5b8cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.m-rdos-full { display: block; margin-top: 2px; font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .m-rdos-tag { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: rgba(255,255,255,0.75); }
-.m-rdos-shot { display: block; width: 100%; margin: 16px 0 0; padding: 0; border: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.m-rdos-shot { display: block; width: 100%; margin: 16px 0 0; padding: 0; border: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 18px 30px -14px rgba(0,0,0,0.6); }
 .m-rdos-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
 .m-rdos-setup { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
 .m-rdos-setup li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; line-height: 1.2; }

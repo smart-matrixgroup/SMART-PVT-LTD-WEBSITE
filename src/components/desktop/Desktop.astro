@@ -49,11 +49,11 @@ const kbFeatures = [
     </a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a class="nav-rdos" href="#rdos">RDOS</a></li>
+        <li><a class="nav-rdos" href="#rdos">RDOS<span class="nav-new">New</span></a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#about">About SMART</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact us</a></li>
         <li><a href="/blog">Blog</a></li>
       </ul>
@@ -147,7 +147,7 @@ const kbFeatures = [
             <p class="lede">{rdos.tagline} Built for restaurants, cafés, bakeries and take-away shops. Customers scan, order and it lands on your WhatsApp, with no commission.</p>
             <ul class="rdos-setup">
               {rdos.setup.map((x, i) => (
-                <li><span class={`t3d tone-${rdTones[i]}`} style="--s:46px"><Icon name={x.icon} size={22} stroke={1.9} /></span><span><b>{x.t}</b>{x.d && <small>{x.d}</small>}</span></li>
+                <li><span class={`t3d tone-${rdTones[i]}`} style="--s:36px"><Icon name={x.icon} size={18} stroke={1.9} /></span><span><b>{x.t}</b>{x.d && <small>{x.d}</small>}</span></li>
               ))}
             </ul>
             <div class="rdos-buy">
@@ -187,7 +187,7 @@ const kbFeatures = [
         </div>
 
         <ul class="rdos-why" data-rv="up">
-          {rdos.why.map((w, i) => <li><span class={`t3d tone-${['green', 'blue', 'pink', 'amber'][i]}`} style="--s:36px"><Icon name={(['chart', 'pin', 'heart', 'shield'] as const)[i]} size={18} stroke={2} /></span>{w}</li>)}
+          {rdos.why.map((w, i) => <li><span class={`t3d tone-${['green', 'blue', 'pink', 'amber'][i]}`} style="--s:30px"><Icon name={(['chart', 'pin', 'heart', 'shield'] as const)[i]} size={18} stroke={2} /></span>{w}</li>)}
         </ul>
       </div>
     </section>
@@ -567,7 +567,7 @@ const kbFeatures = [
       <div>
         <p class="foot-h">Company</p>
         <ul>
-          <li><a href="#about">About</a></li>
+          <li><a href="#about">About SMART</a></li>
           <li><a href="#work">Our work</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="/software-company-trincomalee">Software company in Trincomalee</a></li>
