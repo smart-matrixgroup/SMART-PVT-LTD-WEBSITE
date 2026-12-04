@@ -44,6 +44,9 @@ const kbFeatures = [
 const stepTones = ['blue', 'violet', 'orange', 'green'];
 const reg = company.registration;
 ---
+<!-- The app layout lives in a <template> so crawlers and desktop browsers see one copy of the
+     content (the website). Phones clone it in while the page is still parsing. -->
+<template id="m-tpl">
 <div class="mobile" id="mobile" data-active="home">
   <header class="m-nav" data-mnav>
     <span class="m-nav-title" data-mnav-title>SMART</span>
@@ -498,8 +501,25 @@ const reg = company.registration;
     </div>
   </div>
 </div>
+</template>
+<script is:inline>
+  (function () {
+    var t = document.getElementById('m-tpl'), done = false;
+    window.__mApp = function () { if (done) return; done = true; t.after(t.content.cloneNode(true)); };
+    if (matchMedia('(max-width: 860px)').matches) window.__mApp();
+  })();
+</script>
 
 <script>
   import { initMobile } from '../../scripts/mobile';
-  initMobile();
+  // Build the app only on small screens (also if a desktop window is narrowed later).
+  const mq = matchMedia('(max-width: 860px)');
+  const go = () => {
+    if (!mq.matches) return;
+    (window as unknown as { __mApp: () => void }).__mApp();
+    initMobile();
+    mq.removeEventListener('change', go);
+  };
+  go();
+  mq.addEventListener('change', go);
 </script>

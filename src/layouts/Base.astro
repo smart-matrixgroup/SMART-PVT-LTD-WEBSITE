@@ -114,6 +114,7 @@ const graph = [org, website, ...jsonLd];
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
+    {path === '/' && <link rel="preload" as="image" href="/img/head-400.webp" media="(max-width: 860px)" fetchpriority="high" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={company.name} />
