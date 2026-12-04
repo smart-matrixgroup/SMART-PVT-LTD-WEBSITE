@@ -51,7 +51,7 @@ Keep name, address and phone **exactly** the same as the website.
 | Product | Category | Price | Image | Button / link |
 |---|---|---|---|---|
 | Portfolio Website | Websites | LKR 14,999 – 24,999 | `product-portfolio-website.jpg` | Learn more → findoursmart.com/services/portfolio-website |
-| RDOS Restaurant Ordering System | Websites | LKR 45,000 – 55,000 | `product-restaurant-ordering.jpg` | …/services/restaurant-ordering |
+| RDOS Restaurant Ordering System | Websites | LKR 45,000 – 55,000 | `rdos-poster-en-square.jpg` | …/services/restaurant-ordering |
 | Business Website & Web App | Websites | LKR 50,000 – 250,000 | `product-websites-web-apps.jpg` | …/services/websites-web-apps |
 | WhatsApp AI Assistant | Automation | LKR 15,000 – 45,000 | `product-whatsapp-ai.jpg` | …/services/whatsapp-ai |
 | Mobile App | Apps | LKR 150,000 – 750,000 | `product-mobile-apps.jpg` | …/services/mobile-apps |
@@ -62,6 +62,25 @@ Keep name, address and phone **exactly** the same as the website.
 Product descriptions: use the same text as the Services table.
 
 ---
+
+## 3b. RDOS posters (featured service, Dec 2026)
+
+Files in `images/`: full posters `rdos-poster-en.jpg`, `rdos-poster-ta.jpg`, `rdos-poster-si.jpg`, `rdos-poster-en-ta.jpg`, and square versions `*-square.jpg` (1200×1200, for Products and Posts, where Google crops to a square).
+
+| Where in Google Business Profile | Upload |
+|---|---|
+| **Products → RDOS Restaurant Ordering System** (product photo) | `rdos-poster-en-square.jpg` (add the other 3 squares as extra product photos) |
+| **Photos → Add photos** (category: *At work* / *Identity*) | all 4 full posters |
+| **Add update → Offer** "RDOS restaurant package" | `rdos-poster-ta-square.jpg` |
+| **Add update → Post** (one a week) | English, then Sinhala, then English + Tamil squares |
+
+**RDOS offer text:**
+- Title: RDOS – Restaurant Digital Ordering System
+- Details: Your restaurant's own website, digital menu, QR code menu, admin panel and WhatsApp ordering, plus Google Business Profile setup, staff training and support. One-time complete package from LKR 45,000. No commission on orders.
+- Link: https://findoursmart.com/services/restaurant-ordering
+- Button: Order online / Learn more
+
+**RDOS service (Edit services):** name "RDOS Restaurant Ordering System", price LKR 45,000, description = the RDOS row in section 2.
 
 ## 4. Offer (Add update → Offer)
 

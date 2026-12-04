@@ -45,6 +45,12 @@ const siteData = { wa: company.contact.whatsapp, services, ui };
   <Desktop />
   <MobileApp />
 
+  <script is:inline>
+    // Tamil and Sinhala pages show the RDOS poster in their own language.
+    (function () { var l = document.documentElement.lang.slice(0, 2); if (l !== 'ta' && l !== 'si') return;
+      var go = function () { document.querySelectorAll('[data-rdos-poster]').forEach(function (i) { i.src = '/img/rdos-poster-' + l + '.webp'; var a = i.closest('a'); if (a && /rdos-poster/.test(a.getAttribute('href') || '')) a.href = i.src; }); };
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go(); })();
+  </script>
   <script type="application/json" id="site-data" set:html={JSON.stringify(siteData)} />
   {services.map((s) => (
     <template data-icon={s.id}><Icon name={s.icon} size={26} /></template>

@@ -135,6 +135,12 @@ export const rdos = {
   full: 'Restaurant Digital Ordering System',
   tagline: 'Your restaurant’s own website, online menu and WhatsApp ordering, all in one package.',
   poster: '/img/rdos-poster.webp',
+  posters: [
+    { lang: 'en', label: 'English', src: '/img/rdos-poster.webp' },
+    { lang: 'ta', label: 'தமிழ்', src: '/img/rdos-poster-ta.webp' },
+    { lang: 'si', label: 'සිංහල', src: '/img/rdos-poster-si.webp' },
+    { lang: 'en-ta', label: 'English + தமிழ்', src: '/img/rdos-poster-mix.webp' },
+  ],
   setup: [
     { icon: 'globe', t: 'Restaurant website' },
     { icon: 'cog', t: 'Admin panel' },

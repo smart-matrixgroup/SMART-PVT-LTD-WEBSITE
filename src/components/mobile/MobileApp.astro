@@ -100,7 +100,7 @@ const reg = company.registration;
         <span class="m-rdos-full">{rdos.full}</span>
         <p class="m-rdos-tag">{rdos.tagline}</p>
         <button type="button" class="m-rdos-shot" data-service="restaurant-ordering" aria-label="See everything in RDOS">
-          <img src={rdos.poster} width="1200" height="1313" alt="RDOS package poster" loading="lazy" decoding="async" />
+          <img data-rdos-poster src={rdos.poster} width="1200" height="1313" alt="RDOS package poster" loading="lazy" decoding="async" />
         </button>
         <ul class="m-rdos-setup">
           {rdos.setup.map((x, i) => <li><span class={`t3d tone-${rdTones[i]}`} style="--s:34px"><Icon name={x.icon} size={17} stroke={2} /></span>{x.t}</li>)}
