@@ -12,7 +12,7 @@ interface Props {
 }
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
-const ogImage = `${SITE_URL}/og-image.jpg`;
+const ogImage = `${SITE_URL}/og-image.jpg?v=2`;
 const sameAs = [...Object.values(company.social), company.contact.googleProfileUrl].filter(Boolean);
 
 
@@ -93,6 +93,22 @@ const graph = [org, website, ...jsonLd];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="en_LK" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SMART [PVT] LTD logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#040817" media="(min-width: 861px)" />
     <meta name="theme-color" content="#F2F4F9" media="(max-width: 860px) and (prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(max-width: 860px) and (prefers-color-scheme: dark)" />
@@ -116,20 +132,6 @@ const graph = [org, website, ...jsonLd];
     <link rel="manifest" href="/site.webmanifest" />
     {path === '/' && <link rel="preload" as="image" href="/img/head-400.webp" media="(max-width: 860px)" fetchpriority="high" />}
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={company.name} />
-    <meta property="og:locale" content="en_LK" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SMART [PVT] LTD logo" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
 
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
     <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
