@@ -129,6 +129,36 @@ export type IconName =
   | 'cart' | 'bookopen' | 'users' | 'package' | 'chart' | 'chef' | 'usercog' | 'printer'
   | 'call' | 'target' | 'eye' | 'navigate' | 'heart';
 
+/** RDOS spotlight (home page + service page). Package details from the RDOS poster. */
+export const rdos = {
+  code: 'RDOS',
+  full: 'Restaurant Digital Ordering System',
+  tagline: 'Your restaurant’s own website, online menu and WhatsApp ordering, all in one package.',
+  poster: '/img/rdos-poster.webp',
+  setup: [
+    { icon: 'globe', t: 'Restaurant website' },
+    { icon: 'cog', t: 'Admin panel' },
+    { icon: 'qr', t: 'QR menu', d: 'Digital & print' },
+    { icon: 'whatsapp', t: 'WhatsApp ordering' },
+    { icon: 'pin', t: 'Google Business Profile', d: 'Setup' },
+    { icon: 'phone', t: 'Mobile friendly', d: 'Responsive' },
+  ],
+  features: [
+    { icon: 'book', t: 'Digital menu', d: 'Food photos, categories and prices' },
+    { icon: 'check', t: 'Menu availability', d: 'Switch any item ON or OFF in one tap' },
+    { icon: 'clock', t: 'Opening hours', d: 'Scheduled, or open and close by hand' },
+    { icon: 'cart', t: 'Easy ordering', d: 'Add to cart, then order on WhatsApp' },
+    { icon: 'star', t: 'Special options', d: 'Variants, add-ons, offers and combos' },
+    { icon: 'phone', t: 'Works on every screen', d: 'Mobile, tablet and desktop' },
+  ],
+  gbp: ['Business information', 'Location and map', 'Opening hours', 'Photos and menu upload', 'Website and WhatsApp link', 'Profile optimisation for higher visibility'],
+  why: ['Get more orders', 'Show up on Google', 'Better customer experience', 'Complete setup and support'],
+} as const satisfies {
+  setup: readonly { icon: IconName; t: string; d?: string }[];
+  features: readonly { icon: IconName; t: string; d: string }[];
+  [k: string]: unknown;
+};
+
 export const services: Service[] = [
   {
     id: 'portfolio-website',
@@ -158,25 +188,26 @@ export const services: Service[] = [
   {
     id: 'restaurant-ordering',
     logo: '/img/svc/restaurant-ordering.svg',
-    orbit: 'Restaurant Ordering',
-    name: 'Restaurant Online Ordering',
-    short: 'Your own ordering website. Customers scan, order, and it lands on your WhatsApp.',
-    forWho: 'Restaurants, cafés, bakeries and take-away shops.',
-    problem: 'Delivery apps take 20–30% of every order, and phone orders get mixed up.',
+    orbit: 'RDOS Restaurant',
+    name: 'RDOS Restaurant Ordering',
+    short: 'Restaurant website, digital menu, QR codes and WhatsApp ordering, with Google Business Profile setup. One complete package.',
+    forWho: 'Restaurants, cafés, bakeries, hotels and take-away food businesses.',
+    problem: 'Delivery apps take 20–30% of every order, phone orders get mixed up and customers cannot find your menu on Google.',
     includes: [
-      'Menu website your customers order from',
-      'Admin panel to change dishes, prices and photos',
-      'Mark any item available or sold out in one tap',
-      'Every order arrives on your WhatsApp',
-      'QR codes for tables, counter and flyers',
-      'Regular updates after launch',
+      'Professional restaurant website with your menu, photos and details',
+      'Admin panel: add, edit and delete dishes, availability and opening hours',
+      'QR code menu for tables, counter and flyers (print and digital)',
+      'WhatsApp ordering: cart to WhatsApp, no customer login needed',
+      'Google Business Profile setup and optimisation',
+      'Complete setup, testing and training for your team',
     ],
-    price: 'LKR 29,999 – 59,999',
-    priceFrom: 'From 29,999',
-    priceMin: 29999,
-    priceMax: 59999,
-    priceNote: 'One-time setup. Depends on menu size and features. No commission on orders.',
+    price: 'LKR 45,000 – 55,000',
+    priceFrom: 'From 45,000',
+    priceMin: 45000,
+    priceMax: 55000,
+    priceNote: 'One-time complete package. No commission on orders, ever.',
     delivery: '7 to 10 days',
+    badge: 'Most requested',
     icon: 'order',
   },
   {

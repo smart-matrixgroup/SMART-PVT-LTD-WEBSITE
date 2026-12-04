@@ -5,7 +5,7 @@ import Social from '../Social.astro';
 import GoogleReview from '../GoogleReview.astro';
 import LangSwitch from '../LangSwitch.astro';
 import '../../styles/mobile.css';
-import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl } from '../../data/site';
+import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl, rdos } from '../../data/site';
 import type { IconName } from '../../data/site';
 
 const c = company.contact;
@@ -13,6 +13,8 @@ const byId = (id: string) => services.find((s) => s.id === id)!;
 const popular = ['portfolio-website', 'restaurant-ordering', 'whatsapp-ai', 'kadabook'].map(byId);
 const orbit = ['portfolio-website', 'restaurant-ordering', 'kadabook', 'whatsapp-ai', 'digital-marketing', 'mobile-apps'].map(byId);
 const featured = ['portfolio-website', 'restaurant-ordering'].map(byId);
+const rd = byId('restaurant-ordering');
+const rdTones = ['blue', 'violet', 'indigo', 'wa', 'orange', 'cyan'];
 const rest = services.filter((s) => !featured.includes(s));
 const mapQuery = [c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ');
 const year = new Date().getFullYear();
@@ -89,6 +91,25 @@ const reg = company.registration;
         <a href={`tel:${c.phone}`}><span class="t3d tone-blue"><Icon name="call" size={24} stroke={1.9} /></span>Call</a>
         <a href={directionsUrl} target="_blank" rel="noopener"><span class="t3d tone-orange"><Icon name="navigate" size={24} stroke={1.9} /></span>Visit</a>
         <button type="button" data-goto="services"><span class="t3d tone-violet"><Icon name="grid" size={24} stroke={1.9} /></span>Services</button>
+      </div>
+
+      <!-- RDOS spotlight -->
+      <div class="m-rdos m-rv">
+        <span class="m-rdos-badge"><Icon name="star" size={12} stroke={2.6} /> Featured · Most requested</span>
+        <b class="m-rdos-code">{rdos.code}</b>
+        <span class="m-rdos-full">{rdos.full}</span>
+        <p class="m-rdos-tag">{rdos.tagline}</p>
+        <button type="button" class="m-rdos-shot" data-service="restaurant-ordering" aria-label="See everything in RDOS">
+          <img src={rdos.poster} width="1200" height="1313" alt="RDOS package poster" loading="lazy" decoding="async" />
+        </button>
+        <ul class="m-rdos-setup">
+          {rdos.setup.map((x, i) => <li><span class={`t3d tone-${rdTones[i]}`} style="--s:34px"><Icon name={x.icon} size={17} stroke={2} /></span>{x.t}</li>)}
+        </ul>
+        <div class="m-rdos-price"><small>Complete package · one-time</small><Price value={rd.price} /></div>
+        <div class="m-rdos-cta">
+          <a class="m-btn m-btn-fill" href={waLink('Hi SMART, I would like the RDOS restaurant ordering system for my restaurant.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={19} stroke={1.9} />Get RDOS</a>
+          <a class="m-btn m-btn-glass" href="/services/restaurant-ordering">Full details</a>
+        </div>
       </div>
 
       <!-- problem picker widget -->

@@ -39,18 +39,19 @@ export const serviceSeo: ServiceSeo[] = [
   },
   {
     slug: 'restaurant-ordering',
-    title: 'Restaurant Online Ordering System Sri Lanka | SMART',
-    h1: 'Restaurant online ordering system with QR menu and WhatsApp orders',
-    description: 'Your own ordering website with QR code menu, admin panel and orders on WhatsApp. No commission. LKR 29,999 to 59,999 setup, built in Trincomalee.',
+    title: 'RDOS Restaurant Ordering System Sri Lanka | SMART',
+    h1: 'RDOS: restaurant digital ordering system with QR menu and WhatsApp orders',
+    description: 'RDOS gives your restaurant its own website, QR menu, admin panel, WhatsApp ordering and Google Business Profile setup. LKR 45,000 to 55,000, no commission.',
     keywords: ['restaurant ordering system Sri Lanka', 'QR code menu Sri Lanka', 'online food ordering website', 'restaurant website Trincomalee', 'no commission food delivery', 'WhatsApp food order system'],
     intro: [
       'Delivery apps take 20 to 30 percent of every order. With your own ordering website, customers scan a QR code or open your link, choose their food and the order arrives on your WhatsApp. You keep every rupee.',
-      'SMART builds and supports restaurant ordering systems for restaurants, cafés, bakeries and take-away shops across Sri Lanka.',
+      'RDOS (Restaurant Digital Ordering System) is our complete package for restaurants, cafés, bakeries and take-away shops across Sri Lanka: website, menu, QR codes, WhatsApp ordering and Google Business Profile, set up and trained by our team.',
     ],
     sections: [
       { h: 'How it works', p: ['Customers open your menu from a QR code on the table, a flyer or your social media. They pick items, add notes and send the order. It reaches your WhatsApp with the items, total and their phone number, ready to confirm.'] },
       { h: 'You stay in control', p: ['An admin panel lets you change dishes, prices and photos from your phone. Mark an item sold out in one tap and it disappears from the menu instantly.'] },
-      { h: 'Price', p: ['Setup is LKR 29,999 to 59,999 depending on menu size and features. There is no commission on orders, ever.'] },
+      { h: 'Found on Google', p: ['We set up and optimise your Google Business Profile with your location, hours, photos, menu and a direct link to order, so hungry customers nearby find you first.'] },
+      { h: 'Price', p: ['The complete RDOS package is a one-time LKR 45,000 to 55,000 depending on menu size and options. There is no commission on orders, ever.'] },
     ],
     faqs: [
       { q: 'Do I need a delivery app if I have my own ordering website?', a: 'Many restaurants use both. Your own website brings repeat customers back without commission, while apps help new customers find you.' },

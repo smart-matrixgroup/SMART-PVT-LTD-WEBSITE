@@ -2,7 +2,7 @@
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceArt from '../../components/ServiceArt.astro';
-import { services, process, company, projects, SITE_URL } from '../../data/site';
+import { services, process, company, projects, SITE_URL, rdos, waLink } from '../../data/site';
 import type { IconName } from '../../data/site';
 import { serviceSeo } from '../../data/seo-pages';
 
@@ -71,6 +71,29 @@ const facts = [
       <ul class="pg-get">{s.includes.map((i) => <li><Icon name="check" size={14} stroke={3} />{i}</li>)}</ul>
     </section>
 
+    {slug === 'restaurant-ordering' && (
+      <section class="pg-sec rd">
+        <div class="rd-grid">
+          <div data-pg-rv>
+            <div class="pg-sec-head"><span class="pg-eyebrow">{rdos.code} · {rdos.full}</span><h2>Key features your customers and staff will use every day</h2></div>
+            <ul class="rd-feats">
+              {rdos.features.map((f, i) => (
+                <li class="pg-card"><span class="pg-tile" style={`--t1:${tones[i % 4][0]};--t2:${tones[i % 4][1]};margin:0`}><Icon name={f.icon} size={20} stroke={2} /></span><span><b>{f.t}</b><small>{f.d}</small></span></li>
+              ))}
+            </ul>
+            <div class="pg-card rd-gbp">
+              <b>Google Business Profile, set up for you</b>
+              <ul>{rdos.gbp.map((g) => <li><Icon name="check" size={14} stroke={3} />{g}</li>)}</ul>
+            </div>
+            <a class="pg-btn pg-btn-wa rd-cta" href={waLink('Hi SMART, I would like the RDOS restaurant ordering system for my restaurant.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Get RDOS for my restaurant</a>
+          </div>
+          <a class="rd-poster" href={rdos.poster} target="_blank" rel="noopener" data-pg-rv aria-label="Open the full RDOS package poster">
+            <img src={rdos.poster} width="1200" height="1313" alt="RDOS Restaurant Digital Ordering System package: website, admin panel, QR menu, WhatsApp ordering, Google Business Profile, LKR 45,000 complete package" loading="lazy" decoding="async" />
+          </a>
+        </div>
+      </section>
+    )}
+
     <section class="pg-sec">
       <div class="pg-sec-head" data-pg-rv><span class="pg-eyebrow">Why it works</span><h2>Built for how Sri Lankan businesses really work</h2></div>
       <div class:list={[seo.sections.length > 2 ? 'pg-grid-3' : 'pg-grid-2']}>
@@ -131,6 +154,18 @@ const facts = [
 </Page>
 
 <style>
+  .rd-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
+  .rd-feats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rd-feats li { display: flex; gap: 14px; align-items: center; padding: 16px; }
+  .rd-feats b { display: block; font-size: 16px; } .rd-feats small { display: block; font-size: 14px; color: var(--mut); }
+  .rd-gbp { margin-top: 14px; padding: 20px 22px; }
+  .rd-gbp b { font-size: 16.5px; }
+  .rd-gbp ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 14.5px; }
+  .rd-gbp li { display: flex; gap: 8px; align-items: center; } .rd-gbp svg { color: #16a34a; flex: none; }
+  .rd-cta { margin-top: 18px; }
+  .rd-poster { position: sticky; top: 90px; display: block; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px -36px rgba(10,18,48,0.55), 0 0 0 1px rgba(10,18,48,0.08); }
+  .rd-poster img { display: block; width: 100%; height: auto; }
+  @media (max-width: 860px) { .rd-grid { grid-template-columns: 1fr; } .rd-feats, .rd-gbp ul { grid-template-columns: 1fr; } .rd-poster { position: static; } }
   .sv-intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
   .sv-who h2 { font-size: clamp(22px, 2.2vw, 28px); }
   .sv-problem { display: flex; gap: 16px; align-items: flex-start; margin-top: 22px; padding: 18px; border-radius: 18px; background: #fff7ef; box-shadow: inset 0 0 0 1px #fde3c8; }

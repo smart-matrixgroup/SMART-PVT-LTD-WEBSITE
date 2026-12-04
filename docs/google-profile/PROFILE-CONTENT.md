@@ -34,7 +34,7 @@ Keep name, address and phone **exactly** the same as the website.
 | Service | Price | Description |
 |---|---|---|
 | Portfolio Website | LKR 14,999 | One-page professional website for doctors, lawyers, teachers, consultants and freelancers. Domain and hosting for the first year, WhatsApp and call buttons, Google Maps and mobile-friendly design. Ready in 5–7 days. Range LKR 14,999–24,999. |
-| Restaurant Online Ordering | LKR 29,999 | Your own ordering website with QR menu. Customers scan, order, and it arrives on your WhatsApp. Admin panel to change prices and mark items sold out. No commission. Range LKR 29,999–59,999. |
+| RDOS Restaurant Ordering System | LKR 45,000 | RDOS (Restaurant Digital Ordering System): restaurant website, digital menu, admin panel, QR codes (print and digital), WhatsApp ordering, and Google Business Profile setup, with setup, testing and staff training. No commission. Range LKR 45,000–55,000. |
 | WhatsApp AI Assistant | LKR 15,000 | Instant replies to prices, hours and common questions, takes orders and bookings, hands over to you when needed. Tamil, Sinhala and English. Range LKR 15,000–45,000 setup plus a small monthly plan. |
 | Digital Marketing | LKR 15,000 | Google Business Profile setup, monthly social media posts and reels, Facebook and Instagram ads with a monthly report. Range LKR 15,000–40,000 per month. |
 | Business Websites & Web Apps | LKR 50,000 | Multi-page company websites, booking systems, client portals and dashboards, fast and search friendly. Range LKR 50,000–250,000. |
@@ -51,7 +51,7 @@ Keep name, address and phone **exactly** the same as the website.
 | Product | Category | Price | Image | Button / link |
 |---|---|---|---|---|
 | Portfolio Website | Websites | LKR 14,999 – 24,999 | `product-portfolio-website.jpg` | Learn more → findoursmart.com/services/portfolio-website |
-| Restaurant Ordering System | Websites | LKR 29,999 – 59,999 | `product-restaurant-ordering.jpg` | …/services/restaurant-ordering |
+| RDOS Restaurant Ordering System | Websites | LKR 45,000 – 55,000 | `product-restaurant-ordering.jpg` | …/services/restaurant-ordering |
 | Business Website & Web App | Websites | LKR 50,000 – 250,000 | `product-websites-web-apps.jpg` | …/services/websites-web-apps |
 | WhatsApp AI Assistant | Automation | LKR 15,000 – 45,000 | `product-whatsapp-ai.jpg` | …/services/whatsapp-ai |
 | Mobile App | Apps | LKR 150,000 – 750,000 | `product-mobile-apps.jpg` | …/services/mobile-apps |

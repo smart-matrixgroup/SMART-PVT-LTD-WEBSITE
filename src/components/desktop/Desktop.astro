@@ -6,9 +6,11 @@ import GoogleReview from '../GoogleReview.astro';
 import ServiceArt from '../ServiceArt.astro';
 import LangSwitch from '../LangSwitch.astro';
 import '../../styles/desktop.css';
-import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl } from '../../data/site';
+import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl, rdos } from '../../data/site';
 
-const featured = services.filter((s) => ['portfolio-website', 'restaurant-ordering'].includes(s.id));
+const featured = services.filter((s) => ['portfolio-website', 'websites-web-apps'].includes(s.id));
+const rd = services.find((s) => s.id === 'restaurant-ordering')!;
+const rdTones = ['blue', 'violet', 'indigo', 'wa', 'orange', 'cyan'];
 const others = services.filter((s) => !featured.includes(s));
 const c = company.contact;
 const mapQuery = [c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ');
@@ -47,6 +49,7 @@ const kbFeatures = [
     </a>
     <nav aria-label="Main">
       <ul class="nav-links">
+        <li><a class="nav-rdos" href="#rdos">RDOS</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#work">Work</a></li>
@@ -130,6 +133,62 @@ const kbFeatures = [
           </ul>
           <p class="stage-hint">Click any service to see what is included</p>
         </div>
+      </div>
+    </section>
+
+    <!-- RDOS SPOTLIGHT -->
+    <section class="sec dark rdos" id="rdos" aria-labelledby="rdos-title">
+      <div class="rdos-glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="rdos-top">
+          <div class="rdos-copy" data-rv="up">
+            <span class="badge glow"><Icon name="star" size={14} stroke={2.4} /> Featured service · Most requested</span>
+            <h2 id="rdos-title" class="rdos-title"><span class="rdos-code">{rdos.code}</span><span class="rdos-full">{rdos.full}</span></h2>
+            <p class="lede">{rdos.tagline} Built for restaurants, cafés, bakeries and take-away shops. Customers scan, order and it lands on your WhatsApp, with no commission.</p>
+            <ul class="rdos-setup">
+              {rdos.setup.map((x, i) => (
+                <li><span class={`t3d tone-${rdTones[i]}`} style="--s:46px"><Icon name={x.icon} size={22} stroke={1.9} /></span><span><b>{x.t}</b>{x.d && <small>{x.d}</small>}</span></li>
+              ))}
+            </ul>
+            <div class="rdos-buy">
+              <div class="rdos-price">
+                <small>Complete package</small>
+                <p class="price"><Price value={rd.price} /></p>
+                <span>One-time setup · No commission on orders · Ready in {rd.delivery}</span>
+              </div>
+              <div class="rdos-cta">
+                <a class="btn btn-primary" href={waLink('Hi SMART, I would like the RDOS restaurant ordering system for my restaurant.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Get RDOS on WhatsApp</a>
+                <a class="btn btn-ghost" href="/services/restaurant-ordering">Full RDOS details</a>
+              </div>
+            </div>
+          </div>
+          <a class="rdos-poster" href={rdos.poster} target="_blank" rel="noopener" data-rv="lift" aria-label="Open the full RDOS package poster">
+            <img src={rdos.poster} width="1200" height="1313" alt="RDOS Restaurant Digital Ordering System package by SMART: website, admin panel, QR menu, WhatsApp ordering and Google Business Profile setup" loading="lazy" decoding="async" />
+            <span class="rdos-zoom"><Icon name="eye" size={16} stroke={2} /> View full poster</span>
+          </a>
+        </div>
+
+        <div class="rdos-cols" data-rv-group="lift">
+          <article class="rdos-card">
+            <p class="rdos-card-h"><Icon name="spark" size={18} stroke={2} /> Key features</p>
+            <ul class="rdos-feats">
+              {rdos.features.map((f) => <li><span class="rdos-fi"><Icon name={f.icon} size={18} stroke={2} /></span><span><b>{f.t}</b><small>{f.d}</small></span></li>)}
+            </ul>
+          </article>
+          <article class="rdos-card">
+            <p class="rdos-card-h"><Icon name="package" size={18} stroke={2} /> Package includes</p>
+            <ul class="ticks">{rd.includes.map((i) => <li><Icon name="check" size={18} stroke={2} />{i}</li>)}</ul>
+          </article>
+          <article class="rdos-card">
+            <p class="rdos-card-h"><Icon name="pin" size={18} stroke={2} /> Google Business Profile</p>
+            <p class="rdos-card-p">We set up your restaurant on Google so nearby customers find you, see your menu and order.</p>
+            <ul class="ticks">{rdos.gbp.map((g) => <li><Icon name="check" size={18} stroke={2} />{g}</li>)}</ul>
+          </article>
+        </div>
+
+        <ul class="rdos-why" data-rv="up">
+          {rdos.why.map((w, i) => <li><span class={`t3d tone-${['green', 'blue', 'pink', 'amber'][i]}`} style="--s:36px"><Icon name={(['chart', 'pin', 'heart', 'shield'] as const)[i]} size={18} stroke={2} /></span>{w}</li>)}
+        </ul>
       </div>
     </section>
 
