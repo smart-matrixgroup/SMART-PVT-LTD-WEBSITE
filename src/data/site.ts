@@ -407,9 +407,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'shalashian',
-    name: 'shalashian.com',
-    // TODO(owner): change to 'https://shalashian.com' once the domain points to the site.
-    url: 'https://smart-matrixgroup.github.io/SHALASHIAN-PORTFOLIO/',
+    name: 'shalashian.pro',
+    url: 'https://shalashian.pro',
     kind: 'Portfolio Website',
     client: 'Shalashian Deo',
     industry: 'Business and tax consultancy',

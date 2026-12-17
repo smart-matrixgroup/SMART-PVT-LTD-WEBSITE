@@ -50,7 +50,7 @@ const productHtml = ([id, name, line, price, pts]) => `
 </div>`;
 
 const shots = [['scbcmatrix', 'scbc'], ['lovecakehouse', 'lovecake'], ['uncampus', 'uncampus'], ['shalashian', 'shalashian'], ['mehala', 'mehala'], ['vaikunthan', 'vaikunthan']];
-const names = { scbc: 'scbcmatrix.com', lovecake: 'lovecakehouse.com', uncampus: 'uncampusacademy.com', shalashian: 'shalashian.com', mehala: 'mehala.me', vaikunthan: 'vaikunthan.com' };
+const names = { scbc: 'scbcmatrix.com', lovecake: 'lovecakehouse.com', uncampus: 'uncampusacademy.com', shalashian: 'shalashian.pro', mehala: 'mehala.me', vaikunthan: 'vaikunthan.com' };
 const kinds = { scbc: 'Website for S&C Business Consultants', lovecake: 'Website for Love Cake House, Trincomalee', uncampus: 'Website for UN Campus Academy', shalashian: 'Portfolio for Shalashian Deo', mehala: 'Portfolio for Mehala Thandayuthapani', vaikunthan: 'Portfolio for K. Vaikunthan' };
 const workHtml = (k) => `
 <div style="position:relative;width:1200px;height:900px;overflow:hidden;color:#eef2f9">
