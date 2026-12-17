@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/base.css';
 import { SITE_URL, company, services } from '../data/site';
+import Christmas from '../components/Christmas.astro';
 
 interface Props {
   title: string;
@@ -153,6 +154,7 @@ const graph = [org, website, ...jsonLd];
     {an.gtmContainerId && (
       <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${an.gtmContainerId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     )}
+    <Christmas />
     <slot />
   </body>
 </html>
