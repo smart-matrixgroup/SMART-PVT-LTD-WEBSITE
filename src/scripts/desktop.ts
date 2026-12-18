@@ -297,8 +297,12 @@ function initOrbit(root: HTMLElement) {
         const depth = Math.sin(a); // +1 front, -1 back
         const k = (depth + 1) / 2;
         const el = items[i];
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(0.86 + 0.16 * k).toFixed(3)})`;
-        el.style.opacity = String((0.8 + 0.2 * k) * e);
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${((0.86 + 0.16 * k) * (depth > 0 ? 0.85 + 0.15 * Math.min(1, Math.abs(x - W / 2) / (H * 0.56)) : 1)).toFixed(3)})`;
+        // keep the head visible: a pill passing in front of it fades and shrinks out of the way
+        const off = Math.min(1, Math.abs(x - W / 2) / (H * 0.56));
+        const clear = depth > 0 ? 0.12 + 0.88 * off * off * (3 - 2 * off) : 1;
+        el.style.opacity = String((0.8 + 0.2 * k) * e * clear);
+        el.style.pointerEvents = clear < 0.5 ? 'none' : '';
         el.style.zIndex = depth > 0 ? '20' : '1';
       }
       // light sparks racing along the ring, passing behind the head on the far side
