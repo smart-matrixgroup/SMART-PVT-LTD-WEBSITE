@@ -3,15 +3,13 @@ import Icon from '../Icon.astro';
 import Price from '../Price.astro';
 import Social from '../Social.astro';
 import GoogleReview from '../GoogleReview.astro';
-import ServiceArt from '../ServiceArt.astro';
+import ServiceShowcase from '../ServiceShowcase.astro';
 import LangSwitch from '../LangSwitch.astro';
 import '../../styles/desktop.css';
 import { company, services, projects, process, roadmap, faqs, visibleTestimonials, waLink, isDev, directionsUrl, rdos } from '../../data/site';
 
-const featured = services.filter((s) => ['portfolio-website', 'websites-web-apps'].includes(s.id));
 const rd = services.find((s) => s.id === 'restaurant-ordering')!;
 const rdTones = ['blue', 'violet', 'indigo', 'wa', 'orange', 'cyan'];
-const others = services.filter((s) => !featured.includes(s));
 const c = company.contact;
 const mapQuery = [c.address, `${c.city} ${c.postalCode}`.trim(), c.country].filter(Boolean).join(', ');
 const year = new Date().getFullYear();
@@ -183,56 +181,20 @@ const kbFeatures = [
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="sec light" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 id="services-title" class="h2">Services with clear price ranges.</h2>
-          <p class="lede" data-rv="up">Every business needs something a little different, so each service has a range. Tell us what you need and we agree one exact price before any work starts.</p>
-        </div>
-
-        <div class="featured" data-rv-group="lift">
-          {featured.map((s) => (
-            <article class="feat-card" data-spot>
-              <ServiceArt id={s.id} class="sa-feat" />
-              <div class="feat-top">
-                <span class="logo lg"><img src={s.logo} width="72" height="72" alt={`${s.name} icon`} loading="lazy" /></span>
-                {s.badge && <span class="badge">{s.badge}</span>}
-              </div>
-              <h3 class="h3">{s.name}</h3>
-              <p class="feat-short">{s.short}</p>
-              <p class="feat-for"><span class="feat-for-k">For</span> {s.forWho}</p>
-              <ul class="ticks">
-                {s.includes.slice(0, 4).map((i) => <li><Icon name="check" size={18} stroke={2} />{i}</li>)}
-              </ul>
-              <div class="feat-foot">
-                <div>
-                  <p class="price"><Price value={s.price} /></p>
-                  <p class="price-note">{s.priceNote}{s.delivery && <> Ready in {s.delivery}.</>}</p>
-                </div>
-                <button type="button" class="btn btn-dark" data-service={s.id}>See everything included</button>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <ul class="svc-list" data-rv-group="up">
-          {others.map((s) => (
-            <li class="svc-li">
-              <button type="button" class="svc-row" data-service={s.id}>
-                <ServiceArt id={s.id} class="sa-row" />
-                <span class="logo"><img src={s.logo} width="52" height="52" alt={`${s.name} icon`} loading="lazy" /></span>
-                <span class="svc-main">
-                  <span class="svc-name">{s.name}{s.badge && <span class="badge sm">{s.badge}</span>}</span>
-                  <span class="svc-short">{s.short}</span>
-                </span>
-                <span class="svc-go"><Icon name="arrow" size={20} /></span>
-              </button>
-              <span class="svc-price"><Price value={s.price} /></span>
-            </li>
-          ))}
-        </ul>
+    <!-- SERVICES: editorial header + cover-flow showcase (click the middle card, details slide up) -->
+    <section class="sec light svx" id="services" aria-labelledby="services-title">
+      <div class="svx-head">
+        <span class="svx-emblem" aria-hidden="true"><img src="/img/head-180.webp" width="56" height="56" alt="" loading="lazy" /></span>
+        <p class="svx-eyebrow" data-rv="up">What we build</p>
+        <h2 id="services-title" class="svx-title" data-rv="up">
+          <span>Services with <em>clear</em></span>
+          <span>price ranges</span>
+          <span><span class="svx-dash" aria-hidden="true"></span><em>for</em> every business</span>
+        </h2>
+        <p class="svx-lede" data-rv="up">Every business needs something a little different, so each service has a range. Tell us what you need and we agree one exact price before any work starts.</p>
       </div>
+      <div class="svx-row" data-rv="up"><ServiceShowcase theme="light" lock nameTag="h3" /></div>
+      <p class="svx-all"><a class="btn btn-ghost-d" href="/services">See all services <Icon name="arrow" size={18} stroke={2.2} /></a></p>
     </section>
 
     <!-- PRODUCTS -->

@@ -1,0 +1,328 @@
+---
+// Service showcase: a cover-flow row of service cards (the middle one large) and a sheet that
+// slides up from the bottom with the full details of the chosen service.
+// Used on the home page (light, prices behind "Show price") and on /services (dark, plain prices).
+// Card pictures come from `cover` in site.ts; services without one show their animated mockup.
+import Icon from './Icon.astro';
+import Price from './Price.astro';
+import ServiceArt from './ServiceArt.astro';
+import { services, waLink } from '../data/site';
+
+interface Props {
+  /** Colour of the section behind the row. */
+  theme?: 'dark' | 'light';
+  /** Hide prices behind the "Show price" button (home page). */
+  lock?: boolean;
+  /** Service id shown in the middle first. */
+  start?: string;
+  /** Heading level for the service name inside the sheet. */
+  nameTag?: 'h2' | 'h3';
+}
+const { theme = 'dark', lock = false, start: startId = 'restaurant-ordering', nameTag = 'h2' } = Astro.props;
+const Name = nameTag;
+
+const tones: Record<string, [string, string]> = {
+  'portfolio-website': ['#60a5fa', '#2563eb'],
+  'restaurant-ordering': ['#fdba74', '#ea580c'],
+  kadabook: ['#4ade80', '#16a34a'],
+  'whatsapp-ai': ['#5df08f', '#10a34f'],
+  'digital-marketing': ['#f472b6', '#db2777'],
+  'websites-web-apps': ['#818cf8', '#4f46e5'],
+  'mobile-apps': ['#a78bfa', '#7c3aed'],
+  'custom-software': ['#22d3ee', '#0891b2'],
+};
+const tone = (id: string) => tones[id] ?? ['#60a5fa', '#2563eb'];
+const start = Math.max(0, services.findIndex((s) => s.id === startId));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class:list={['sx-show', `sx-${theme}`]} data-sx data-start={start}>
+  <div class="sx-flow" data-sx-flow>
+    <ul class="sx-track" data-sx-track aria-label="Services" aria-roledescription="carousel">
+      {services.map((s, i) => {
+        const [t1, t2] = tone(s.id);
+        return (
+          <li class="sx-item" data-sx-item={i} style={`--t1:${t1};--t2:${t2}`} aria-roledescription="slide" aria-label={s.name}>
+            <button type="button" class="sx-card" data-sx-card={i} >
+              <span class:list={['sx-media', { 'has-cover': s.cover }]}>
+                {s.cover
+                  ? <img class="sx-cover" src={s.cover} width="1094" height="920" alt="" loading={i === start ? 'eager' : 'lazy'} decoding="async" />
+                  : <span class="sx-art"><ServiceArt id={s.id} /></span>}
+              </span>
+              {!s.cover && <span class="sx-logo"><img src={s.logo} width="44" height="44" alt="" loading="lazy" /></span>}
+              {s.badge && <span class="sx-badge">{s.badge}</span>}
+              <span class="sx-info">
+                <span class="sx-num">{pad(i + 1)}</span>
+                <span class="sx-name">{s.name}</span>
+                <span class="sx-short">{s.short}</span>
+                <span class="sx-more">View details <Icon name="arrow" size={15} stroke={2.2} /></span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="sx-ctrl">
+      <button type="button" class="sx-arrow" data-sx-prev aria-label="Previous service"><Icon name="chev" size={18} stroke={2.2} /></button>
+      <p class="sx-count" aria-live="polite"><b data-sx-n>{pad(start + 1)}</b> / {pad(services.length)} <span data-sx-label>{services[start].name}</span></p>
+      <button type="button" class="sx-arrow next" data-sx-next aria-label="Next service"><Icon name="chev" size={18} stroke={2.2} /></button>
+    </div>
+    <p class="sx-hint">Swipe or use the arrows. Click the middle card for the details.</p>
+  </div>
+
+  <dialog class="sx-sheet" data-sx-sheet aria-label="Service details">
+    <div class="sx-sheet-in">
+      <span class="sx-grab" aria-hidden="true"></span>
+      <button type="button" class="sx-x" data-sx-close aria-label="Close"><Icon name="close" size={18} stroke={2.4} /></button>
+      {services.map((s, i) => {
+        const [t1, t2] = tone(s.id);
+        return (
+          <article class="sx-panel" data-sx-panel={i} data-sx-id={s.id} style={`--t1:${t1};--t2:${t2}`} hidden={i !== start}>
+            <div class:list={['sx-p-media', { 'has-cover': s.cover }]}>
+              {s.cover
+                ? <img class="sx-cover" src={s.cover} width="1094" height="920" alt={s.name} loading="lazy" decoding="async" />
+                : <><span class="sx-art"><ServiceArt id={s.id} /></span><span class="sx-logo lg"><img src={s.logo} width="64" height="64" alt="" loading="lazy" /></span></>}
+            </div>
+            <div class="sx-p-body">
+              <p class="sx-p-k">{pad(i + 1)} · <span>Service</span></p>
+              <Name class="sx-p-name">{s.name}</Name>
+              <p class="sx-p-short">{s.short}</p>
+              <dl class="sx-p-facts">
+                <div><dt>Price range</dt><dd>{lock ? <Price value={s.price} /> : s.price}</dd></div>
+                {s.delivery && <div><dt>Ready in</dt><dd>{s.delivery}</dd></div>}
+              </dl>
+              <div class="sx-p-cols">
+                <div>
+                  <p class="sx-p-h">Who it is for</p>
+                  <p>{s.forWho}</p>
+                  <p class="sx-p-h">The problem it solves</p>
+                  <p>{s.problem}</p>
+                </div>
+                <div>
+                  <p class="sx-p-h">What you get</p>
+                  <ul class="sx-ticks">{s.includes.map((x) => <li><Icon name="check" size={15} stroke={2.6} />{x}</li>)}</ul>
+                </div>
+              </div>
+              {s.priceNote && <p class="sx-p-note">{s.priceNote}</p>}
+              <div class="sx-p-cta">
+                <a class="sx-btn sx-btn-wa" href={waLink(`Hi SMART, I'm interested in ${s.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={19} /> Ask on WhatsApp</a>
+                <a class="sx-btn sx-btn-line" href={`/services/${s.id}`}>See full page <Icon name="arrow" size={16} stroke={2.2} /></a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+      <div class="sx-sheet-nav">
+        <button type="button" data-sx-sprev><Icon name="chev" size={16} stroke={2.2} /> Previous</button>
+        <button type="button" data-sx-snext>Next <Icon name="chev" size={16} stroke={2.2} /></button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sx]')) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-sx-item]')];
+    const track = root.querySelector<HTMLElement>('[data-sx-track]')!;
+    const flow = root.querySelector<HTMLElement>('[data-sx-flow]')!;
+    const nEl = root.querySelector<HTMLElement>('[data-sx-n]')!;
+    const labelEl = root.querySelector<HTMLElement>('[data-sx-label]')!;
+    const sheet = root.querySelector<HTMLDialogElement>('[data-sx-sheet]')!;
+    const panels = [...sheet.querySelectorAll<HTMLElement>('[data-sx-panel]')];
+    const names = items.map((it) => it.querySelector('.sx-name')?.textContent ?? '');
+    const n = items.length;
+    const useHash = root.closest('.pg') !== null; // only /services puts the open service in the URL
+    let active = Number(root.dataset.start) || 0;
+
+    // Each card is placed by its distance from the active one (the row wraps around).
+    const place = () => {
+      const w = flow.clientWidth;
+      const small = w < 720;
+      const step = small ? Math.min(w * 0.5, 230) : Math.min(w * 0.215, 270);
+      items.forEach((it, i) => {
+        let d = i - active;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        const x = d === 0 ? 0 : Math.sign(d) * (step * 0.62 + step * 0.86 * (a - 1) + (small ? 40 : 100));
+        it.style.setProperty('--x', `${x.toFixed(1)}px`);
+        it.style.setProperty('--y', `${d === 0 ? 0 : a === 1 ? 46 : 92}px`);
+        it.style.setProperty('--s', String(d === 0 ? 1 : a === 1 ? 0.74 : 0.5));
+        it.style.zIndex = String(10 - a);
+        it.classList.toggle('is-active', d === 0);
+        it.classList.toggle('is-far', a > 2);
+        it.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
+        it.querySelector('button')!.tabIndex = a > 2 ? -1 : 0;
+      });
+      nEl.textContent = String(active + 1).padStart(2, '0');
+      labelEl.textContent = names[active];
+    };
+    const go = (i: number) => { active = (i + n) % n; place(); };
+
+    root.querySelector('[data-sx-prev]')!.addEventListener('click', () => go(active - 1));
+    root.querySelector('[data-sx-next]')!.addEventListener('click', () => go(active + 1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(active + (e.key === 'ArrowLeft' ? -1 : 1));
+      items[active].querySelector('button')!.focus();
+    });
+
+    // Sheet: slides up from the bottom with the chosen service.
+    const setHash = () => { if (useHash) history.replaceState(null, '', `#${panels[active].dataset.sxId}`); };
+    const show = (i: number) => panels.forEach((p, k) => (p.hidden = k !== i));
+    const open = (i: number) => {
+      show(i);
+      sheet.scrollTop = 0;
+      sheet.showModal();
+      requestAnimationFrame(() => sheet.classList.add('on'));
+      setHash();
+    };
+    const close = () => {
+      sheet.classList.remove('on');
+      setTimeout(() => sheet.close(), 380);
+      if (useHash) history.replaceState(null, '', location.pathname + location.search);
+    };
+    let moved = false;
+    items.forEach((it, i) => it.querySelector('button')!.addEventListener('click', () => {
+      if (moved) return;
+      if (i === active) open(i);
+      else go(i);
+    }));
+    sheet.querySelector('[data-sx-close]')!.addEventListener('click', close);
+    sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    const sheetStep = (k: number) => { go(active + k); show(active); sheet.scrollTop = 0; setHash(); };
+    sheet.querySelector('[data-sx-sprev]')!.addEventListener('click', () => sheetStep(-1));
+    sheet.querySelector('[data-sx-snext]')!.addEventListener('click', () => sheetStep(1));
+
+    // Swipe / drag on the row.
+    let x0 = 0, dragging = false;
+    flow.addEventListener('pointerdown', (e) => { x0 = e.clientX; dragging = true; moved = false; });
+    addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 40) { moved = true; go(active + (dx < 0 ? 1 : -1)); setTimeout(() => (moved = false), 50); }
+    });
+
+    new ResizeObserver(place).observe(flow);
+    place();
+    requestAnimationFrame(() => root.classList.add('ready'));
+
+    // /services#whatsapp-ai opens that service straight away.
+    if (useHash && location.hash) {
+      const i = panels.findIndex((p) => p.dataset.sxId === location.hash.slice(1));
+      if (i >= 0) { go(i); open(i); }
+    }
+  }
+</script>
+
+<style is:global>
+  .sx-show { --sx-fg: #0a1230; --sx-mut: #56627f; --sx-line: #e1e7f2; position: relative; z-index: 3; }
+  .sx-dark { --sx-ctrl: #fff; --sx-ctrl-mut: rgba(238,242,249,0.6); --sx-ctrl-bg: rgba(255,255,255,0.08); --sx-ctrl-ring: rgba(255,255,255,0.18); }
+  .sx-light { --sx-ctrl: #0a1230; --sx-ctrl-mut: #56627f; --sx-ctrl-bg: #fff; --sx-ctrl-ring: rgba(10,18,48,0.12); }
+
+  /* the row */
+  .sx-flow { position: relative; touch-action: pan-y; user-select: none; }
+  .sx-track { list-style: none; margin: 0; padding: 0; position: relative; height: calc(clamp(240px, 26vw, 330px) * 4 / 3 + 6px); }
+  .sx-item {
+    position: absolute; left: 50%; top: 0; width: clamp(240px, 26vw, 330px); aspect-ratio: 3 / 4;
+    transform: translateX(-50%) translateX(var(--x, 0)) translateY(var(--y, 0)) scale(var(--s, 1)); transform-origin: 50% 0;
+    opacity: 0; transition: transform 0.8s var(--ease-out), opacity 0.6s, filter 0.6s;
+  }
+  .sx-show.ready .sx-item { opacity: 1; }
+  .sx-show.ready .sx-item.is-far { opacity: 0; pointer-events: none; }
+  .sx-item:not(.is-active) { filter: saturate(0.8) brightness(0.8); }
+  .sx-card { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; cursor: pointer; text-align: left; color: #fff; font: inherit;
+    background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--t2) 38%, transparent), transparent 70%), #070d27;
+    box-shadow: 0 40px 70px -36px rgba(4,8,23,0.85), inset 0 0 0 1px rgba(255,255,255,0.14); }
+  .sx-item.is-active .sx-card { box-shadow: 0 50px 90px -40px rgba(4,8,23,0.9), 0 0 0 1px rgba(255,255,255,0.28), 0 0 80px -24px var(--t1); }
+  .sx-card:focus-visible { outline: 3px solid #48d6ff; outline-offset: 4px; }
+  .sx-media { position: relative; flex: none; display: block; aspect-ratio: 1094 / 920; overflow: hidden; background: linear-gradient(160deg, var(--t1), var(--t2)); }
+  .sx-media.has-cover { background: #050a20; }
+  .sx-media::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, transparent, #070d27); }
+  .sx-cover { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .sx-card:hover .sx-cover { transform: scale(1.05); }
+  .sx-art { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 20%, rgba(255,255,255,0.28), transparent 60%); }
+  .sx-art .sa { inset: 10% 8% 16%; width: auto; height: auto; opacity: 1; }
+  .sx-logo { position: absolute; top: 14px; left: 14px; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(4,8,23,0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+  .sx-logo img { width: 36px; height: 36px; object-fit: contain; }
+  .sx-logo.lg { width: 76px; height: 76px; border-radius: 22px; } .sx-logo.lg img { width: 56px; height: 56px; }
+  .sx-badge { position: absolute; top: 14px; right: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #0a1230; background: #fde68a; }
+  .sx-info { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 4px 20px 18px; }
+  .sx-num { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: var(--t1); }
+  .sx-name { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+  .sx-short, .sx-more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.5s 0.1s; }
+  .sx-short { font-size: 14px; line-height: 1.5; color: rgba(238,242,249,0.8); }
+  .sx-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 14px; font-weight: 700; color: #fff; }
+  .sx-more svg { rotate: -90deg; }
+  .sx-item.is-active .sx-short { max-height: 4.6em; opacity: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .sx-item.is-active .sx-more { max-height: 2em; opacity: 1; }
+
+  .sx-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+  .sx-arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; color: var(--sx-ctrl); background: var(--sx-ctrl-bg); box-shadow: inset 0 0 0 1px var(--sx-ctrl-ring), 0 10px 24px -14px rgba(10,18,48,0.35); transition: transform 0.2s var(--ease-out); }
+  .sx-arrow svg { rotate: 180deg; } .sx-arrow.next svg { rotate: none; }
+  .sx-arrow:hover { transform: scale(1.08); }
+  .sx-count { margin: 0; min-width: 220px; text-align: center; font-size: 14px; color: var(--sx-ctrl-mut); }
+  .sx-count b { font-family: var(--display); font-size: 18px; color: var(--sx-ctrl); }
+  .sx-count span { display: block; font-size: 13px; color: var(--sx-ctrl); opacity: 0.8; }
+  .sx-hint { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--sx-ctrl-mut); opacity: 0.8; }
+
+  /* bottom sheet */
+  .sx-sheet { position: fixed; inset: auto 0 0; width: min(1120px, 100%); max-width: none; max-height: min(88vh, 860px); margin: 0 auto; padding: 0; border: 0; border-radius: 28px 28px 0 0; overflow: auto; overscroll-behavior: contain;
+    color: var(--sx-fg); background: #fff; box-shadow: 0 -30px 80px -20px rgba(4,8,23,0.6); font-family: var(--body); line-height: 1.6;
+    transform: translateY(100%); transition: transform 0.5s var(--ease-out); }
+  .sx-sheet.on { transform: none; }
+  .sx-sheet::backdrop { background: rgba(4,8,23,0); transition: background-color 0.4s; }
+  .sx-sheet.on::backdrop { background: rgba(4,8,23,0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .sx-sheet-in { position: relative; padding: 18px 32px 28px; }
+  .sx-grab { display: block; width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 4px; background: #d5dcea; }
+  .sx-x { position: absolute; z-index: 5; top: 14px; right: 16px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; color: var(--sx-fg); background: #eef2f9; box-shadow: 0 6px 16px -6px rgba(4,8,23,0.4); }
+  .sx-x:hover { background: #e1e7f2; }
+  .sx-panel { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 32px; animation: sx-in 0.55s var(--ease-out); }
+  .sx-panel[hidden] { display: none; }
+  @keyframes sx-in { from { opacity: 0; transform: translateY(18px); } }
+  .sx-p-media { position: relative; align-self: start; aspect-ratio: 1094 / 920; border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, var(--t1), var(--t2)); box-shadow: 0 30px 60px -34px rgba(4,8,23,0.6); }
+  .sx-p-media .sx-logo.lg { top: 16px; left: 16px; }
+  .sx-p-k { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--t2); }
+  .sx-sheet .sx-p-name { margin: 6px 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -0.03em; color: var(--sx-fg); }
+  .sx-sheet .sx-p-short { margin: 10px 0 0; font-size: 17px; color: var(--sx-mut); }
+  .sx-p-facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+  .sx-p-facts div { padding: 10px 16px; border-radius: 16px; background: #f3f6fc; box-shadow: inset 0 0 0 1px var(--sx-line); }
+  .sx-p-facts dt { font-size: 12.5px; color: var(--sx-mut); } .sx-p-facts dd { margin: 2px 0 0; font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--sx-fg); }
+  .sx-p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+  .sx-sheet .sx-p-h { margin: 18px 0 4px; font-family: var(--display); font-size: 16px; font-weight: 600; color: var(--sx-fg); }
+  .sx-sheet .sx-p-cols p:not(.sx-p-h) { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--sx-mut); }
+  .sx-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+  .sx-ticks li { display: flex; gap: 9px; align-items: flex-start; }
+  .sx-ticks svg { flex: none; margin-top: 3px; padding: 2px; border-radius: 50%; color: #fff; background: #16a34a; }
+  .sx-sheet .sx-p-note { margin: 16px 0 0; font-size: 13.5px; color: var(--sx-mut); }
+  .sx-p-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .sx-btn { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px; transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+  .sx-btn:hover { transform: translateY(-2px); }
+  .sx-btn-wa { color: #fff !important; background: #25d366; box-shadow: 0 12px 26px -12px rgba(37,211,102,0.8); }
+  .sx-btn-line { color: var(--sx-fg) !important; background: #fff; box-shadow: inset 0 0 0 1.5px var(--sx-line); }
+  .sx-btn-line:hover { box-shadow: inset 0 0 0 1.5px #2563ff; }
+  .sx-sheet-nav { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--sx-line); }
+  .sx-sheet-nav button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--sx-fg); background: #f3f6fc; }
+  .sx-sheet-nav button:hover { background: #e7ecf6; }
+  .sx-sheet-nav button:first-child svg { rotate: 180deg; }
+
+  @media (max-width: 900px) {
+    .sx-panel { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    .sx-item { width: 250px; }
+    .sx-track { height: 340px; }
+    .sx-info { padding: 4px 16px 14px; }
+    .sx-name { font-size: 17px; }
+    .sx-short { font-size: 13px; }
+    .sx-sheet-in { padding: 14px 18px 22px; }
+    .sx-p-cols { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-item, .sx-sheet { transition: none; }
+    .sx-panel { animation: none; }
+  }
+</style>

@@ -70,6 +70,7 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 | Component | Use |
 |---|---|
 | `Icon.astro` | All line icons. Add new icons to its `paths` map and to `IconName` in `site.ts`. |
+| `ServiceShowcase.astro` | Cover-flow row of all services + bottom sheet with full details. `theme="light|dark"`, `lock` (prices behind Show price, home page), `start` (service id in the middle). Used on the home Services section and /services. |
 | `ServiceArt.astro` | Animated mini-mockup per service id. Decorative; use as hero visual or card art. |
 | `Price.astro` | Blurred price with "Show price" eye button (home page). |
 | `Social.astro` | Animated Facebook/YouTube/TikTok tiles. |
@@ -101,7 +102,7 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 
 **A new service**: add to `services` in `site.ts`, add copy to `src/data/seo-pages.ts`, add a mockup branch to `ServiceArt.astro` and a logo in `public/img/svc/`.
 
-**A photo for a service card**: save a portrait image (about 3:4, ~900×1200 webp) in `public/img/svc/` and set `cover` on that service in `site.ts`. The /services card and sheet use it; without it they show the animated ServiceArt mockup.
+**A picture for a service card**: save it as `public/img/svc/cover-<id>.webp` (about 1100×920, landscape, webp quality ~82) and set `cover` on that service in `site.ts`. The showcase cards, the detail sheet and the mobile services list use it; without it they show the animated ServiceArt mockup and the logo.
 
 **A new blog post**: copy any file in `src/pages/blog/`, keep the frontmatter (`title, description, date, service, keywords, takeaways`). Use `##` headings, lists and tables; they are styled automatically.
 

@@ -234,7 +234,9 @@ const reg = company.registration;
         {rest.map((s) => (
           <li>
             <button type="button" class="m-cell m-cell-btn" data-service={s.id} data-search-text={`${s.name} ${s.short} ${s.forWho}`.toLowerCase()}>
-              <span class="m-logo"><img src={s.logo} width="44" height="44" alt="" loading="lazy" /></span>
+              {s.cover
+                ? <span class="m-thumb"><img src={s.cover} width="1094" height="920" alt="" loading="lazy" decoding="async" /></span>
+                : <span class="m-logo"><img src={s.logo} width="44" height="44" alt="" loading="lazy" /></span>}
               <span class="m-cell-main"><b>{s.name}</b><small>{s.short}</small></span>
               <Icon name="chev" size={16} stroke={2.4} class="m-chev" />
             </button>

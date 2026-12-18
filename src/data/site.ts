@@ -117,7 +117,7 @@ export type Service = {
   icon: IconName;
   /** Service emblem image. */
   logo: string;
-  /** Optional photo for the /services showcase card (portrait, about 3:4). Falls back to the animated mockup. */
+  /** Optional cover picture for the service showcase cards (about 1100×920 webp in /img/svc/cover-<id>.webp). Falls back to the animated mockup. */
   cover?: string;
   /** Optional own website (e.g. KadaBook). */
   url?: string;
@@ -196,6 +196,7 @@ export const services: Service[] = [
   {
     id: 'restaurant-ordering',
     logo: '/img/svc/restaurant-ordering.svg',
+    cover: '/img/svc/cover-restaurant-ordering.webp',
     orbit: 'RDOS Restaurant',
     name: 'RDOS Restaurant Ordering',
     short: 'Restaurant website, digital menu, QR codes and WhatsApp ordering, with Google Business Profile setup. One complete package.',
@@ -221,6 +222,7 @@ export const services: Service[] = [
   {
     id: 'kadabook',
     logo: '/img/svc/kadabook.webp',
+    cover: '/img/svc/cover-kadabook.webp',
     url: 'https://kadabook.app',
     orbit: 'KadaBook',
     name: 'KadaBook Shop App',
@@ -243,6 +245,7 @@ export const services: Service[] = [
   {
     id: 'whatsapp-ai',
     logo: '/img/svc/whatsapp-ai.svg',
+    cover: '/img/svc/cover-whatsapp-ai.webp',
     orbit: 'WhatsApp AI',
     name: 'WhatsApp AI Assistant',
     short: 'Replies to your customers instantly, day and night, in your business voice.',
@@ -267,6 +270,7 @@ export const services: Service[] = [
   {
     id: 'digital-marketing',
     logo: '/img/svc/digital-marketing.svg',
+    cover: '/img/svc/cover-digital-marketing.webp',
     orbit: 'Marketing',
     name: 'Digital Marketing',
     short: 'Posts, reels and ads that bring customers to your door.',
@@ -309,6 +313,7 @@ export const services: Service[] = [
   {
     id: 'mobile-apps',
     logo: '/img/svc/mobile-apps.svg',
+    cover: '/img/svc/cover-mobile-apps.webp',
     orbit: 'Mobile Apps',
     name: 'Mobile Apps',
     short: 'Android and iOS apps, from idea to the app stores.',
@@ -330,6 +335,7 @@ export const services: Service[] = [
   {
     id: 'custom-software',
     logo: '/img/svc/custom-software.svg',
+    cover: '/img/svc/cover-custom-software.webp',
     orbit: 'Custom Software',
     name: 'Custom Software & Support',
     short: 'Systems built around how your business already works, and kept running.',
