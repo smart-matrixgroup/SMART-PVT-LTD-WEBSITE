@@ -27,7 +27,7 @@ export function initDesktop() {
     if (!isDesktop()) return;
     const canvas = root.querySelector<HTMLCanvasElement>('[data-neural]');
     if (!canvas) return;
-    import('./neural').then((m) => m.startNeural(canvas, root.querySelector('[data-stage]'))).catch(() => {});
+    import('./neural').then((m) => m.startNeural(canvas, root.querySelector('[data-halo]') || root.querySelector('[data-stage]'))).catch(() => {});
   };
   if ('requestIdleCallback' in window) requestIdleCallback(startNeural, { timeout: 1500 });
   else setTimeout(startNeural, 600);
@@ -188,7 +188,10 @@ function initDialog(root: HTMLElement) {
 
 function initOrbit(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+  const hero = root.querySelector<HTMLElement>('[data-hero]');
   const items = [...stage.querySelectorAll<HTMLElement>('.orbit-item')];
+  const backSvg = stage.querySelector<SVGSVGElement>('[data-orbit-back]');
+  const frontSvg = stage.querySelector<SVGSVGElement>('[data-orbit-front]');
   const n = items.length;
   let angle = -Math.PI / 2;
   let speed = 0.12; // rad/s
@@ -196,7 +199,7 @@ function initOrbit(root: HTMLElement) {
   let last = performance.now();
   let intro = 0; // 0 → 1 fly-out on load
   let visible = true;
-  const tilt = (12 * Math.PI) / 180;
+  const tilt = (-5 * Math.PI) / 180;
 
   const hoverOn = () => (target = 0.015);
   const hoverOff = () => (target = 0.12);
@@ -207,7 +210,49 @@ function initOrbit(root: HTMLElement) {
 
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
 
-  // Bring one service to the front of the orbit (driven by the problem picker).
+  // Orbit geometry: a wide ellipse around the head (like the poster), sized from the stage box.
+  let W = 0, H = 0, RX = 0, RY = 0;
+  const pt = (a: number, rx: number, ry: number, t = tilt) => {
+    const ex = Math.cos(a) * rx;
+    const ey = Math.sin(a) * ry;
+    return [W / 2 + ex * Math.cos(t) - ey * Math.sin(t), H / 2 + ex * Math.sin(t) + ey * Math.cos(t)];
+  };
+  // half of an ellipse as a path: back = the far side (sin < 0), front = the near side
+  const arc = (from: number, rx: number, ry: number, t = tilt) => {
+    let d = '';
+    for (let i = 0; i <= 48; i++) {
+      const [x, y] = pt(from + (i / 48) * Math.PI, rx, ry, t);
+      d += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d;
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const SPARKS = 5;
+  const sparks: SVGCircleElement[] = [];
+  const draw = () => {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    RX = Math.min(W * 0.46, H * 1.45);
+    RY = H * 0.3;
+    for (const [svg, from] of [[backSvg, Math.PI], [frontSvg, 0]] as const) {
+      if (!svg) continue;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML =
+        `<path class="ol ol-outer" d="${arc(from, RX * 1.07, RY * 1.32, tilt - 0.05)}"/>` +
+        `<path class="ol ol-main" d="${arc(from, RX, RY)}"/>`;
+    }
+    sparks.length = 0;
+    for (let i = 0; i < SPARKS; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'spark');
+      c.setAttribute('r', i % 2 ? '2' : '2.8');
+      sparks.push(c);
+    }
+  };
+  draw();
+  new ResizeObserver(draw).observe(stage);
+
+  // Bring one service to the front of the orbit (driven by the problem picker, if present).
   let focusAngle: number | null = null;
   const nodes = items.map((it) => it.querySelector<HTMLElement>('.orbit-node')!);
   stage.addEventListener('orbit-focus', (ev) => {
@@ -218,10 +263,23 @@ function initOrbit(root: HTMLElement) {
     nodes.forEach((nd, j) => nd.classList.toggle('is-focus', j === i));
   });
 
+  // Gentle pointer parallax for the whole scene (stars, stage, horizon read --px/--py).
+  let px = 0, py = 0, tpx = 0, tpy = 0;
+  if (hero && !reducedMotion()) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tpx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      tpy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => (tpx = tpy = 0));
+  }
+
+  let t = 0;
   const frame = (now: number) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (visible) {
+      t += dt;
       speed += (target - speed) * Math.min(1, dt * 3);
       if (focusAngle !== null) {
         let d = (focusAngle - angle) % (Math.PI * 2);
@@ -231,29 +289,40 @@ function initOrbit(root: HTMLElement) {
       } else if (!reducedMotion()) angle += speed * dt;
       intro = Math.min(1, intro + dt / 1.6);
       const e = 1 - Math.pow(1 - intro, 4);
-      const w = stage.clientWidth;
-      const rx = w * 0.5 * e;
-      const ry = w * 0.17 * e;
-      const cx = w / 2;
-      const cy = w / 2;
       for (let i = 0; i < n; i++) {
         const a = angle + (i / n) * Math.PI * 2;
-        const ex = Math.cos(a) * rx;
-        const ey = Math.sin(a) * ry;
-        const x = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt);
-        const y = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+        const [x, y] = pt(a, RX * e, RY * e);
         const depth = Math.sin(a); // +1 front, -1 back
         const k = (depth + 1) / 2;
         const el = items[i];
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.72 + 0.32 * k).toFixed(3)})`;
-        el.style.opacity = String((0.35 + 0.65 * k) * e);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.74 + 0.3 * k).toFixed(3)})`;
+        el.style.opacity = String((0.4 + 0.6 * k) * e);
         el.style.zIndex = depth > 0 ? '20' : '1';
-        el.style.filter = depth < -0.35 ? `blur(${(-depth - 0.35) * 2.2}px)` : '';
+        el.style.filter = depth < -0.35 ? `blur(${(-depth - 0.35) * 2}px)` : '';
+      }
+      // light sparks racing along the ring, passing behind the head on the far side
+      if (!reducedMotion()) {
+        for (let i = 0; i < sparks.length; i++) {
+          const a = t * (0.5 + i * 0.07) + (i / sparks.length) * Math.PI * 2;
+          const [x, y] = pt(a, RX, RY);
+          const s = sparks[i];
+          const host = Math.sin(a) > 0 ? frontSvg : backSvg;
+          if (host && s.parentNode !== host) host.appendChild(s);
+          s.setAttribute('cx', x.toFixed(1));
+          s.setAttribute('cy', y.toFixed(1));
+          s.style.opacity = String(0.35 + 0.65 * ((Math.sin(a) + 1) / 2));
+        }
+      }
+      if (hero) {
+        px += (tpx - px) * Math.min(1, dt * 2.5);
+        py += (tpy - py) * Math.min(1, dt * 2.5);
+        hero.style.setProperty('--px', px.toFixed(3));
+        hero.style.setProperty('--py', py.toFixed(3));
       }
     }
     requestAnimationFrame(frame);
   };
-  setTimeout(() => requestAnimationFrame((t) => ((last = t), frame(t))), 500);
+  setTimeout(() => requestAnimationFrame((tt) => ((last = tt), frame(tt))), 500);
 }
 
 function initPicker(root: HTMLElement) {

@@ -120,6 +120,9 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   sigGeo.setAttribute('aSize', new BufferAttribute(new Float32Array(SIG).fill(9), 1));
   const sigs = new Points(sigGeo, pMat);
   rings.add(sigs);
+  // the poster hero draws its own orbit ring in the DOM; keep only the particle halo
+  const poster = stage?.hasAttribute('data-halo') ?? false;
+  if (poster) rings.visible = false;
 
   // ── Wide neural field across the whole hero (behind the text too) ──
   const field = new Group();
@@ -156,7 +159,7 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   }
   const flGeo = new BufferGeometry();
   flGeo.setAttribute('position', new BufferAttribute(new Float32Array(fLines), 3));
-  field.add(new LineSegments(flGeo, new LineBasicMaterial({ color: '#2f6bff', transparent: true, opacity: 0.075, blending: AdditiveBlending, depthWrite: false })));
+  field.add(new LineSegments(flGeo, new LineBasicMaterial({ color: '#2f6bff', transparent: true, opacity: poster ? 0.035 : 0.075, blending: AdditiveBlending, depthWrite: false })));
 
   // ── Sizing: keep the 3D halo locked onto the DOM head ──
   const VIS_H = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
