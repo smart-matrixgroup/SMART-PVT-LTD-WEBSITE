@@ -31,6 +31,14 @@
   </button>
 </div>
 
+<!-- Santa peeks up from behind a snow pile at the bottom left, looks around, shows a gift and goes back down -->
+<div class="xm-santa" id="xm-santa" aria-hidden="true">
+  <div class="xm-santa-clip"><div class="xm-santa-card"><i class="xm-santa-img"></i></div></div>
+  <span class="xm-santa-snow"></span>
+  <span class="xm-santa-say">Ho ho ho!</span>
+  <span class="xm-santa-spark k1"></span><span class="xm-santa-spark k2"></span><span class="xm-santa-spark k3"></span><span class="xm-santa-spark k4"></span><span class="xm-santa-spark k5"></span>
+</div>
+
 <style is:global>
   .xm, .xm-snow, .xm-toast { display: none; }
   html.xmas .xm { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 49; pointer-events: none; }
@@ -43,6 +51,8 @@
   html.xmas .wrap,
   html.xmas .pg-wrap { position: relative; z-index: 2; }
   html.xmas .xm-toast { display: flex; }
+  .xm-santa { display: none; }
+  html.xmas .xm-santa { display: block; }
 
   /* garland */
   .xm-wire { position: absolute; top: 0; left: 0; overflow: visible; }
@@ -112,6 +122,40 @@
     clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px #ffd86b); }
   @keyframes xm-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(140deg); opacity: 0; } }
 
+  /* santa */
+  .xm-santa { position: fixed; left: 26px; bottom: 0; z-index: 58; width: 132px; height: 186px; pointer-events: none; }
+  .xm-santa-clip { position: absolute; left: -12px; right: -12px; top: -12px; bottom: 26px; overflow: hidden; }
+  .xm-santa-card { position: absolute; left: 18px; right: 18px; bottom: 0; aspect-ratio: 300 / 338; border-radius: 30px 30px 14px 14px; overflow: hidden; transform-origin: 50% 100%;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(232, 198, 111, 0.75), 0 0 26px 2px rgba(255, 214, 120, 0.35);
+    transform: translateY(118%); transition: transform 1s cubic-bezier(0.34, 1.45, 0.5, 1), rotate 0.6s var(--ease-out); }
+  .xm-santa.up .xm-santa-card { transform: none; }
+  .xm-santa.down .xm-santa-card { transform: translateY(118%); transition: transform 0.75s cubic-bezier(0.55, 0, 0.75, 0.2); }
+  .xm-santa.tilt .xm-santa-card { rotate: -5deg; }
+  .xm-santa.tilt2 .xm-santa-card { rotate: 4deg; }
+  .xm-santa-img { display: block; width: 100%; height: 100%; background: url('/img/xmas/santa-sprite.webp') 0 0 / 800% 100% no-repeat; background-position-x: calc(var(--f, 0) * 100% / 7); }
+  .xm-santa.up .xm-santa-img { animation: xm-santa-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes xm-santa-bob { 50% { transform: translateY(3px) scale(1.01); } }
+  .xm-santa-snow { position: absolute; left: -34px; right: -44px; bottom: -8px; height: 44px; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: radial-gradient(60% 90% at 30% 20%, #ffffff, #e9f3ff 60%, #cfe2fb); box-shadow: inset 0 6px 10px rgba(255, 255, 255, 0.9), 0 -4px 18px -6px rgba(180, 210, 255, 0.6);
+    opacity: 0; translate: 0 30px; transition: opacity 0.5s, translate 0.6s var(--ease-out); }
+  .xm-santa-snow::before, .xm-santa-snow::after { content: ''; position: absolute; bottom: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #e4effd 70%); }
+  .xm-santa-snow::before { left: 14px; width: 62px; height: 40px; }
+  .xm-santa-snow::after { right: 18px; width: 78px; height: 46px; }
+  .xm-santa.on .xm-santa-snow { opacity: 1; translate: 0 0; }
+  .xm-santa-say { position: absolute; left: 116px; bottom: 128px; padding: 8px 14px; border-radius: 16px 16px 16px 4px; white-space: nowrap;
+    font: 700 15px/1.2 var(--display); color: #c8102e; background: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(232, 198, 111, 0.7);
+    opacity: 0; scale: 0.4; transform-origin: 0 100%; transition: opacity 0.3s, scale 0.45s cubic-bezier(0.34, 1.6, 0.5, 1); }
+  .xm-santa.say .xm-santa-say { opacity: 1; scale: 1; }
+  .xm-santa-spark { position: absolute; left: 62px; bottom: 58px; width: 12px; height: 12px; opacity: 0; background: #ffd86b;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px #ffd86b); }
+  .xm-santa.gift .xm-santa-spark { animation: xm-santa-spark 1.1s ease-out var(--sd, 0s) 2 both; }
+  .xm-santa-spark.k1 { --dx: -46px; --dy: -40px; }
+  .xm-santa-spark.k2 { --dx: -10px; --dy: -62px; --sd: 0.12s; width: 9px; height: 9px; }
+  .xm-santa-spark.k3 { --dx: 34px; --dy: -52px; --sd: 0.05s; }
+  .xm-santa-spark.k4 { --dx: 54px; --dy: -14px; --sd: 0.2s; width: 8px; height: 8px; background: #fff; }
+  .xm-santa-spark.k5 { --dx: -54px; --dy: -6px; --sd: 0.28s; width: 8px; height: 8px; background: #fff; }
+  @keyframes xm-santa-spark { 0% { transform: translate(0, 0) scale(0.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(120deg); opacity: 0; } }
+
   /* greeting */
   .xm-toast {
     position: fixed; left: 28px; bottom: 28px; z-index: 60; align-items: center; gap: 14px; max-width: 400px; padding: 14px 14px 14px 16px;
@@ -141,6 +185,7 @@
   .xm-x:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
 
   @media (max-width: 860px) {
+    .xm-santa { left: 10px; bottom: calc(92px + env(safe-area-inset-bottom)); scale: 0.78; transform-origin: 0 100%; }
     .xm-toast { left: 12px; right: 12px; bottom: calc(102px + env(safe-area-inset-bottom)); max-width: none; padding: 12px 12px 12px 12px; border-radius: 20px; }
     .xm-toast-txt b { font-size: 18px; }
     .xm-toast-txt span { font-size: 13px; }
@@ -390,14 +435,51 @@
     if (!seen) {
       let hideT = 0;
       const close = () => {
+        if (!toast.classList.contains('show')) return;
         toast.classList.remove('show');
         clearTimeout(hideT);
+        document.dispatchEvent(new Event('xm-toast-closed'));
       };
       setTimeout(() => {
         try { sessionStorage.setItem('xm-greet', '1'); } catch {}
         toast.classList.add('show');
         hideT = window.setTimeout(close, mq.matches ? 8000 : 11000); }, 1500);
       toast.querySelector('.xm-x')!.addEventListener('click', close);
+    }
+
+    // Santa: rises from behind the snow, looks around, blinks, brings out a gift, shows it, winks, goes back down.
+    // Frames in the sprite: 0 look, 1 look aside, 2 eyes closed, 3 gift up, 4 gift happy, 5 wink, 6 look, 7 look.
+    const santa = document.getElementById('xm-santa');
+    if (santa && !reduce) {
+      const img = santa.querySelector<HTMLElement>('.xm-santa-img')!;
+      const f = (n: number) => img.style.setProperty('--f', String(n));
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const on = (...c: string[]) => santa.classList.add(...c);
+      const off = (...c: string[]) => santa.classList.remove(...c);
+      let running = false;
+      const play = async () => {
+        if (running || document.hidden || toast.classList.contains('show')) return;
+        running = true;
+        f(0); on('on'); await wait(350);
+        on('up'); await wait(1150);
+        on('tilt'); f(1); await wait(800);
+        off('tilt'); on('tilt2'); f(7); await wait(700);
+        off('tilt2'); f(2); await wait(220);
+        f(0); await wait(450);
+        f(3); await wait(500);
+        f(4); on('gift', 'say'); await wait(1200);
+        f(5); await wait(520);
+        f(4); await wait(950);
+        off('say'); f(6); await wait(650);
+        off('gift'); f(2); await wait(260);
+        f(0); await wait(250);
+        on('down'); off('up'); await wait(800);
+        off('down', 'on');
+        running = false;
+      };
+      setTimeout(play, seen ? 3500 : 15000);
+      document.addEventListener('xm-toast-closed', () => setTimeout(play, 1200));
+      setInterval(play, 55000);
     }
   }
 </script>
