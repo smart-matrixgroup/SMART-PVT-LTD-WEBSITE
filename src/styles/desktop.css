@@ -1066,7 +1066,7 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 100%); mask-image: linear-gradient(to top, transparent 0%, #000 100%);
   animation: logo-reflect 6s ease-in-out infinite;
 }
-@keyframes logo-reflect { 0%,100% { opacity: 0.6; } 50% { opacity: 0.8; } }
+@keyframes logo-reflect { 0%,100% { opacity: 0.72; } 50% { opacity: 0.92; } }
 .hz-glint {
   position: absolute; height: 2px; border-radius: 2px; mix-blend-mode: screen;
   background: linear-gradient(90deg, transparent, var(--g), transparent);
@@ -1083,7 +1083,9 @@
 /* Layout: everything centred, like the poster */
 .hero-poster .hero-inner {
   display: flex; flex-direction: column; align-items: center; gap: 0;
-  width: min(1240px, 100% - 64px); padding: 92px 0 56px; text-align: center;
+  width: min(1240px, 100% - 64px); text-align: center;
+  /* keep the buttons above the horizon: the sun and the lake (about 17% of the picture) stay clear */
+  padding: 92px 0 max(170px, calc(100vw * 0.1 + 44px));
 }
 .hero-poster .stage {
   --h: clamp(280px, 37vh, 430px);
