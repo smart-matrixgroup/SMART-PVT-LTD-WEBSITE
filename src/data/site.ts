@@ -171,6 +171,7 @@ export const services: Service[] = [
   {
     id: 'portfolio-website',
     logo: '/img/svc/portfolio-website.svg',
+    cover: '/img/svc/cover-portfolio-website.webp',
     orbit: 'Portfolio Sites',
     name: 'Portfolio Website',
     short: 'A one-page website that shows who you are and how to reach you.',
@@ -292,6 +293,7 @@ export const services: Service[] = [
   {
     id: 'websites-web-apps',
     logo: '/img/svc/websites-web-apps.svg',
+    cover: '/img/svc/cover-websites-web-apps.webp',
     orbit: 'Web Apps',
     name: 'Business Websites & Web Apps',
     short: 'Multi-page websites, booking systems, portals and dashboards.',
