@@ -1,0 +1,411 @@
+---
+// /services: editorial showcase. A centred emblem and headline, a cover-flow row of
+// service cards (the middle one large), and a sheet that slides up with the full details.
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import ServiceArt from '../../components/ServiceArt.astro';
+import { services, SITE_URL, waLink } from '../../data/site';
+
+const tones: Record<string, [string, string]> = {
+  'portfolio-website': ['#60a5fa', '#2563eb'],
+  'restaurant-ordering': ['#fdba74', '#ea580c'],
+  kadabook: ['#4ade80', '#16a34a'],
+  'whatsapp-ai': ['#5df08f', '#10a34f'],
+  'digital-marketing': ['#f472b6', '#db2777'],
+  'websites-web-apps': ['#818cf8', '#4f46e5'],
+  'mobile-apps': ['#a78bfa', '#7c3aed'],
+  'custom-software': ['#22d3ee', '#0891b2'],
+};
+const tone = (id: string) => tones[id] ?? ['#60a5fa', '#2563eb'];
+const start = Math.max(0, services.findIndex((s) => s.id === 'restaurant-ordering'));
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Services by SMART [PVT] LTD',
+  url: `${SITE_URL}/services`,
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.name,
+      description: s.short,
+      url: `${SITE_URL}/services/${s.id}`,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+      ...(s.priceMin ? { offers: { '@type': 'Offer', priceCurrency: 'LKR', priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceMin, maxPrice: s.priceMax, priceCurrency: 'LKR' } } } : {}),
+    },
+  })),
+};
+---
+<Page bare title="Our Services: Websites, Apps, Software and WhatsApp AI | SMART Trincomalee"
+  description="Every SMART service in one place: portfolio websites, RDOS restaurant ordering, KadaBook, WhatsApp AI, digital marketing, web apps, mobile apps and custom software, with clear price ranges."
+  path="/services" h1="Our services" crumbs={[{ name: 'Home', href: '/' }, { name: 'Services' }]} jsonLd={[ld]}
+  waText="Hi SMART, I would like to know which service fits my business.">
+
+  <section slot="hero" class="sx" aria-labelledby="sx-title" data-sx data-start={start}>
+    <div class="sx-bg" aria-hidden="true"><span class="sx-orb o1"></span><span class="sx-orb o2"></span></div>
+
+    <div class="sx-head">
+      <ol class="sx-crumbs" aria-label="Breadcrumb"><li><a href="/">Home</a></li><li><span aria-current="page">Services</span></li></ol>
+      <span class="sx-emblem" aria-hidden="true"><img src="/img/head-180.webp" width="64" height="64" alt="" /></span>
+      <p class="sx-eyebrow">What we build</p>
+      <h1 id="sx-title" class="sx-title">
+        <span class="sx-l">Websites, apps <em>and</em></span>
+        <span class="sx-l">software that works</span>
+        <span class="sx-l"><span class="sx-dash" aria-hidden="true"></span><em>for</em> your business</span>
+      </h1>
+    </div>
+
+    <div class="sx-flow" data-sx-flow>
+      <ul class="sx-track" data-sx-track aria-label="Services" aria-roledescription="carousel">
+        {services.map((s, i) => {
+          const [t1, t2] = tone(s.id);
+          return (
+            <li class="sx-item" data-sx-item={i} style={`--t1:${t1};--t2:${t2}`} aria-roledescription="slide" aria-label={`${i + 1} of ${services.length}: ${s.name}`}>
+              <button type="button" class="sx-card" data-sx-card={i} aria-label={`${s.name}: show details`}>
+                <span class="sx-media">
+                  {s.cover
+                    ? <img class="sx-cover" src={s.cover} alt="" loading={i === start ? 'eager' : 'lazy'} />
+                    : <span class="sx-art"><ServiceArt id={s.id} /></span>}
+                </span>
+                <span class="sx-logo"><img src={s.logo} width="44" height="44" alt="" loading="lazy" /></span>
+                {s.badge && <span class="sx-badge">{s.badge}</span>}
+                <span class="sx-info">
+                  <span class="sx-name">{s.name}</span>
+                  <span class="sx-short">{s.short}</span>
+                  <span class="sx-more">View details <Icon name="arrow" size={15} stroke={2.2} /></span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="sx-ctrl">
+        <button type="button" class="sx-arrow" data-sx-prev aria-label="Previous service"><Icon name="chev" size={18} stroke={2.2} /></button>
+        <p class="sx-count" aria-live="polite"><b data-sx-n>01</b> / {String(services.length).padStart(2, '0')} <span data-sx-label>{services[start].name}</span></p>
+        <button type="button" class="sx-arrow next" data-sx-next aria-label="Next service"><Icon name="chev" size={18} stroke={2.2} /></button>
+      </div>
+      <p class="sx-hint">Swipe or use the arrows. Tap the middle card for the details.</p>
+    </div>
+
+    <dialog class="sx-sheet" data-sx-sheet aria-label="Service details">
+      <div class="sx-sheet-in">
+        <span class="sx-grab" aria-hidden="true"></span>
+        <button type="button" class="sx-x" data-sx-close aria-label="Close"><Icon name="close" size={18} stroke={2.4} /></button>
+        {services.map((s, i) => {
+          const [t1, t2] = tone(s.id);
+          return (
+            <article class="sx-panel" data-sx-panel={i} data-sx-id={s.id} style={`--t1:${t1};--t2:${t2}`} hidden={i !== start}>
+              <div class="sx-p-media">
+                {s.cover ? <img class="sx-cover" src={s.cover} alt={s.name} loading="lazy" /> : <span class="sx-art"><ServiceArt id={s.id} /></span>}
+                <span class="sx-logo lg"><img src={s.logo} width="64" height="64" alt="" loading="lazy" /></span>
+              </div>
+              <div class="sx-p-body">
+                <p class="sx-p-k">{String(i + 1).padStart(2, '0')} · Service</p>
+                <h2 class="sx-p-name">{s.name}</h2>
+                <p class="sx-p-short">{s.short}</p>
+                <dl class="sx-p-facts">
+                  <div><dt>Price range</dt><dd>{s.price}</dd></div>
+                  {s.delivery && <div><dt>Ready in</dt><dd>{s.delivery}</dd></div>}
+                </dl>
+                <div class="sx-p-cols">
+                  <div>
+                    <h3>Who it is for</h3>
+                    <p>{s.forWho}</p>
+                    <h3>The problem it solves</h3>
+                    <p>{s.problem}</p>
+                  </div>
+                  <div>
+                    <h3>What you get</h3>
+                    <ul class="sx-ticks">{s.includes.map((x) => <li><Icon name="check" size={15} stroke={2.6} />{x}</li>)}</ul>
+                  </div>
+                </div>
+                {s.priceNote && <p class="sx-p-note">{s.priceNote}</p>}
+                <div class="sx-p-cta">
+                  <a class="pg-btn pg-btn-wa" href={waLink(`Hi SMART, I'm interested in ${s.name}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={19} /> Ask on WhatsApp</a>
+                  <a class="pg-btn sx-btn-line" href={`/services/${s.id}`}>Full {s.name} page <Icon name="arrow" size={16} stroke={2.2} /></a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        <div class="sx-sheet-nav">
+          <button type="button" data-sx-sprev><Icon name="chev" size={16} stroke={2.2} /> Previous</button>
+          <button type="button" data-sx-snext>Next <Icon name="chev" size={16} stroke={2.2} /></button>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <div class="pg-wrap">
+    <section class="pg-sec sx-all" data-pg-rv aria-labelledby="sx-all-title">
+      <div class="pg-sec-head">
+        <span class="pg-eyebrow">All services</span>
+        <h2 id="sx-all-title">Every service, at a glance</h2>
+        <p>Each one has a clear price range. Tell us what you need and we agree one exact price before any work starts.</p>
+      </div>
+      <ul class="sx-list">
+        {services.map((s) => {
+          const [t1, t2] = tone(s.id);
+          return (
+            <li style={`--t1:${t1};--t2:${t2}`}>
+              <a href={`/services/${s.id}`}>
+                <span class="sx-list-logo"><img src={s.logo} width="44" height="44" alt="" loading="lazy" /></span>
+                <span class="sx-list-txt"><b>{s.name}</b><small>{s.short}</small></span>
+                <span class="sx-list-price">{s.priceFrom ?? s.price}</span>
+                <Icon name="arrow" size={18} stroke={2.2} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </div>
+</Page>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sx]');
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-sx-item]')];
+    const track = root.querySelector<HTMLElement>('[data-sx-track]')!;
+    const flow = root.querySelector<HTMLElement>('[data-sx-flow]')!;
+    const nEl = root.querySelector<HTMLElement>('[data-sx-n]')!;
+    const labelEl = root.querySelector<HTMLElement>('[data-sx-label]')!;
+    const sheet = root.querySelector<HTMLDialogElement>('[data-sx-sheet]')!;
+    const panels = [...sheet.querySelectorAll<HTMLElement>('[data-sx-panel]')];
+    const names = items.map((it) => it.querySelector('.sx-name')?.textContent ?? '');
+    const n = items.length;
+    let active = Number(root.dataset.start) || 0;
+
+    // Cover-flow: each card is placed by its distance from the active one (wraps around).
+    const place = () => {
+      const w = flow.clientWidth;
+      const small = w < 720;
+      const step = small ? Math.min(w * 0.5, 230) : Math.min(w * 0.215, 270);
+      items.forEach((it, i) => {
+        let d = i - active;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        const a = Math.abs(d);
+        const x = d === 0 ? 0 : Math.sign(d) * (step * 0.62 + step * 0.86 * (a - 1) + (small ? 40 : 100));
+        const s = d === 0 ? 1 : a === 1 ? 0.74 : 0.5;
+        const y = d === 0 ? 0 : a === 1 ? 46 : 92;
+        it.style.setProperty('--x', `${x.toFixed(1)}px`);
+        it.style.setProperty('--y', `${y}px`);
+        it.style.setProperty('--s', String(s));
+        it.style.zIndex = String(10 - a);
+        it.classList.toggle('is-active', d === 0);
+        it.classList.toggle('is-far', a > 2);
+        it.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
+        it.querySelector('button')!.tabIndex = a > 2 ? -1 : 0;
+      });
+      nEl.textContent = String(active + 1).padStart(2, '0');
+      labelEl.textContent = names[active];
+    };
+    const go = (i: number) => { active = (i + n) % n; place(); };
+
+    root.querySelector('[data-sx-prev]')!.addEventListener('click', () => go(active - 1));
+    root.querySelector('[data-sx-next]')!.addEventListener('click', () => go(active + 1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); items[active].querySelector('button')!.focus(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); items[active].querySelector('button')!.focus(); }
+    });
+
+    // Sheet: slides up from the bottom with the chosen service.
+    const show = (i: number) => panels.forEach((p, k) => (p.hidden = k !== i));
+    const open = (i: number) => {
+      show(i);
+      sheet.scrollTop = 0;
+      sheet.showModal();
+      requestAnimationFrame(() => sheet.classList.add('on'));
+      history.replaceState(null, '', `#${panels[i].dataset.sxId}`);
+    };
+    const close = () => {
+      sheet.classList.remove('on');
+      setTimeout(() => sheet.close(), 380);
+      history.replaceState(null, '', location.pathname);
+    };
+    items.forEach((it, i) => it.querySelector('button')!.addEventListener('click', () => {
+      if (moved) return;
+      if (i === active) open(i);
+      else go(i);
+    }));
+    sheet.querySelector('[data-sx-close]')!.addEventListener('click', close);
+    sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    const sheetStep = (k: number) => { go(active + k); show(active); sheet.scrollTop = 0; history.replaceState(null, '', `#${panels[active].dataset.sxId}`); };
+    sheet.querySelector('[data-sx-sprev]')!.addEventListener('click', () => sheetStep(-1));
+    sheet.querySelector('[data-sx-snext]')!.addEventListener('click', () => sheetStep(1));
+
+    // Swipe / drag on the row.
+    let x0 = 0, dragging = false, moved = false;
+    flow.addEventListener('pointerdown', (e) => { x0 = e.clientX; dragging = true; moved = false; });
+    addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 40) { moved = true; go(active + (dx < 0 ? 1 : -1)); setTimeout(() => (moved = false), 50); }
+    });
+
+    // Open straight to a service from a link like /services#whatsapp-ai.
+    const fromHash = () => {
+      const h = location.hash.slice(1);
+      if (!h) return;
+      const i = panels.findIndex((p) => p.dataset.sxId === h);
+      if (i >= 0) { go(i); open(i); }
+    };
+
+    new ResizeObserver(place).observe(flow);
+    place();
+    requestAnimationFrame(() => root.classList.add('ready'));
+    fromHash();
+  }
+</script>
+
+<style is:global>
+  .sx { position: relative; overflow: hidden; color: #eef2f9; padding: 40px 0 56px; background: #040817; isolation: isolate; }
+  .sx-bg { position: absolute; inset: 0; z-index: -1; background:
+    radial-gradient(900px 520px at 50% 72%, rgba(37,99,255,0.22), transparent 70%),
+    radial-gradient(rgba(150,190,255,0.1) 1px, transparent 1.3px) 0 0 / 26px 26px, #040817; }
+  .sx-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45; animation: pg-drift 16s ease-in-out infinite; }
+  .sx-orb.o1 { width: 520px; height: 520px; left: -160px; top: 10%; background: #2563ff; }
+  .sx-orb.o2 { width: 460px; height: 460px; right: -140px; bottom: -120px; background: #ffb43d; opacity: 0.16; animation-delay: -8s; }
+
+  .sx-head { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; width: min(1160px, 100% - 40px); margin: 0 auto; }
+  .sx-crumbs { align-self: flex-start; display: flex; gap: 6px; list-style: none; margin: 0 0 18px; padding: 0; font-size: 14px; color: rgba(238,242,249,0.55); }
+  .sx-crumbs li + li::before { content: '›'; margin-right: 6px; opacity: 0.6; }
+  .sx-crumbs a { text-decoration: none; } .sx-crumbs a:hover { color: #fff; }
+  .sx-emblem { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(200,215,255,0.35), 0 0 40px -6px rgba(72,170,255,0.6); }
+  .sx-emblem img { width: 58px; height: 58px; animation: sx-float 7s ease-in-out infinite; }
+  @keyframes sx-float { 50% { transform: translateY(-4px); } }
+  .sx-eyebrow { margin: 22px 0 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase; color: rgba(238,242,249,0.7); }
+  .pg .sx-title { max-width: 100%; margin: 18px 0 0; font-family: var(--display); font-weight: 300; font-size: clamp(34px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; text-transform: uppercase; text-wrap: balance; }
+  .sx-l { display: block; background: linear-gradient(180deg, #ffffff 20%, #b9c6de); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sx-title em { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.01em;
+    background: linear-gradient(100deg, #9fe7ff, #ffd27a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
+  .sx-dash { display: inline-block; width: 1.1em; height: 2px; margin-right: 0.22em; vertical-align: 0.3em; background: linear-gradient(90deg, transparent, #c9d6f0); }
+  .sx-l { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out); }
+  .sx-l:nth-child(2) { transition-delay: 0.08s; } .sx-l:nth-child(3) { transition-delay: 0.16s; }
+  .sx.ready .sx-l { opacity: 1; transform: none; }
+
+  /* cover-flow row */
+  .sx-flow { position: relative; z-index: 3; margin-top: 30px; touch-action: pan-y; user-select: none; }
+  .sx-track { list-style: none; margin: 0; padding: 0; position: relative; height: calc(clamp(240px, 26vw, 330px) * 4 / 3 + 6px); }
+  .sx-item {
+    position: absolute; left: 50%; top: 0; width: clamp(240px, 26vw, 330px); aspect-ratio: 3 / 4;
+    transform: translateX(-50%) translateX(var(--x, 0)) translateY(var(--y, 0)) scale(var(--s, 1)); transform-origin: 50% 0;
+    opacity: 0; transition: transform 0.8s var(--ease-out), opacity 0.6s, filter 0.6s;
+  }
+  .sx.ready .sx-item { opacity: 1; }
+  .sx.ready .sx-item.is-far { opacity: 0; pointer-events: none; }
+  .sx-item:not(.is-active) { filter: saturate(0.75) brightness(0.78); }
+  .sx-card { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 22px; overflow: hidden; cursor: pointer; text-align: left; color: #fff; font: inherit;
+    background: linear-gradient(160deg, var(--t1), var(--t2));
+    box-shadow: 0 40px 70px -36px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.18); }
+  .sx-item.is-active .sx-card { box-shadow: 0 50px 90px -40px rgba(0,0,0,0.95), 0 0 0 1px rgba(255,255,255,0.3), 0 0 80px -20px var(--t1); }
+  .sx-card:focus-visible { outline: 3px solid #48d6ff; outline-offset: 4px; }
+  .sx-media { position: absolute; inset: 0; }
+  .sx-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,8,23,0) 38%, rgba(4,8,23,0.86) 100%); }
+  .sx-cover { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+  .sx-card:hover .sx-cover { transform: scale(1.05); }
+  .sx-art { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 20%, rgba(255,255,255,0.28), transparent 60%); }
+  .sx-art .sa { inset: 12% 8% 34%; width: auto; height: auto; opacity: 1; }
+  .sx-logo { position: absolute; top: 16px; left: 16px; z-index: 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: rgba(4,8,23,0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+  .sx-logo img { width: 40px; height: 40px; object-fit: contain; }
+  .sx-logo.lg { width: 76px; height: 76px; border-radius: 22px; } .sx-logo.lg img { width: 56px; height: 56px; }
+  .sx-badge { position: absolute; top: 18px; right: 16px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #0a1230; background: #fde68a; }
+  .sx-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 6px; padding: 20px; }
+  .sx-name { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; }
+  .sx-short, .sx-more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.5s 0.1s; }
+  .sx-short { font-size: 14.5px; line-height: 1.5; color: rgba(238,242,249,0.85); }
+  .sx-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #fff; }
+  .sx-more svg { rotate: -90deg; }
+  .sx-item.is-active .sx-short { max-height: 6em; opacity: 1; }
+  .sx-item.is-active .sx-more { max-height: 2em; opacity: 1; margin-top: 6px; }
+
+  .sx-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+  .sx-arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); transition: background-color 0.2s, transform 0.2s var(--ease-out); }
+  .sx-arrow svg { rotate: 180deg; } .sx-arrow.next svg { rotate: none; }
+  .sx-arrow:hover { background: rgba(255,255,255,0.16); transform: scale(1.06); }
+  .sx-count { margin: 0; min-width: 210px; text-align: center; font-size: 14px; color: rgba(238,242,249,0.6); }
+  .sx-count b { font-family: var(--display); font-size: 18px; color: #fff; }
+  .sx-count span { display: block; font-size: 13px; color: rgba(238,242,249,0.8); }
+  .sx-hint { position: relative; z-index: 3; margin: 14px 0 0; text-align: center; font-size: 13px; color: rgba(238,242,249,0.45); }
+
+  /* bottom sheet */
+  .sx-sheet { position: fixed; inset: auto 0 0; width: min(1120px, 100%); max-width: none; max-height: min(88vh, 860px); margin: 0 auto; padding: 0; border: 0; border-radius: 28px 28px 0 0; overflow: auto; overscroll-behavior: contain;
+    color: var(--fg); background: #fff; box-shadow: 0 -30px 80px -20px rgba(4,8,23,0.6);
+    transform: translateY(100%); transition: transform 0.5s var(--ease-out); }
+  .sx-sheet.on { transform: none; }
+  .sx-sheet::backdrop { background: rgba(4,8,23,0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background-color 0.4s, backdrop-filter 0.4s; }
+  .sx-sheet.on::backdrop { background: rgba(4,8,23,0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .sx-sheet-in { position: relative; padding: 18px 32px 28px; }
+  .sx-grab { display: block; width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 4px; background: #d5dcea; }
+  .sx-x { position: absolute; z-index: 5; top: 14px; right: 16px; box-shadow: 0 6px 16px -6px rgba(4,8,23,0.4); display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; color: var(--fg); background: #eef2f9; }
+  .sx-x:hover { background: #e1e7f2; }
+  .sx-panel { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; animation: sx-in 0.55s var(--ease-out); }
+  .sx-panel[hidden] { display: none; }
+  @keyframes sx-in { from { opacity: 0; transform: translateY(18px); } }
+  .sx-p-media { position: relative; border-radius: 22px; overflow: hidden; min-height: 320px; background: linear-gradient(160deg, var(--t1), var(--t2)); align-self: start; aspect-ratio: 3 / 4; }
+  .sx-p-media .sx-art .sa { inset: 14% 8% 20%; }
+  .sx-p-k { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--t2); }
+  .pg .sx-p-name { margin: 6px 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -0.03em; color: var(--fg); }
+  .sx-p-short { margin: 10px 0 0; font-size: 17px; color: var(--mut); }
+  .sx-p-facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+  .sx-p-facts div { padding: 10px 16px; border-radius: 16px; background: #f3f6fc; box-shadow: inset 0 0 0 1px var(--line); }
+  .sx-p-facts dt { font-size: 12.5px; color: var(--mut); } .sx-p-facts dd { margin: 2px 0 0; font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--fg); }
+  .sx-p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+  .sx-p-cols h3 { margin: 18px 0 4px; font-family: var(--display); font-size: 16px; font-weight: 600; color: var(--fg); }
+  .sx-p-cols p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--mut); }
+  .sx-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+  .sx-ticks li { display: flex; gap: 9px; align-items: flex-start; }
+  .sx-ticks svg { flex: none; margin-top: 3px; padding: 2px; border-radius: 50%; color: #fff; background: #16a34a; }
+  .sx-p-note { margin: 16px 0 0; font-size: 13.5px; color: var(--mut); }
+  .sx-p-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .sx-btn-line { color: var(--fg) !important; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .sx-btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .sx-sheet-nav { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .sx-sheet-nav button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: var(--fg); background: #f3f6fc; }
+  .sx-sheet-nav button:hover { background: #e7ecf6; }
+  .sx-sheet-nav button:first-child svg { rotate: 180deg; }
+
+  /* list below */
+  .sx-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sx-list a { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 22px; text-decoration: none; background: #fff;
+    box-shadow: 0 1px 0 rgba(10,18,48,.03), 0 24px 50px -34px rgba(10,18,48,.35); transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+  .sx-list a:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(10,18,48,.4), inset 0 0 0 1.5px var(--t1); }
+  .sx-list-logo { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(160deg, var(--t1), var(--t2)); box-shadow: 0 12px 24px -12px var(--t2); }
+  .sx-list-logo img { width: 38px; height: 38px; }
+  .sx-list-txt b { display: block; font-family: var(--display); font-weight: 600; font-size: 17px; }
+  .sx-list-txt small { display: block; font-size: 14px; line-height: 1.45; color: var(--mut); }
+  .sx-list-price { font-size: 14px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .sx-list a > svg { color: var(--mut); }
+
+  @media (max-width: 900px) {
+    .sx-panel { grid-template-columns: 1fr; gap: 20px; }
+    .sx-p-media { aspect-ratio: 16 / 10; min-height: 0; }
+    .sx-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sx { padding: 24px 0 40px; }
+    .sx-flow { margin-top: 22px; }
+    .sx-item { width: 250px; }
+    .sx-track { height: 340px; }
+    .sx-card .sx-art .sa { inset: 18% 10% 52%; }
+    .sx-info { padding: 16px; }
+    .sx-name { font-size: 18px; }
+    .sx-short { font-size: 13.5px; }
+    .pg .sx-title { font-size: clamp(26px, 8.4vw, 40px); }
+    .sx-sheet-in { padding: 14px 18px 22px; }
+    .sx-p-cols { grid-template-columns: 1fr; gap: 0; }
+    .sx-list a { grid-template-columns: auto 1fr auto; }
+    .sx-list-price { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-item, .sx-sheet, .sx-l { transition: none; }
+    .sx-orb, .sx-emblem img, .sx-panel { animation: none; }
+  }
+</style>

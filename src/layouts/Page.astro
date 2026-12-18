@@ -29,8 +29,10 @@ interface Props {
   h1Sub?: string;
   /** Case-study hero: live screenshot in a browser frame + phone. */
   shot?: { img: string; phone?: string; label: string; url?: string };
+  /** The page draws its own hero in the "hero" slot (e.g. the /services showcase). */
+  bare?: boolean;
 }
-const { title, description, path, h1, h1Sub, shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
+const { title, description, path, h1, h1Sub, shot, bare = false, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
   waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
 const c = company.contact;
 const breadcrumbLd = {
@@ -48,7 +50,7 @@ const year = new Date().getFullYear();
         <img src="/img/wordmark-dark.webp" width="104" height="56" alt="SMART [PVT] LTD" class="pg-word" />
       </a>
       <nav aria-label="Main" class="pg-links">
-        <a href="/#services">Services</a>
+        <a href="/services" aria-current={path.startsWith('/services') ? 'page' : undefined}>Services</a>
         <a href="/work" aria-current={path.startsWith('/work') ? 'page' : undefined}>Work</a>
         <a href="/software-company-trincomalee">About</a>
         <a href="/blog" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
@@ -57,6 +59,7 @@ const year = new Date().getFullYear();
       <a class="pg-cta" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> <span>WhatsApp</span></a>
     </header>
 
+    {bare ? <slot name="hero" /> : (
     <section class:list={['pg-hero', { 'pg-hero-cs': shot, 'pg-h1-long': shot && h1.length > 15 }]}>
       <div class="pg-hero-bg" aria-hidden="true"><span class="pg-orb o1"></span><span class="pg-orb o2"></span></div>
       <div class="pg-wrap pg-hero-in">
@@ -104,6 +107,7 @@ const year = new Date().getFullYear();
         </div>
       )}
     </section>
+    )}
 
     <main class="pg-main">
       <slot />
@@ -134,7 +138,7 @@ const year = new Date().getFullYear();
         </div>
         <div>
           <h3>Services</h3>
-          <ul>{services.map((s) => <li><a href={`/services/${s.id}`}>{s.name}</a></li>)}</ul>
+          <ul><li><a href="/services">All services</a></li>{services.map((s) => <li><a href={`/services/${s.id}`}>{s.name}</a></li>)}</ul>
         </div>
         <div>
           <h3>Company</h3>

@@ -44,6 +44,7 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 |---|---|---|
 | Home (two experiences) | `src/pages/index.astro` → `components/desktop/Desktop.astro` (> 860px) and `components/mobile/MobileApp.astro` (≤ 860px) | The home page only. Desktop is a website, mobile is an iOS-style app with a tab bar. Do not merge them. |
 | Content page | `src/layouts/Page.astro` | Services, case studies, location page, blog index. Responsive single layout. |
+| Services showcase | `src/pages/services/index.astro` (Page with `bare`, own hero in the `hero` slot) | /services: centred emblem + editorial headline (Sora light caps + italic serif accents), cover-flow row of service cards (middle one large), bottom sheet with full details (`/services#<id>` opens it), list of all services below |
 | Blog post | `src/layouts/Post.astro` (wraps Page) | Markdown posts in `src/pages/blog/*.md` |
 | Legal | `src/layouts/Legal.astro` | Privacy, terms |
 
@@ -99,6 +100,8 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 4. If the client gave a review, add it to `testimonials` with `approved: true` and set `testimonialName` on the project.
 
 **A new service**: add to `services` in `site.ts`, add copy to `src/data/seo-pages.ts`, add a mockup branch to `ServiceArt.astro` and a logo in `public/img/svc/`.
+
+**A photo for a service card**: save a portrait image (about 3:4, ~900×1200 webp) in `public/img/svc/` and set `cover` on that service in `site.ts`. The /services card and sheet use it; without it they show the animated ServiceArt mockup.
 
 **A new blog post**: copy any file in `src/pages/blog/`, keep the frontmatter (`title, description, date, service, keywords, takeaways`). Use `##` headings, lists and tables; they are styled automatically.
 

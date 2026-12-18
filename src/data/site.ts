@@ -117,6 +117,8 @@ export type Service = {
   icon: IconName;
   /** Service emblem image. */
   logo: string;
+  /** Optional photo for the /services showcase card (portrait, about 3:4). Falls back to the animated mockup. */
+  cover?: string;
   /** Optional own website (e.g. KadaBook). */
   url?: string;
   badge?: string;

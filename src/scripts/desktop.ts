@@ -251,6 +251,8 @@ function initOrbit(root: HTMLElement) {
   };
   draw();
   new ResizeObserver(draw).observe(stage);
+  // the landscape behind the hero is sized like background-size: cover, anchored to the lake
+  if (hero) new ResizeObserver(() => hero.style.setProperty('--hh', `${hero.clientHeight}px`)).observe(hero);
 
   // Bring one service to the front of the orbit (driven by the problem picker, if present).
   let focusAngle: number | null = null;
@@ -295,10 +297,9 @@ function initOrbit(root: HTMLElement) {
         const depth = Math.sin(a); // +1 front, -1 back
         const k = (depth + 1) / 2;
         const el = items[i];
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.74 + 0.3 * k).toFixed(3)})`;
-        el.style.opacity = String((0.4 + 0.6 * k) * e);
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(0.86 + 0.16 * k).toFixed(3)})`;
+        el.style.opacity = String((0.8 + 0.2 * k) * e);
         el.style.zIndex = depth > 0 ? '20' : '1';
-        el.style.filter = depth < -0.35 ? `blur(${(-depth - 0.35) * 2}px)` : '';
       }
       // light sparks racing along the ring, passing behind the head on the far side
       if (!reducedMotion()) {
