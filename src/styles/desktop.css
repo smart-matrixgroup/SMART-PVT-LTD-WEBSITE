@@ -1205,3 +1205,13 @@ html.xmas .hero-stars, html.xmas .hero-shoot, html.xmas .hero-horizon { z-index:
 }
 html:lang(ta) .desktop .hero-poster h1.hero-kicker, html:lang(si) .desktop .hero-poster h1.hero-kicker,
 html:lang(ta) .desktop.ready .hero-poster h1.hero-kicker, html:lang(si) .desktop.ready .hero-poster h1.hero-kicker { letter-spacing: 0.08em; text-transform: none; }
+
+/* Scroll-out: the copy lifts away, the lake rises and widens, then fades into the next section (--sp from desktop.ts) */
+.hero-poster { --sp: 0; }
+.hero-poster .hero-inner { translate: 0 calc(var(--sp) * -110px); opacity: calc(1 - var(--sp) * 1.5); }
+.hero-poster .hz-scene { transform: translateY(calc(var(--sp) * -6%)) scale(calc(1 + var(--sp) * 0.55)); }
+.hero-poster .hero-stars, .hero-poster .hero-shoot { opacity: calc(1 - var(--sp) * 1.2); }
+.hero-poster::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(40px + var(--sp) * 300px); z-index: 30; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4,8,23,0), #040817 92%);
+}

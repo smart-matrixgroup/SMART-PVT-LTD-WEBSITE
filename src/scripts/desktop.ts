@@ -13,6 +13,7 @@ export function initDesktop() {
   initReveals(root);
   initDialog(root);
   initOrbit(root);
+  initHeroScroll(root);
   initPicker(root);
   initSpotlight(root);
   initTilt(root);
@@ -328,6 +329,21 @@ function initOrbit(root: HTMLElement) {
     requestAnimationFrame(frame);
   };
   setTimeout(() => requestAnimationFrame((tt) => ((last = tt), frame(tt))), 500);
+}
+
+// Scrolling away from the hero: the copy drifts up and fades while the lake rises and widens
+// into the next section. Drives one CSS variable, --sp (0 at the top, 1 when the hero has left).
+function initHeroScroll(root: HTMLElement) {
+  const hero = root.querySelector<HTMLElement>('[data-hero]');
+  if (!hero || reducedMotion()) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.85)));
+    hero.style.setProperty('--sp', p.toFixed(4));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 }
 
 function initPicker(root: HTMLElement) {

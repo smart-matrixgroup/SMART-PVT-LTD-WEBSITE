@@ -19,6 +19,19 @@ const tones: Record<string, [string, string]> = {
 const tone = (id: string) => tones[id] ?? ['#60a5fa', '#2563eb'];
 const start = Math.max(0, services.findIndex((s) => s.id === 'restaurant-ordering'));
 
+// Editorial spreads (like the template's lower block): words on one side, two overlapping pictures on the other.
+const spreads = [
+  { kind: 'portrait', eyebrow: 'Most requested', t1: 'RDOS', t2: 'restaurant', t3: 'ordering', href: '/services/restaurant-ordering', cta: 'See RDOS',
+    text: 'Your own restaurant website, QR menu and WhatsApp ordering in one package. Customers scan and order, and you keep every rupee: no commission.',
+    big: '/img/rdos-poster.webp', bigW: 1200, bigH: 1313, small: '/img/rdos-poster-ta.webp', smallW: 1200, smallH: 1313 },
+  { kind: 'phones', eyebrow: 'Our own product', t1: 'KadaBook', t2: 'shop accounts', t3: 'on your phone', href: '/services/kadabook', cta: 'See KadaBook',
+    text: 'Sales, credit book, stock and daily profit for small shops. Built in Trincomalee for Sri Lankan retailers, in English, Tamil and Sinhala.',
+    big: '/img/kadabook-ui-home.webp', bigW: 390, bigH: 844, small: '/img/kadabook-ui-sale.webp', smallW: 390, smallH: 844 },
+  { kind: 'screens', eyebrow: 'Recent work', t1: 'Websites', t2: 'that bring', t3: 'customers in', href: '/work', cta: 'See our work',
+    text: 'Portfolio sites, business websites and web apps that load fast, look right on every phone and make it easy to call or WhatsApp you.',
+    big: '/img/work/mehala-0.webp', bigW: 1080, bigH: 675, small: '/img/work/mehala-m.webp', smallW: 390, smallH: 844 },
+];
+
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -139,6 +152,29 @@ const ld = {
       </div>
     </dialog>
   </section>
+
+  <div class="pg-wrap">
+    <section class="sx-spreads" aria-label="Featured services">
+      {spreads.map((sp, i) => (
+        <article class:list={['sx-spread', { flip: i % 2 === 1 }, sp.kind]} data-pg-rv>
+          <div class="sx-sp-copy">
+            <p class="sx-sp-eyebrow">{sp.eyebrow}</p>
+            <h2 class="sx-sp-title">
+              <span>{sp.t1} <span class="sx-sp-dash" aria-hidden="true"></span></span>
+              <em>{sp.t2}</em>
+              <span>{sp.t3}</span>
+            </h2>
+            <p class="sx-sp-text">{sp.text}</p>
+            <a class="sx-sp-btn" href={sp.href}>{sp.cta} <Icon name="chev" size={14} stroke={2.4} /></a>
+          </div>
+          <div class="sx-sp-media" aria-hidden="true">
+            <span class="sx-sp-big"><img src={sp.big} width={sp.bigW} height={sp.bigH} alt="" loading="lazy" decoding="async" /></span>
+            <span class="sx-sp-small"><img src={sp.small} width={sp.smallW} height={sp.smallH} alt="" loading="lazy" decoding="async" /></span>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
 
   <div class="pg-wrap">
     <section class="pg-sec sx-all" data-pg-rv aria-labelledby="sx-all-title">
@@ -384,6 +420,53 @@ const ld = {
   .sx-list-price { font-size: 14px; font-weight: 700; color: var(--blue); white-space: nowrap; }
   .sx-list a > svg { color: var(--mut); }
 
+
+  /* editorial spreads */
+  .sx-spreads + * .sx-all, .sx-all { margin-top: clamp(80px, 9vw, 130px); }
+  .sx-spreads { display: grid; gap: clamp(90px, 11vw, 150px); padding: clamp(40px, 6vw, 80px) 0 20px; }
+  .sx-spread { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
+  .sx-spread.flip .sx-sp-copy { order: 2; }
+  .sx-sp-copy { max-width: 340px; justify-self: end; }
+  .sx-spread.flip .sx-sp-copy { justify-self: start; }
+  .pg .sx-sp-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--fg); }
+  .pg .sx-sp-title { margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -0.02em; color: var(--fg); }
+  .sx-sp-title > span, .sx-sp-title > em { display: block; }
+  .sx-sp-title em { font-style: italic; color: #1d3a8a; }
+  .sx-sp-dash { display: inline-block; width: 0.9em; height: 1.5px; margin-left: 0.15em; vertical-align: 0.3em; background: currentColor; }
+  .pg .sx-sp-text { margin: 26px 0 0; font-size: 15px; line-height: 1.75; color: var(--mut); }
+  .sx-sp-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 12px 24px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: #fff !important; background: linear-gradient(135deg, #c8964f, #a8742f); box-shadow: 0 14px 28px -14px rgba(168,116,47,0.8); transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+  .sx-sp-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 34px -14px rgba(168,116,47,0.9); }
+
+  .sx-sp-media { position: relative; }
+  .sx-sp-big, .sx-sp-small { position: relative; display: block; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(10,18,48,0.55); background: #e6ebf5; }
+  .sx-sp-big img, .sx-sp-small img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sx-sp-small { position: absolute; z-index: 2; }
+  /* RDOS: tall poster with a second poster overlapping it */
+  .portrait .sx-sp-media { padding-left: 22%; }
+  .portrait .sx-sp-big { width: 74%; aspect-ratio: 1200 / 1313; }
+  .portrait .sx-sp-small { left: 0; top: 34%; width: 36%; aspect-ratio: 1200 / 1313; }
+  /* KadaBook: two phone screens */
+  .phones .sx-sp-media { display: flex; justify-content: center; padding: 0 0 60px; }
+  .phones .sx-sp-big { width: 42%; aspect-ratio: 390 / 844; border-radius: 34px; box-shadow: 0 0 0 8px #0a1230, 0 50px 80px -40px rgba(10,18,48,0.6); }
+  .phones .sx-sp-small { left: 6%; bottom: 0; width: 32%; aspect-ratio: 390 / 844; border-radius: 28px; box-shadow: 0 0 0 7px #0a1230, 0 40px 70px -36px rgba(10,18,48,0.6); }
+  /* Websites: laptop screenshot with the phone view in front */
+  .screens .sx-sp-media { padding: 0 0 70px 12%; }
+  .screens .sx-sp-big { aspect-ratio: 1080 / 675; border-radius: 14px; }
+  .screens .sx-sp-small { left: 0; bottom: 0; width: 24%; aspect-ratio: 390 / 844; border-radius: 22px; box-shadow: 0 0 0 6px #0a1230, 0 40px 70px -36px rgba(10,18,48,0.6); }
+
+  /* zoom-scroll: pictures settle from a slight zoom as they pass through the screen */
+  @supports (animation-timeline: view()) {
+    .sx-sp-big img { animation: sx-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    .sx-sp-small { animation: sx-lift linear both; animation-timeline: view(); animation-range: entry 0% exit 30%; }
+  }
+  @keyframes sx-zoom { from { transform: scale(1.22); } to { transform: scale(1); } }
+  @keyframes sx-lift { from { translate: 0 60px; } to { translate: 0 -40px; } }
+
+  @media (max-width: 900px) {
+    .sx-spread, .sx-spread.flip { grid-template-columns: 1fr; }
+    .sx-spread .sx-sp-copy, .sx-spread.flip .sx-sp-copy { order: 0; justify-self: start; max-width: 520px; }
+  }
+
   @media (max-width: 900px) {
     .sx-panel { grid-template-columns: 1fr; gap: 20px; }
     .sx-p-media { aspect-ratio: 16 / 10; min-height: 0; }
@@ -406,6 +489,6 @@ const ld = {
   }
   @media (prefers-reduced-motion: reduce) {
     .sx-item, .sx-sheet, .sx-l { transition: none; }
-    .sx-orb, .sx-emblem img, .sx-panel { animation: none; }
+    .sx-orb, .sx-emblem img, .sx-panel, .sx-sp-big img, .sx-sp-small { animation: none; }
   }
 </style>
