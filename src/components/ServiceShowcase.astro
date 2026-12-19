@@ -135,8 +135,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     let active = Number(root.dataset.start) || 0;
 
     // Each card is placed by its distance from the active one (the row wraps around).
+    let w = 0; // width of the row, from the ResizeObserver (reading clientWidth here forced a full-page layout while loading)
     const place = () => {
-      const w = flow.clientWidth;
       const small = w < 720;
       const step = small ? Math.min(w * 0.5, 230) : Math.min(w * 0.215, 270);
       items.forEach((it, i) => {
@@ -206,9 +206,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       if (Math.abs(dx) > 40) { moved = true; go(active + (dx < 0 ? 1 : -1)); setTimeout(() => (moved = false), 50); }
     });
 
-    new ResizeObserver(place).observe(flow);
-    place();
-    requestAnimationFrame(() => root.classList.add('ready'));
+    // the first callback arrives after the first layout and before paint, so cards are placed without a jump
+    new ResizeObserver(([e]) => {
+      const nw = Math.round(e.contentRect.width);
+      if (nw === w) return;
+      w = nw;
+      place();
+      root.classList.add('ready');
+    }).observe(flow);
 
     // /services#whatsapp-ai opens that service straight away.
     if (useHash && location.hash) {

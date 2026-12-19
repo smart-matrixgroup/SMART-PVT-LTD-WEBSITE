@@ -30,8 +30,13 @@ export function initDesktop() {
     if (!canvas) return;
     import('./neural').then((m) => m.startNeural(canvas, root.querySelector('[data-halo]') || root.querySelector('[data-stage]'))).catch(() => {});
   };
-  if ('requestIdleCallback' in window) requestIdleCallback(startNeural, { timeout: 1500 });
-  else setTimeout(startNeural, 600);
+  // wait for the page to finish loading (pictures, fonts) and the intro to settle, then load three.js when idle
+  const later = () => setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(startNeural, { timeout: 2500 });
+    else startNeural();
+  }, 700);
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
 }
 
 function initNav(root: HTMLElement) {
@@ -268,6 +273,7 @@ function initOrbit(root: HTMLElement) {
 
   // Gentle pointer parallax for the whole scene (stars, stage, horizon read --px/--py).
   let px = 0, py = 0, tpx = 0, tpy = 0;
+  let lpx = '', lpy = '';
   if (hero && !reducedMotion()) {
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
@@ -322,8 +328,10 @@ function initOrbit(root: HTMLElement) {
       if (hero) {
         px += (tpx - px) * Math.min(1, dt * 2.5);
         py += (tpy - py) * Math.min(1, dt * 2.5);
-        hero.style.setProperty('--px', px.toFixed(3));
-        hero.style.setProperty('--py', py.toFixed(3));
+        // write only when the value moves: every write restyles the whole hero (the vars inherit)
+        const sx = px.toFixed(3), sy = py.toFixed(3);
+        if (sx !== lpx) hero.style.setProperty('--px', (lpx = sx));
+        if (sy !== lpy) hero.style.setProperty('--py', (lpy = sy));
       }
     }
     requestAnimationFrame(frame);
@@ -337,10 +345,15 @@ function initHeroScroll(root: HTMLElement) {
   const hero = root.querySelector<HTMLElement>('[data-hero]');
   if (!hero || reducedMotion()) return;
   let queued = false;
+  let hh = hero.offsetHeight; // cached: reading it on every scroll frame forced a layout each time
+  let prev = '';
+  new ResizeObserver(() => { hh = hero.offsetHeight; update(); }).observe(hero);
   const update = () => {
     queued = false;
-    const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.85)));
-    hero.style.setProperty('--sp', p.toFixed(4));
+    const v = Math.min(1, Math.max(0, scrollY / (hh * 0.85))).toFixed(3);
+    if (v === prev) return; // past the hero the value stays 1: no restyle while reading the rest of the page
+    prev = v;
+    hero.style.setProperty('--sp', v);
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();

@@ -21,7 +21,9 @@ export function iconHTML(serviceId: string) {
 export const WA_NUMBER = () => data().wa;
 export const waLink = (text: string) => `https://wa.me/${WA_NUMBER()}?text=${encodeURIComponent(text)}`;
 
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// one MediaQueryList, read on every animation frame: cheap, and it follows the OS setting live
+const rmq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+export const reducedMotion = () => !!rmq?.matches;
 export const isDesktop = () => matchMedia('(min-width: 861px)').matches;
 
 /** Build a WhatsApp message from a form and open it. Returns false if invalid. */

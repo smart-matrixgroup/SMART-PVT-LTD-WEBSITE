@@ -63,7 +63,7 @@
     transform-origin: 50% 0; animation: xm-twinkle var(--tw, 2.4s) ease-in-out var(--dl, 0s) infinite alternate;
   }
   .xm-bulb::before { content: ''; position: absolute; left: 1px; right: 1px; top: -3px; height: 4px; border-radius: 1px; background: linear-gradient(#f4d991, #9a7426); }
-  @keyframes xm-twinkle { 0% { opacity: 0.38; filter: saturate(0.7); } 100% { opacity: 1; filter: saturate(1.25); } }
+  @keyframes xm-twinkle { 0% { opacity: 0.38; } 100% { opacity: 1; } }
 
   /* ornaments: .xm-orn (drop in) > .xm-sw (idle sway) > .xm-kk (tap kick) */
   .xm-orn { position: absolute; top: 0; width: 0; transform-origin: 50% 0; animation: xm-drop 1.5s cubic-bezier(0.34, 1.4, 0.5, 1) var(--dl, 0s) both; }
@@ -306,12 +306,13 @@
       if (el.classList.contains('xm-kk')) el.classList.remove('kick');
     });
 
-    build();
+    // build after the first frame, so reading the width does not force a full layout before the page paints
+    requestAnimationFrame(build);
     let rt = 0;
     addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(build, 150); });
 
-    // falling crystal snowflakes
-    if (!reduce) {
+    // falling crystal snowflakes: started after the page has loaded, so creating the canvas never delays the first paint
+    const startSnow = () => {
       const cv = document.getElementById('xm-snow') as HTMLCanvasElement;
       const ctx = cv.getContext('2d')!;
 
@@ -386,7 +387,7 @@
         };
       };
       const size = () => {
-        dpr = Math.min(devicePixelRatio || 1, 2);
+        dpr = Math.min(devicePixelRatio || 1, 1.5);
         W = innerWidth; H = innerHeight;
         cv.width = W * dpr; cv.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -426,6 +427,11 @@
         cancelAnimationFrame(raf);
         if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); }
       });
+    };
+    if (!reduce) {
+      const go = () => setTimeout(startSnow, 300);
+      if (document.readyState === 'complete') go();
+      else addEventListener('load', go, { once: true });
     }
 
     // greeting, once per visit

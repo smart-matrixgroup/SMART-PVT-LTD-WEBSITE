@@ -11,11 +11,12 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    // full-hero canvas: skip MSAA on sharp screens and keep the pixel ratio modest, so weaker GPUs stay smooth
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: devicePixelRatio < 1.5, powerPreference: 'high-performance' });
   } catch {
     return; // no WebGL: the CSS glow and DOM orbit still carry the hero
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 100);
@@ -143,16 +144,20 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   fGeo.setAttribute('aSeed', new BufferAttribute(fSeed, 1));
   fGeo.setAttribute('aSize', new BufferAttribute(fSize, 1));
   field.add(new Points(fGeo, pMat));
+  // link close points: sort by x once, then only compare neighbours within reach (was ~600k checks on load)
   const fLines: number[] = [];
-  const a3 = new Vector3();
-  const b3 = new Vector3();
-  for (let i = 0; i < F; i++) {
-    a3.fromArray(fPos, i * 3);
+  const LINK = 1.15, LINK2 = LINK * LINK;
+  const byX = Array.from({ length: F }, (_, i) => i).sort((a, b) => fPos[a * 3] - fPos[b * 3]);
+  for (let s = 0; s < F; s++) {
+    const i = byX[s] * 3;
     let links = 0;
-    for (let j = i + 1; j < F && links < 3; j++) {
-      b3.fromArray(fPos, j * 3);
-      if (a3.distanceTo(b3) < 1.15) {
-        fLines.push(a3.x, a3.y, a3.z, b3.x, b3.y, b3.z);
+    for (let q = s + 1; q < F && links < 3; q++) {
+      const j = byX[q] * 3;
+      const dx = fPos[j] - fPos[i];
+      if (dx > LINK) break;
+      const dy = fPos[j + 1] - fPos[i + 1], dz = fPos[j + 2] - fPos[i + 2];
+      if (dx * dx + dy * dy + dz * dz < LINK2) {
+        fLines.push(fPos[i], fPos[i + 1], fPos[i + 2], fPos[j], fPos[j + 1], fPos[j + 2]);
         links++;
       }
     }
@@ -223,8 +228,10 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
     render(t0 + 4000);
     return;
   }
+  // the halo moves slowly, so 30 fps looks the same and halves the GPU work
+  let lastDraw = 0;
   const loop = (now: number) => {
-    if (visible && !document.hidden) render(now);
+    if (visible && !document.hidden && now - lastDraw >= 32) { lastDraw = now; render(now); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

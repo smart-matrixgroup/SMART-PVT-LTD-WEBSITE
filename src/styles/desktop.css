@@ -1065,6 +1065,7 @@
   opacity: 0.5; mix-blend-mode: screen; filter: url(#hz-ripple) blur(0.4px) saturate(1.3);
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 100%); mask-image: linear-gradient(to top, transparent 0%, #000 100%);
   animation: logo-reflect 6s ease-in-out infinite;
+  will-change: opacity; /* own layer: the ripple filter is drawn once, not every frame */
 }
 @keyframes logo-reflect { 0%,100% { opacity: 0.72; } 50% { opacity: 0.92; } }
 .hz-glint {
