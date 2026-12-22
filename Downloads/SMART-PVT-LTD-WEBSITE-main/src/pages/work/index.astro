@@ -1,0 +1,65 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, SITE_URL } from '../../data/site';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Our work: websites and apps by SMART',
+  url: `${SITE_URL}/work`,
+  hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.name, url: `${SITE_URL}/work/${p.slug}` })),
+};
+---
+<Page title="Our Work: Websites and Apps Built in Sri Lanka | SMART Portfolio"
+  description="Case studies of websites and apps built by SMART in Trincomalee: accounting firm, executive portfolios, cake shop, education academy and our KadaBook app."
+  path="/work" h1="Websites and apps we built" kicker="Our work"
+  lede="Real clients, live sites. Open any project to see what we built, what is on the site and why."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Our work' }]} jsonLd={[ld]} art="/img/head-400.webp"
+  facts={[{ k: 'Live projects', v: String(projects.length) }, { k: 'Industries', v: 'Finance · Education · Food · Retail' }, { k: 'Clients in', v: 'Sri Lanka · UAE' }, { k: 'Built in', v: 'Trincomalee' }]}>
+  <div class="pg-wrap">
+    <div class="wk-grid">
+      {projects.map((p, k) => (
+        <a class="wk-card" href={`/work/${p.slug}`} data-pg-rv style={`transition-delay:${(k % 2) * 90}ms`}>
+          <span class="wk-shot">
+            <span class="wk-bar"><i></i><i></i><i></i><em>{p.name}</em></span>
+            <img src={p.gallery[0]} width="1080" height="675" alt={`${p.name} screenshot`} loading={k < 2 ? 'eager' : 'lazy'} />
+            <span class="wk-phone"><img src={p.gallery[3]} width="390" height="844" alt="" loading="lazy" /></span>
+          </span>
+          <span class="wk-body">
+            <span class="wk-tags"><span>{p.kind}</span><span>{p.industry}</span></span>
+            <h2>{p.name}</h2>
+            <p>{p.summary}</p>
+            <em>View case study <Icon name="arrow" size={16} stroke={2.4} /></em>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Page>
+
+<style>
+  .wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .wk-card { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; box-shadow: 0 30px 60px -40px rgba(10,18,48,0.5); transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s; }
+  .wk-card:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -36px rgba(37,99,255,0.5); }
+  .wk-shot { position: relative; display: block; background: #eef2f9; }
+  .wk-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; font-size: 12px; color: var(--mut); }
+  .wk-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfd7e6; }
+  .wk-bar em { margin-left: 10px; font-style: normal; background: #fff; padding: 2px 12px; border-radius: 6px; }
+  .wk-shot > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+  .wk-card:hover .wk-shot > img { transform: scale(1.03); }
+  .wk-phone { position: absolute; right: 18px; bottom: -26px; width: 92px; padding: 4px; border-radius: 18px; background: linear-gradient(145deg, #f8fafc, #94a3b8); box-shadow: 0 20px 30px -12px rgba(10,18,48,0.55); transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .wk-card:hover .wk-phone { transform: translateY(-8px) rotate(-3deg); }
+  .wk-phone img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .wk-body { display: grid; gap: 8px; padding: 26px 26px 28px; }
+  .wk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wk-tags span { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #1846d6; background: #eef3ff; }
+  .wk-tags span + span { color: #56627f; background: #f1f3f8; font-weight: 600; }
+  .wk-body h2 { margin: 4px 0 0 !important; font-size: 24px !important; }
+  .wk-body p { margin: 0 !important; font-size: 15.5px; color: var(--mut) !important; }
+  .wk-body em { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 15px; color: #2563ff; }
+  .wk-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .wk-card:last-child:nth-child(odd) .wk-body { padding: 36px 40px; }
+  .wk-card:last-child:nth-child(odd) .wk-body h2 { font-size: 30px !important; }
+  @media (max-width: 860px) { .wk-grid { grid-template-columns: 1fr; gap: 22px; } .wk-card:last-child:nth-child(odd) { display: flex; } .wk-card:last-child:nth-child(odd) .wk-body { padding: 22px 20px 24px; } .wk-phone { width: 70px; bottom: -20px; } .wk-body { padding: 22px 20px 24px; } }
+</style>

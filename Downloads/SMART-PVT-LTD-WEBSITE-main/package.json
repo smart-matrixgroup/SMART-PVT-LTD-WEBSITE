@@ -1,0 +1,24 @@
+{
+  "name": "findoursmart-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/i18n.mjs && node scripts/mobile-shell.mjs",
+    "preview": "astro preview",
+    "i18n:extract": "node scripts/i18n.mjs --extract"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.4.13",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/noto-sans-sinhala": "^5.3.0",
+    "@fontsource-variable/noto-sans-tamil": "^5.3.0",
+    "node-html-parser": "^9.0.7"
+  },
+  "private": true
+}
