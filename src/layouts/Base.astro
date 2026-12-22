@@ -1,0 +1,160 @@
+---
+import '../styles/fonts.css';
+import '../styles/base.css';
+import { SITE_URL, company, services } from '../data/site';
+import Christmas from '../components/Christmas.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
+const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+const ogImage = `${SITE_URL}/og-image.jpg?v=2`;
+const sameAs = [...Object.values(company.social), company.contact.googleProfileUrl].filter(Boolean);
+
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#organization`,
+  name: company.name,
+  legalName: company.legalName,
+  alternateName: ['SMART Pvt Ltd', 'SMART Private Limited', 'Find Our SMART'],
+  description: company.description,
+  slogan: company.tagline,
+  foundingDate: company.registration.incorporatedISO,
+  identifier: { '@type': 'PropertyValue', propertyID: 'Sri Lanka company registration number', value: company.registration.number },
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon-512.png`,
+  image: ogImage,
+  telephone: company.contact.phone,
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: company.contact.phone, contactType: 'customer service', availableLanguage: ['English', 'Tamil', 'Sinhala'], areaServed: 'LK' },
+    { '@type': 'ContactPoint', telephone: company.contact.landline, contactType: 'sales', availableLanguage: ['English', 'Tamil', 'Sinhala'], areaServed: 'LK' },
+  ],
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '18:00' },
+  ],
+  knowsLanguage: ['en', 'ta', 'si'],
+  knowsAbout: ['Website design', 'Web development', 'Mobile app development', 'Restaurant online ordering', 'POS systems', 'ERP software', 'WhatsApp automation', 'Digital marketing', 'Custom software'],
+  email: company.contact.email,
+  priceRange: 'LKR 14,999+',
+  currenciesAccepted: 'LKR',
+  areaServed: [
+    { '@type': 'City', name: 'Trincomalee' },
+    { '@type': 'AdministrativeArea', name: 'Eastern Province, Sri Lanka' },
+    { '@type': 'Country', name: 'Sri Lanka' },
+    'Worldwide',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'LK',
+    streetAddress: company.contact.address,
+    addressLocality: company.contact.city,
+    postalCode: company.contact.postalCode,
+    addressRegion: 'Eastern Province',
+  },
+  hasMap: company.contact.googleProfileUrl,
+  ...(sameAs.length ? { sameAs } : {}),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Software services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, description: s.short },
+      ...(s.priceMin
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceMin, maxPrice: s.priceMax, priceCurrency: 'LKR' } }
+        : {}),
+    })),
+  },
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: company.name,
+  alternateName: ['SMART Pvt Ltd', 'SMART Software Company', 'findoursmart.com'],
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  inLanguage: ['en-LK', 'ta-LK', 'si-LK'],
+};
+const seo = company.seo;
+const an = company.analytics;
+const graph = [org, website, ...jsonLd];
+---
+<!doctype html>
+<html lang="en-LK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="en_LK" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SMART [PVT] LTD logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#040817" media="(min-width: 861px)" />
+    <meta name="theme-color" content="#F2F4F9" media="(max-width: 860px) and (prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(max-width: 860px) and (prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SMART" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="geo.region" content="LK-53" />
+    <meta name="geo.placename" content="Trincomalee, Sri Lanka" />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    {seo.googleSiteVerification && <meta name="google-site-verification" content={seo.googleSiteVerification} />}
+    {seo.bingSiteVerification && <meta name="msvalidate.01" content={seo.bingSiteVerification} />}
+
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {path === '/' && <link rel="preload" as="image" href="/img/head-400.webp" media="(max-width: 860px)" fetchpriority="high" />}
+
+
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
+    <link rel="preload" href="/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 861px)" />
+    {path === '/' && <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 861px)"
+      href="/img/head-400.webp" imagesrcset="/img/head-400.webp 400w, /img/head-800.webp 800w" imagesizes="400px" />}
+    {path === '/' && <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 860px)" href="/img/head-400.webp" />}
+
+    {graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+    {an.gtmContainerId && (
+      <script is:inline set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${an.gtmContainerId}');`} />
+    )}
+    {an.gaMeasurementId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${an.gaMeasurementId}`}></script>}
+    {an.gaMeasurementId && (
+      <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${an.gaMeasurementId}');`} />
+    )}
+    {an.umamiWebsiteId && <script defer src={an.umamiScript} data-website-id={an.umamiWebsiteId} data-domains="findoursmart.com,www.findoursmart.com"></script>}
+  </head>
+  <body>
+    {an.gtmContainerId && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${an.gtmContainerId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    )}
+    <Christmas />
+    <slot />
+  </body>
+</html>
