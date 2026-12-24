@@ -44,7 +44,7 @@ export const company = {
   ] as { title: string; text: string; icon: IconName; tone: string }[],
   contact: {
     phone: '+94789999786',
-    phoneDisplay: '+94 78 999 9786',
+    phoneDisplay: '+94 78 9999 786',
     whatsapp: '94789999786',
     landline: '+94262227878',
     landlineDisplay: '+94 26 222 7878',
@@ -195,7 +195,7 @@ export const services: Service[] = [
     id: 'restaurant-ordering',
     logo: '/img/svc/restaurant-ordering.svg',
     orbit: 'RDOS Restaurant',
-    name: 'RDOS Restaurant Ordering',
+    name: 'Restaurant Digital Ordering System',
     short: 'Restaurant website, digital menu, QR codes and WhatsApp ordering, with Google Business Profile setup. One complete package.',
     forWho: 'Restaurants, cafés, bakeries, hotels and take-away food businesses.',
     problem: 'Delivery apps take 20–30% of every order, phone orders get mixed up and customers cannot find your menu on Google.',
@@ -207,12 +207,12 @@ export const services: Service[] = [
       'Google Business Profile setup and optimisation',
       'Complete setup, testing and training for your team',
     ],
-    price: 'LKR 45,000 – 55,000',
-    priceFrom: 'From 45,000',
-    priceMin: 45000,
-    priceMax: 55000,
-    priceNote: 'One-time complete package. No commission on orders, ever.',
-    delivery: '7 to 10 days',
+    price: 'LKR 5,000 / month',
+    priceFrom: 'From 5,000/mo',
+    priceMin: 5000,
+    priceMax: 5000,
+    priceNote: 'Allowance LKR 45,000 included. No commission on orders, ever.',
+    delivery: '2–3 days',
     badge: 'Most requested',
     icon: 'order',
   },
@@ -572,6 +572,25 @@ export const process = [
   { title: 'We build, you review', text: 'You see progress as we go and ask for changes before launch.' },
   { title: 'Launch and support', text: 'We put it live, show you how it works, and stay on WhatsApp for help.' },
 ];
+
+/** Digital Marketing package tiers (service page poster section). */
+export const dmPackages = {
+  posters: [
+    { label: 'Starter',  src: '/img/dm-poster-starter.webp'  },
+    { label: 'Growth',   src: '/img/dm-poster-growth.webp'   },
+    { label: 'Premium',  src: '/img/dm-poster-premium.webp'  },
+  ],
+  tiers: [
+    { name: 'SMART Starter',  price: 'Rs. 14,900 / month', icon: '📢', tone: '#3b82f6' },
+    { name: 'SMART Growth',   price: 'Rs. 24,000 / month', icon: '📈', tone: '#8b5cf6' },
+    { name: 'SMART Premium',  price: 'Rs. 49,900 / month', icon: '⭐', tone: '#f97316' },
+  ],
+  highlights: [
+    { label: '6 Platforms',              desc: 'Facebook, Instagram, TikTok, YouTube, LinkedIn, Threads' },
+    { label: 'Graphic Design & Reels',   desc: 'Professional posts and promotional videos' },
+    { label: 'Google Business Profile',  desc: 'Setup and management included' },
+  ],
+};
 
 export const roadmap = [
   {

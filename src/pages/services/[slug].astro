@@ -1,8 +1,8 @@
----
+﻿---
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import ServiceArt from '../../components/ServiceArt.astro';
-import { services, process, company, projects, SITE_URL, rdos, waLink } from '../../data/site';
+import { services, process, company, projects, SITE_URL, rdos, dmPackages, waLink } from '../../data/site';
 import type { IconName } from '../../data/site';
 import { serviceSeo } from '../../data/seo-pages';
 
@@ -35,16 +35,27 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: seo.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const artImages: Record<string, string> = {
+  'websites-web-apps':   '/img/svc/websites-web-apps-art.png',
+  'digital-marketing':   '/img/svc/digital-marketing-art.png',
+  'whatsapp-ai':         '/img/svc/whatsapp-ai-art.png',
+  'mobile-apps':         '/img/svc/mobile-apps-art.png',
+  'custom-software':     '/img/svc/custom-software-art.png',
+  'portfolio-website':   '/img/svc/portfolio-website-art.png',
+  'restaurant-ordering': '/img/svc/restaurant-ordering-art.png',
+};
+const pageArt = artImages[slug!];
 const facts = [
-  { k: 'Price range', v: s.price.replace(' / month', '/mo') },
+  { k: 'Price range', v: slug === 'restaurant-ordering' ? 'LKR 45,000 allowance · LKR 5,000/mo' : s.price.replace(' / month', '/mo') },
   { k: 'Ready in', v: s.delivery ?? 'Agreed in the plan' },
   { k: 'Languages', v: 'English · தமிழ் · සිංහල' },
-  { k: 'Support', v: 'On WhatsApp' },
+  { k: 'Support', v: slug === 'restaurant-ordering' ? 'WhatsApp & Physical' : 'On WhatsApp' },
 ];
 ---
 <Page title={seo.title} description={seo.description} path={path} h1={seo.h1} kicker={s.name} lede={seo.intro[0]}
+  h1Sub={slug === 'restaurant-ordering' ? 'with QR menu and WhatsApp ordering' : undefined}
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/#services' }, { name: s.name }]}
-  jsonLd={[serviceLd, faqLd]} artId={s.id} badge={s.logo} facts={facts} waText={`Hi SMART, I'm interested in ${s.name}.`}>
+  jsonLd={[serviceLd, faqLd]} art={pageArt} badge={s.logo} facts={facts} waText={`Hi SMART, I'm interested in ${s.name}.`}>
   <div class="pg-wrap">
     <section class="pg-sec sv-intro" data-pg-rv>
       <div class="pg-card sv-who">
@@ -94,6 +105,47 @@ const facts = [
             {rdos.posters.map((p, i) => (
               <a class="rd-poster" href={p.src} target="_blank" rel="noopener" data-rd-panel={i} hidden={i > 0} aria-label={`Open the full RDOS poster (${p.label})`}>
                 <img src={p.src} width="1200" height="1313" alt={`RDOS Restaurant Digital Ordering System package poster in ${p.label}: website, admin panel, QR menu, WhatsApp ordering, Google Business Profile`} loading="lazy" decoding="async" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {slug === 'digital-marketing' && (
+      <section class="pg-sec dm">
+        <div class="dm-grid">
+          <div class="dm-left" data-pg-rv>
+            <span class="pg-eyebrow">Our packages</span>
+            <h2 class="dm-title">Digital Marketing Packages — Grow your business, build your brand</h2>
+            <ul class="dm-tiers">
+              {dmPackages.tiers.map((t) => (
+                <li class="dm-tier">
+                  <span class="dm-tier-icon" style={`background:${t.tone}22;color:${t.tone}`}>{t.icon}</span>
+                  <span><b>{t.name}</b><small>{t.price}</small></span>
+                </li>
+              ))}
+              {dmPackages.highlights.map((h) => (
+                <li class="dm-tier">
+                  <span class="dm-tier-icon" style="background:#f0f4ff;color:#2563eb">🌐</span>
+                  <span><b>{h.label}</b><small>{h.desc}</small></span>
+                </li>
+              ))}
+            </ul>
+            <a class="pg-btn pg-btn-wa dm-cta" href={waLink('Hi SMART, I would like to know more about your Digital Marketing packages.')} target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.056-1.481A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.86 0-3.601-.5-5.102-1.373l-.361-.214-3.747.916.939-3.671-.235-.374A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              Get a free consultation
+            </a>
+          </div>
+          <div class="dm-posters" data-pg-rv>
+            <div class="dm-tabs" role="tablist" aria-label="Digital Marketing package">
+              {dmPackages.posters.map((p, i) => (
+                <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-dm-tab={i}>{p.label}</button>
+              ))}
+            </div>
+            {dmPackages.posters.map((p, i) => (
+              <a class="dm-poster" href={p.src} target="_blank" rel="noopener" data-dm-panel={i} hidden={i > 0} aria-label={`Open the ${p.label} package poster`}>
+                <img src={p.src} width="900" height="1600" alt={`SMART Digital Marketing ${p.label} package poster`} loading="lazy" decoding="async" />
               </a>
             ))}
           </div>
@@ -151,7 +203,11 @@ const facts = [
       <div class="pg-grid-3">
         {related.map((r) => (
           <a class="pg-card pg-related pg-feature" href={`/services/${r.id}`} data-pg-rv>
-            <span class="pg-related-art"><ServiceArt id={r.id} /></span>
+            <span class="pg-related-art">
+              {artImages[r.id]
+                ? <img src={artImages[r.id]} width="320" height="220" alt={r.name} class="pg-related-photo" loading="lazy" />
+                : <ServiceArt id={r.id} />}
+            </span>
             <span class="pg-related-body"><img src={r.logo} width="46" height="46" alt="" loading="lazy" /><span><h3>{r.name}</h3><p>{r.short}</p></span></span>
           </a>
         ))}
@@ -161,6 +217,13 @@ const facts = [
 </Page>
 
 <script>
+  document.querySelectorAll<HTMLButtonElement>('[data-dm-tab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll<HTMLButtonElement>('[data-dm-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-dm-panel]').forEach((p) => (p.hidden = p.dataset.dmPanel !== b.dataset.dmTab));
+    }),
+  );
+
   document.querySelectorAll<HTMLButtonElement>('[data-rd-tab]').forEach((b) =>
     b.addEventListener('click', () => {
       document.querySelectorAll<HTMLButtonElement>('[data-rd-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
@@ -170,6 +233,73 @@ const facts = [
 </script>
 
 <style>
+  /* ── Digital Marketing packages section ── */
+  .dm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+  .dm-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .dm-title { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; margin: 12px 0 24px; }
+  .dm-tiers {
+    list-style: none; padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .dm-tiers .pg-card { display: flex !important; }
+  .dm-tier {
+    display: flex; gap: 14px; align-items: center; padding: 14px 16px; width: 100%; box-sizing: border-box;
+    background: var(--card); border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(10,18,48,0.03), 0 24px 50px -34px rgba(10,18,48,0.35);
+  }
+  .dm-tier-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; flex: none; }
+  .dm-tier b { display: block; font-size: 15px; font-weight: 600; }
+  .dm-tier small { display: block; font-size: 13.5px; color: var(--mut); margin-top: 2px; }
+  .dm-cta { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; }
+  /* right column: poster natural size, no forced height */
+  .dm-posters {
+    display: flex;
+    flex-direction: column;
+  }
+  .dm-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex: none; }
+  .dm-tabs button { font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 999px; cursor: pointer; color: #36405e; background: #fff; box-shadow: inset 0 0 0 1px #dbe3f2; transition: background-color 0.2s, color 0.2s; }
+  .dm-tabs button[aria-selected='true'] { color: #fff; background: #2563ff; box-shadow: 0 10px 24px -12px rgba(37,99,255,0.9); }
+  .dm-poster {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -36px rgba(10,18,48,0.55), 0 0 0 1px rgba(10,18,48,0.08);
+  }
+  .dm-poster[hidden] { display: none; }
+  /* image natural size — no cropping, no blank space */
+  .dm-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 860px) {
+    .dm-grid { grid-template-columns: 1fr; }
+    .dm-left { position: static; }
+    .dm-tiers { grid-template-columns: 1fr; }
+    .dm-posters { order: -1; }
+  }
+
+  .pg-related-photo {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    display: block;
+  }
   .rd-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; }
   .rd-feats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .rd-feats li { display: flex; gap: 14px; align-items: center; padding: 16px; }

@@ -40,7 +40,7 @@ export const serviceSeo: ServiceSeo[] = [
   {
     slug: 'restaurant-ordering',
     title: 'RDOS Restaurant Ordering System Sri Lanka | SMART',
-    h1: 'RDOS: restaurant digital ordering system with QR menu and WhatsApp orders',
+    h1: 'Restaurant Digital Ordering System',
     description: 'RDOS gives your restaurant its own website, QR menu, admin panel, WhatsApp ordering and Google Business Profile setup. LKR 45,000 to 55,000, no commission.',
     keywords: ['restaurant ordering system Sri Lanka', 'QR code menu Sri Lanka', 'online food ordering website', 'restaurant website Trincomalee', 'no commission food delivery', 'WhatsApp food order system'],
     intro: [
@@ -107,7 +107,7 @@ export const serviceSeo: ServiceSeo[] = [
   {
     slug: 'digital-marketing',
     title: 'Digital Marketing Agency in Trincomalee, Sri Lanka | SMART',
-    h1: 'Digital marketing in Trincomalee: social media, ads and Google',
+    h1: 'Digital Marketing Solutions for Modern Businesses',
     description: 'Social media posts, reels, Facebook and Instagram ads and Google Business Profile setup for Sri Lankan businesses. Monthly plans from LKR 15,000.',
     keywords: ['digital marketing Trincomalee', 'social media marketing Sri Lanka', 'Facebook ads Sri Lanka', 'Google Business Profile setup', 'social media management Sri Lanka'],
     intro: [
