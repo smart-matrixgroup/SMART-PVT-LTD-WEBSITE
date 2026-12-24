@@ -1,5 +1,5 @@
 ---
-// Christmas decorations: fairy-light garland, swinging glass ornaments, soft snow and a greeting.
+// Quiet Christmas touch: a thin strand of warm lights, two small ornaments and a short greeting.
 // Switches itself on from 1 December to 6 January (visitor's clock). Test any time with ?xmas=1,
 // turn off with ?xmas=0. Everything is hidden unless <html> has the "xmas" class.
 ---
@@ -18,7 +18,6 @@
   <div class="xm-bulbs" id="xm-bulbs"></div>
   <div class="xm-orns" id="xm-orns"></div>
 </div>
-<canvas class="xm-snow" id="xm-snow" aria-hidden="true"></canvas>
 
 <div class="xm-toast" id="xm-toast" role="status">
   <span class="xm-toast-orn" aria-hidden="true"><i class="xm-ball xm-red xm-band"></i></span>
@@ -32,21 +31,20 @@
 </div>
 
 <style is:global>
-  .xm, .xm-snow, .xm-toast { display: none; }
+  .xm, .xm-toast { display: none; }
   html.xmas .xm { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 49; pointer-events: none; }
-  html.xmas .xm-snow { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 44; pointer-events: none; transition: opacity 0.6s ease; }
   html.xmas .xm-toast { display: flex; }
 
   /* garland */
   .xm-wire { position: absolute; top: 0; left: 0; overflow: visible; }
-  .xm-wire path { fill: none; stroke: rgba(226, 186, 92, 0.6); stroke-width: 1.4; }
+  .xm-wire path { fill: none; stroke: rgba(226, 186, 92, 0.32); stroke-width: 1; }
   .xm-bulb {
-    position: absolute; width: 7px; height: 11px; margin: -1px 0 0 -3.5px; border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
-    background: radial-gradient(circle at 40% 35%, #fff 0 18%, var(--b) 55%); box-shadow: 0 0 6px 1px var(--b), 0 0 16px 3px var(--g);
+    position: absolute; width: 5px; height: 8px; margin: 0 0 0 -2.5px; border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+    background: radial-gradient(circle at 40% 35%, #fff 0 18%, var(--b) 55%); box-shadow: 0 0 10px 1px var(--g);
     transform-origin: 50% 0; animation: xm-twinkle var(--tw, 2.4s) ease-in-out var(--dl, 0s) infinite alternate;
   }
   .xm-bulb::before { content: ''; position: absolute; left: 1px; right: 1px; top: -3px; height: 4px; border-radius: 1px; background: linear-gradient(#f4d991, #9a7426); }
-  @keyframes xm-twinkle { 0% { opacity: 0.38; filter: saturate(0.7); } 100% { opacity: 1; filter: saturate(1.25); } }
+  @keyframes xm-twinkle { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
 
   /* ornaments: .xm-orn (drop in) > .xm-sw (idle sway) > .xm-kk (tap kick) */
   .xm-orn { position: absolute; top: 0; width: 0; transform-origin: 50% 0; animation: xm-drop 1.5s cubic-bezier(0.34, 1.4, 0.5, 1) var(--dl, 0s) both; }
@@ -65,7 +63,7 @@
   }
   @keyframes xm-drop { 0% { transform: translateY(calc(-1 * (var(--len) + var(--d) + 60px))); opacity: 0; } 15% { opacity: 1; } 100% { transform: none; opacity: 1; } }
   @keyframes xm-sway { 0% { rotate: calc(var(--a, 4deg) * -1); } 100% { rotate: var(--a, 4deg); } }
-  @keyframes xm-kick { 0% { rotate: 0deg; } 14% { rotate: 20deg; } 34% { rotate: -14deg; } 52% { rotate: 8deg; } 70% { rotate: -4deg; } 86% { rotate: 1.5deg; } 100% { rotate: 0deg; } }
+  @keyframes xm-kick { 0% { rotate: 0deg; } 14% { rotate: 9deg; } 34% { rotate: -6deg; } 52% { rotate: 4deg; } 70% { rotate: -2deg; } 86% { rotate: 1deg; } 100% { rotate: 0deg; } }
 
   /* glass ball */
   .xm-ball {
@@ -94,16 +92,6 @@
   }
   @keyframes xm-glint { to { background-position: 6px 6px, -6px 13px; } }
   .xm-hang:hover .xm-ball { filter: brightness(1.12); }
-
-  /* sparkle burst on tap */
-  .xm-spark {
-    position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; pointer-events: none; z-index: 2;
-    background: radial-gradient(circle, #fff 0 30%, var(--sc, #ffd86b) 60%, transparent 70%); box-shadow: 0 0 8px var(--sc, #ffd86b);
-    animation: xm-burst 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-  }
-  .xm-spark.star { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 0; background: #fff3c4; box-shadow: none;
-    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 4px #ffd86b); }
-  @keyframes xm-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(140deg); opacity: 0; } }
 
   /* greeting */
   .xm-toast {
@@ -137,13 +125,12 @@
     .xm-toast { left: 12px; right: 12px; bottom: calc(102px + env(safe-area-inset-bottom)); max-width: none; padding: 12px 12px 12px 12px; border-radius: 20px; }
     .xm-toast-txt b { font-size: 18px; }
     .xm-toast-txt span { font-size: 13px; }
-    .xm-bulb { width: 5px; height: 8px; margin-left: -2.5px; }
+    .xm-bulb { width: 4px; height: 6px; margin-left: -2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .xm-orn, .xm-sw, .xm-kk.kick, .xm-bulb, .xm-glitter::after, .xm-toast-orn .xm-ball, .xm-toast-txt b { animation: none !important; }
-    .xm-snow { display: none !important; }
   }
-  @media print { .xm, .xm-snow, .xm-toast { display: none !important; } }
+  @media print { .xm, .xm-toast { display: none !important; } }
 </style>
 
 <script>
@@ -151,29 +138,13 @@
   if (root.classList.contains('xmas')) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mq = matchMedia('(max-width: 860px)');
-    const p = location.pathname.replace(/\/+$/, '');
-    const isHome = p === '' || p === '/ta' || p === '/si' || p === '/index' || p === '/index.html';
 
-    type Orn = { x?: number; r?: number; p?: number; len: number; d: number; c: string; v?: string };
+    type Orn = { r: number; len: number; d: number; c: string; v: string };
     const DESK: Orn[] = [
-      { x: 32, len: 150, d: 40, c: 'red', v: 'band' },
-      { x: 72, len: 40, d: 26, c: 'emerald', v: 'glitter' },
-      { r: 40, len: 172, d: 46, c: 'blue', v: 'band' },
-      { r: 92, len: 100, d: 30, c: 'red', v: 'glitter' },
+      { r: 38, len: 118, d: 34, c: 'gold', v: 'band' },
+      { r: 78, len: 58, d: 22, c: 'blue', v: 'glitter' },
     ];
-    const DESK_HOME: Orn[] = [
-      { p: 0.514, len: 168, d: 40, c: 'gold', v: 'band' },
-      { p: 0.572, len: 106, d: 26, c: 'silver', v: 'glitter' },
-    ];
-    const MOB: Orn[] = [
-      { x: 24, len: 66, d: 30, c: 'red', v: 'band' },
-      { x: 62, len: 36, d: 20, c: 'gold', v: 'glitter' },
-      { r: 52, len: 84, d: 24, c: 'blue', v: 'band' },
-    ];
-    const BULBS = [
-      ['#ffd27a', 'rgba(255,190,80,.55)'], ['#ff4d5e', 'rgba(255,60,80,.5)'], ['#7dffb0', 'rgba(60,230,140,.45)'],
-      ['#7fb4ff', 'rgba(70,140,255,.55)'], ['#fff1d0', 'rgba(255,230,180,.5)'],
-    ];
+    const MOB: Orn[] = [{ r: 0, len: 52, d: 22, c: 'gold', v: 'band' }];
 
     const wire = document.getElementById('xm-wire') as unknown as SVGSVGElement;
     const bulbs = document.getElementById('xm-bulbs')!;
@@ -186,7 +157,7 @@
       const key = `${W}|${mob}`;
       if (key === built) return;
       built = key;
-      const P = mob ? 130 : 220, D = mob ? 10 : 16, top = 2, gap = mob ? 24 : 34;
+      const P = mob ? 195 : 360, D = mob ? 7 : 11, top = 1, gap = mob ? 39 : 60;
       const yAt = (x: number) => { const t = (((x % P) + P) % P) / P; return top + 4 * D * t * (1 - t); };
 
       // wire: one sagging scallop per segment
@@ -198,21 +169,20 @@
 
       // bulbs hang along the wire, tilted to its slope
       let html = '';
-      for (let x = gap / 2, i = 0; x < W; x += gap, i++) {
+      for (let x = gap / 2; x < W; x += gap) {
         const t = (x % P) / P;
         const ang = (Math.atan((4 * D * (1 - 2 * t)) / P) * 180) / Math.PI;
-        const [b, g] = BULBS[i % BULBS.length];
-        html += `<i class="xm-bulb" style="left:${x.toFixed(1)}px;top:${yAt(x).toFixed(1)}px;rotate:${ang.toFixed(1)}deg;--b:${b};--g:${g};--tw:${(1.6 + Math.random() * 1.8).toFixed(2)}s;--dl:${(-Math.random() * 3).toFixed(2)}s"></i>`;
+        html += `<i class="xm-bulb" style="left:${x.toFixed(1)}px;top:${yAt(x).toFixed(1)}px;rotate:${ang.toFixed(1)}deg;--b:#ffd890;--g:rgba(255,200,110,.5);--tw:${(3 + Math.random() * 2.5).toFixed(2)}s;--dl:${(-Math.random() * 3).toFixed(2)}s"></i>`;
       }
       bulbs.innerHTML = html;
 
       // ornaments
-      const list = mob ? MOB : isHome ? [...DESK, ...DESK_HOME] : DESK;
+      const list = mob ? MOB : DESK;
       orns.innerHTML = list.map((o, i) => {
-        const x = o.x ?? (o.r != null ? W - o.r : (o.p ?? 0.5) * W);
+        const x = mob ? 24 : W - o.r;
         const y = yAt(x);
-        const a = (2.2 + Math.random() * 2.6).toFixed(2);
-        const t = (4.2 + Math.random() * 2.6).toFixed(2);
+        const a = (1.4 + Math.random() * 1.2).toFixed(2);
+        const t = (5 + Math.random() * 2).toFixed(2);
         return `<div class="xm-orn" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--len:${o.len}px;--d:${o.d}px;--dl:${(0.25 + i * 0.13).toFixed(2)}s">`
           + `<div class="xm-sw" style="--a:${a}deg;--t:${t}s;--ph:${(-Math.random() * 4).toFixed(2)}s"><div class="xm-kk">`
           + `<span class="xm-str"></span><span class="xm-hang"><i class="xm-cap"></i><i class="xm-ball xm-${o.c}${o.v ? ' xm-' + o.v : ''}"></i></span>`
@@ -220,34 +190,20 @@
       }).join('');
     }
 
-    function kick(hang: HTMLElement, burst: boolean) {
+    function kick(hang: HTMLElement) {
       const kk = hang.closest('.xm-kk') as HTMLElement;
       if (!kk) return;
       if (!reduce) { kk.classList.remove('kick'); void kk.offsetWidth; kk.classList.add('kick'); }
-      if (!burst) return;
-      const r = hang.getBoundingClientRect();
-      const box = orns.getBoundingClientRect();
-      const cx = r.left + r.width / 2 - box.left, cy = r.top + r.height * 0.6 - box.top;
-      const colors = ['#ffd86b', '#fff3c4', '#ff7a8a', '#8fc0ff', '#8ff0bd'];
-      for (let i = 0; i < 14; i++) {
-        const s = document.createElement('i');
-        const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
-        const dist = 26 + Math.random() * 34;
-        s.className = 'xm-spark' + (i % 3 === 0 ? ' star' : '');
-        s.style.cssText = `left:${cx}px;top:${cy}px;--dx:${(Math.cos(ang) * dist).toFixed(1)}px;--dy:${(Math.sin(ang) * dist + 10).toFixed(1)}px;--sc:${colors[i % colors.length]}`;
-        orns.appendChild(s);
-        setTimeout(() => s.remove(), 950);
-      }
     }
 
     orns.addEventListener('click', (e) => {
       const h = (e.target as HTMLElement).closest('.xm-hang') as HTMLElement | null;
-      if (h) kick(h, true);
+      if (h) kick(h);
     });
     orns.addEventListener('pointerover', (e) => {
       if ((e as PointerEvent).pointerType !== 'mouse') return;
       const h = (e.target as HTMLElement).closest('.xm-hang') as HTMLElement | null;
-      if (h && !h.closest('.xm-kk')!.classList.contains('kick')) kick(h, false);
+      if (h && !h.closest('.xm-kk')!.classList.contains('kick')) kick(h);
     });
     orns.addEventListener('animationend', (e) => {
       const el = e.target as HTMLElement;
@@ -257,66 +213,6 @@
     build();
     let rt = 0;
     addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(build, 150); });
-
-    // snow
-    if (!reduce) {
-      const cv = document.getElementById('xm-snow') as HTMLCanvasElement;
-      const ctx = cv.getContext('2d')!;
-      const sprite = document.createElement('canvas');
-      sprite.width = sprite.height = 32;
-      const sg = sprite.getContext('2d')!;
-      const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.35, 'rgba(240,246,255,.75)');
-      grad.addColorStop(1, 'rgba(220,232,255,0)');
-      sg.fillStyle = grad;
-      sg.fillRect(0, 0, 32, 32);
-
-      type F = { x: number; y: number; r: number; vy: number; ph: number; sw: number; o: number };
-      let flakes: F[] = [], W = 0, H = 0, dpr = 1;
-      const count = () => (mq.matches ? ((navigator.hardwareConcurrency || 4) <= 4 ? 26 : 38) : 85);
-      const make = (anyY: boolean): F => {
-        const far = Math.random() < 0.7;
-        const r = far ? 1 + Math.random() * 1.6 : 2.4 + Math.random() * 2.6;
-        return { x: Math.random() * W, y: anyY ? Math.random() * H : -10, r, vy: (far ? 0.25 : 0.55) + Math.random() * 0.45, ph: Math.random() * 6.28, sw: 0.3 + Math.random() * 0.7, o: far ? 0.35 + Math.random() * 0.3 : 0.6 + Math.random() * 0.35 };
-      };
-      const size = () => {
-        dpr = Math.min(devicePixelRatio || 1, 2);
-        W = innerWidth; H = innerHeight;
-        cv.width = W * dpr; cv.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const n = count();
-        while (flakes.length < n) flakes.push(make(true));
-        flakes.length = n;
-      };
-      size();
-      addEventListener('resize', size);
-      const fade = () => { cv.style.opacity = String(Math.max(0.4, 1 - (scrollY / Math.max(H, 1)) * 0.75)); };
-      addEventListener('scroll', fade, { passive: true });
-      fade();
-
-      let last = performance.now(), raf = 0, time = 0;
-      const step = (now: number) => {
-        const dt = Math.min((now - last) / 16.7, 3);
-        last = now; time += dt * 0.012;
-        ctx.clearRect(0, 0, W, H);
-        const wind = Math.sin(time * 0.7) * 0.35;
-        for (const f of flakes) {
-          f.y += f.vy * dt;
-          f.x += (Math.sin(time * 2 + f.ph) * f.sw * 0.35 + wind) * dt;
-          if (f.y > H + 10) Object.assign(f, make(false));
-          if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
-          ctx.globalAlpha = f.o;
-          ctx.drawImage(sprite, f.x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
-        }
-        raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-      document.addEventListener('visibilitychange', () => {
-        cancelAnimationFrame(raf);
-        if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); }
-      });
-    }
 
     // greeting, once per visit
     const toast = document.getElementById('xm-toast')!;
@@ -331,7 +227,7 @@
       setTimeout(() => {
         try { sessionStorage.setItem('xm-greet', '1'); } catch {}
         toast.classList.add('show');
-        hideT = window.setTimeout(close, mq.matches ? 8000 : 11000); }, 1500);
+        hideT = window.setTimeout(close, 6000); }, 1500);
       toast.querySelector('.xm-x')!.addEventListener('click', close);
     }
   }
