@@ -27,10 +27,12 @@ interface Props {
   facts?: { k: string; v: string }[];
   /** Smaller second line inside the H1 (keeps the main line short). */
   h1Sub?: string;
+  /** Real pixel size of `art`, so the page does not jump while it loads. */
+  artSize?: [number, number];
   /** Case-study hero: live screenshot in a browser frame + phone. */
   shot?: { img: string; phone?: string; label: string; url?: string };
 }
-const { title, description, path, h1, h1Sub, shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
+const { title, description, path, h1, h1Sub, artSize = [1200, 800], shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
   waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
 const c = company.contact;
 const breadcrumbLd = {
@@ -94,7 +96,7 @@ const year = new Date().getFullYear();
               </div>
             ) : (
               <div class="pg-halo">
-                <img src={art} width="560" height="400" alt="" />
+                <img src={art} width={artSize[0]} height={artSize[1]} alt="" fetchpriority="high" />
                 {badge && <img class="pg-mock-badge" src={badge} width="84" height="84" alt="" />}
               </div>
             )}

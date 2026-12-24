@@ -105,7 +105,7 @@ const reg = company.registration;
         <ul class="m-rdos-setup">
           {rdos.setup.map((x, i) => <li><span class={`t3d tone-${rdTones[i]}`} style="--s:34px"><Icon name={x.icon} size={17} stroke={2} /></span>{x.t}</li>)}
         </ul>
-        <div class="m-rdos-price"><small>Complete package · one-time</small><Price value={rd.price} /></div>
+        <div class="m-rdos-price"><small>Complete package</small><Price value={rd.price} /></div>
         <div class="m-rdos-cta">
           <a class="m-btn m-btn-fill" href={waLink('Hi SMART, I would like the RDOS restaurant ordering system for my restaurant.')} target="_blank" rel="noopener"><Icon name="whatsapp" size={19} stroke={1.9} />Get RDOS</a>
           <a class="m-btn m-btn-glass" href="/services/restaurant-ordering">Full details</a>
@@ -132,7 +132,7 @@ const reg = company.registration;
             {s.badge && <span class="m-chip">{s.badge}</span>}
             <span class="m-pcard-name">{s.name}</span>
             <span class="m-pcard-short">{s.short}</span>
-            <span class="m-pcard-foot"><span class="m-pcard-price"><Price value={s.price} passive /></span><span class="m-go"><Icon name="chev" size={16} stroke={2.6} /></span></span>
+            <span class="m-pcard-foot"><span class="m-pcard-price"><Price value={s.priceFrom ?? s.price} passive /></span><span class="m-go"><Icon name="chev" size={16} stroke={2.6} /></span></span>
           </button>
         ))}
       </div>
@@ -225,7 +225,7 @@ const reg = company.registration;
             <span class="m-fcard-art"><img src={s.logo} width="64" height="64" alt="" loading="lazy" /></span>
             <b>{s.name}</b>
             <small>{s.short}</small>
-            <span class="m-fcard-price"><Price value={s.price} passive /></span>
+            <span class="m-fcard-price"><Price value={s.priceFrom ?? s.price} passive /></span>
           </button>
         ))}
       </div>

@@ -41,7 +41,7 @@ export const serviceSeo: ServiceSeo[] = [
     slug: 'restaurant-ordering',
     title: 'RDOS Restaurant Ordering System Sri Lanka | SMART',
     h1: 'Restaurant Digital Ordering System',
-    description: 'RDOS gives your restaurant its own website, QR menu, admin panel, WhatsApp ordering and Google Business Profile setup. LKR 45,000 to 55,000, no commission.',
+    description: 'RDOS gives your restaurant its own website, QR menu, admin panel, WhatsApp ordering and Google Business Profile setup. LKR 5,000 a month or 45,000 a year, no commission.',
     keywords: ['restaurant ordering system Sri Lanka', 'QR code menu Sri Lanka', 'online food ordering website', 'restaurant website Trincomalee', 'no commission food delivery', 'WhatsApp food order system'],
     intro: [
       'Delivery apps take 20 to 30 percent of every order. With your own ordering website, customers scan a QR code or open your link, choose their food and the order arrives on your WhatsApp. You keep every rupee.',
@@ -51,7 +51,7 @@ export const serviceSeo: ServiceSeo[] = [
       { h: 'How it works', p: ['Customers open your menu from a QR code on the table, a flyer or your social media. They pick items, add notes and send the order. It reaches your WhatsApp with the items, total and their phone number, ready to confirm.'] },
       { h: 'You stay in control', p: ['An admin panel lets you change dishes, prices and photos from your phone. Mark an item sold out in one tap and it disappears from the menu instantly.'] },
       { h: 'Found on Google', p: ['We set up and optimise your Google Business Profile with your location, hours, photos, menu and a direct link to order, so hungry customers nearby find you first.'] },
-      { h: 'Price', p: ['The complete RDOS package is a one-time LKR 45,000 to 55,000 depending on menu size and options. There is no commission on orders, ever.'] },
+      { h: 'Price', p: ['The complete RDOS package is LKR 5,000 a month, or LKR 45,000 for a full year. Twelve monthly payments come to LKR 60,000, so paying yearly saves you LKR 15,000. There is no commission on orders, ever.'] },
     ],
     faqs: [
       { q: 'Do I need a delivery app if I have my own ordering website?', a: 'Many restaurants use both. Your own website brings repeat customers back without commission, while apps help new customers find you.' },
@@ -108,7 +108,7 @@ export const serviceSeo: ServiceSeo[] = [
     slug: 'digital-marketing',
     title: 'Digital Marketing Agency in Trincomalee, Sri Lanka | SMART',
     h1: 'Digital Marketing Solutions for Modern Businesses',
-    description: 'Social media posts, reels, Facebook and Instagram ads and Google Business Profile setup for Sri Lankan businesses. Monthly plans from LKR 15,000.',
+    description: 'Social media posts, reels, Facebook and Instagram ads and Google Business Profile setup for Sri Lankan businesses. Monthly plans from LKR 14,900.',
     keywords: ['digital marketing Trincomalee', 'social media marketing Sri Lanka', 'Facebook ads Sri Lanka', 'Google Business Profile setup', 'social media management Sri Lanka'],
     intro: [
       'A great business that nobody knows about stays quiet. We help local businesses get found on Google Maps and seen on Facebook, Instagram and TikTok by the people who live and work nearby.',
@@ -116,7 +116,7 @@ export const serviceSeo: ServiceSeo[] = [
     sections: [
       { h: 'Google Business Profile', p: ['We set up and optimise your Google Business Profile so you appear when people search for your service near them, with photos, hours, reviews and directions.'] },
       { h: 'Social media and reels', p: ['Monthly posts and short videos planned around your offers and seasons, written in the language your customers speak.'] },
-      { h: 'Ads that bring customers', p: ['Facebook and Instagram ad campaigns targeted to your area, with a simple monthly report of what you spent and what you got. Plans range from LKR 15,000 to 40,000 per month; ad budget is paid directly to the platform.'] },
+      { h: 'Ads that bring customers', p: ['Facebook and Instagram ad campaigns targeted to your area, with a simple monthly report of what you spent and what you got. Ad management is part of the Premium package; the ad budget is paid directly to the platform.'] },
     ],
     faqs: [
       { q: 'How long until I see results?', a: 'Google Business Profile improvements often show within weeks. Social media growth usually builds over two to three months of consistent posting.' },

@@ -44,7 +44,7 @@ export const company = {
   ] as { title: string; text: string; icon: IconName; tone: string }[],
   contact: {
     phone: '+94789999786',
-    phoneDisplay: '+94 78 9999 786',
+    phoneDisplay: '+94 78 999 9786',
     whatsapp: '94789999786',
     landline: '+94262227878',
     landlineDisplay: '+94 26 222 7878',
@@ -112,6 +112,8 @@ export type Service = {
   /** Numbers for search engines (LKR). */
   priceMin?: number;
   priceMax?: number;
+  /** Payment plans (ANN = per year, MON = per month), for search engines. */
+  plans?: { unit: 'ANN' | 'MON'; price: number }[];
   priceNote?: string;
   delivery?: string;
   icon: IconName;
@@ -134,12 +136,12 @@ export const rdos = {
   code: 'RDOS',
   full: 'Restaurant Digital Ordering System',
   tagline: 'Your restaurant’s own website, online menu and WhatsApp ordering, all in one package.',
-  poster: '/img/rdos-poster.webp',
+  poster: '/img/rdos-poster.webp?v=2',
   posters: [
-    { lang: 'en', label: 'English', src: '/img/rdos-poster.webp' },
-    { lang: 'ta', label: 'தமிழ்', src: '/img/rdos-poster-ta.webp' },
-    { lang: 'si', label: 'සිංහල', src: '/img/rdos-poster-si.webp' },
-    { lang: 'en-ta', label: 'English + தமிழ்', src: '/img/rdos-poster-mix.webp' },
+    { lang: 'en', label: 'English', src: '/img/rdos-poster.webp?v=2' },
+    { lang: 'ta', label: 'தமிழ்', src: '/img/rdos-poster-ta.webp?v=2' },
+    { lang: 'si', label: 'සිංහල', src: '/img/rdos-poster-si.webp?v=2' },
+    { lang: 'en-ta', label: 'English + தமிழ்', src: '/img/rdos-poster-mix.webp?v=2' },
   ],
   setup: [
     { icon: 'globe', t: 'Restaurant website' },
@@ -207,11 +209,16 @@ export const services: Service[] = [
       'Google Business Profile setup and optimisation',
       'Complete setup, testing and training for your team',
     ],
-    price: 'LKR 5,000 / month',
+    price: 'LKR 45,000 / year or 5,000 / month',
     priceFrom: 'From 5,000/mo',
     priceMin: 5000,
-    priceMax: 5000,
-    priceNote: 'Allowance LKR 45,000 included. No commission on orders, ever.',
+    priceMax: 45000,
+    // LKR 5,000 x 12 = 60,000, so paying for the year saves 15,000. Same full package both ways.
+    plans: [
+      { unit: 'ANN', price: 45000 },
+      { unit: 'MON', price: 5000 },
+    ],
+    priceNote: 'Pay for the year and save LKR 15,000. No commission on orders, ever.',
     delivery: '2–3 days',
     badge: 'Most requested',
     icon: 'order',
@@ -271,16 +278,16 @@ export const services: Service[] = [
     forWho: 'Businesses that are good at what they do, but not yet known.',
     problem: 'Your business is great, but the people nearby do not know it exists.',
     includes: [
-      'Google Business Profile setup',
-      'Monthly social media posts and reels',
-      'Facebook and Instagram ad campaigns',
-      'Monthly results report',
+      'Posts and reels every month, designed and published for you',
+      'Captions, hashtags and page management',
+      'Monthly performance report (Growth and Premium)',
+      'Meta ads and Google Business Profile management (Premium)',
     ],
-    price: 'LKR 15,000 – 40,000 / month',
-    priceFrom: 'From 15,000/mo',
-    priceMin: 15000,
-    priceMax: 40000,
-    priceNote: 'Depends on posts, reels and ad management. Ad budget is paid separately, directly to the platform.',
+    price: 'LKR 14,900 – 49,900 / month',
+    priceFrom: 'From 14,900/mo',
+    priceMin: 14900,
+    priceMax: 49900,
+    priceNote: 'Three packages: Starter, Growth and Premium. Ad budget is paid separately, directly to the platform.',
     icon: 'megaphone',
   },
   {
@@ -576,20 +583,16 @@ export const process = [
 /** Digital Marketing package tiers (service page poster section). */
 export const dmPackages = {
   posters: [
-    { label: 'Starter',  src: '/img/dm-poster-starter.webp'  },
-    { label: 'Growth',   src: '/img/dm-poster-growth.webp'   },
-    { label: 'Premium',  src: '/img/dm-poster-premium.webp'  },
+    { label: 'Starter',  src: '/img/dm-poster-starter.webp?v=2'  },
+    { label: 'Growth',   src: '/img/dm-poster-growth.webp?v=2'   },
+    { label: 'Premium',  src: '/img/dm-poster-premium.webp?v=2'  },
   ],
+  // Same facts as the posters.
   tiers: [
-    { name: 'SMART Starter',  price: 'Rs. 14,900 / month', icon: '📢', tone: '#3b82f6' },
-    { name: 'SMART Growth',   price: 'Rs. 24,000 / month', icon: '📈', tone: '#8b5cf6' },
-    { name: 'SMART Premium',  price: 'Rs. 49,900 / month', icon: '⭐', tone: '#f97316' },
-  ],
-  highlights: [
-    { label: '6 Platforms',              desc: 'Facebook, Instagram, TikTok, YouTube, LinkedIn, Threads' },
-    { label: 'Graphic Design & Reels',   desc: 'Professional posts and promotional videos' },
-    { label: 'Google Business Profile',  desc: 'Setup and management included' },
-  ],
+    { name: 'SMART Starter', price: 'Rs. 14,900 / month', gets: '3 platforms · 6 posts · 4 reels', who: 'For small shops and new businesses', icon: 'megaphone' },
+    { name: 'SMART Growth', price: 'Rs. 24,000 / month', gets: '6 platforms · 12 posts · 12 reels · monthly report', who: 'For restaurants, retail shops and growing businesses', icon: 'chart' },
+    { name: 'SMART Premium', price: 'Rs. 49,900 / month', gets: '6 platforms · 16 posts · 16 reels · Meta ads · Google Business Profile', who: 'For established businesses and companies', icon: 'star' },
+  ] as { name: string; price: string; gets: string; who: string; icon: IconName }[],
 };
 
 export const roadmap = [

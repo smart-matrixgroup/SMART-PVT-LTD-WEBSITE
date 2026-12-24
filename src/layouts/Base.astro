@@ -13,7 +13,7 @@ interface Props {
 }
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
-const ogImage = `${SITE_URL}/og-image.jpg?v=3`;
+const ogImage = `${SITE_URL}/og-image.jpg?v=4`;
 const sameAs = [...Object.values(company.social), company.contact.googleProfileUrl].filter(Boolean);
 
 
@@ -67,7 +67,7 @@ const org = {
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.short },
       ...(s.priceMin
-        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceMin, maxPrice: s.priceMax, priceCurrency: 'LKR' } }
+        ? { priceSpecification: s.plans ? s.plans.map((p) => ({ '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'LKR', unitCode: p.unit })) : { '@type': 'PriceSpecification', minPrice: s.priceMin, maxPrice: s.priceMax, priceCurrency: 'LKR' } }
         : {}),
     })),
   },

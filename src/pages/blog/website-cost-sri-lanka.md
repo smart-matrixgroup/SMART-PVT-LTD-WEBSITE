@@ -18,7 +18,7 @@ It is the first question almost every business owner asks us, and the honest ans
 | Type of website | Typical price (LKR) | Good for |
 |---|---|---|
 | One-page portfolio website | 14,999 – 24,999 | Doctors, lawyers, consultants, freelancers |
-| Restaurant ordering system (RDOS) | 45,000 – 55,000 | Restaurants, cafés, bakeries |
+| Restaurant ordering system (RDOS) | 5,000 a month or 45,000 a year | Restaurants, cafés, bakeries |
 | Multi-page business website | 50,000 – 150,000 | Companies, schools, clinics |
 | Online store or booking system | 100,000 – 250,000+ | Shops selling online, hotels, salons |
 

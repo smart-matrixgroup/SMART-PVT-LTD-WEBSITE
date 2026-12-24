@@ -38,4 +38,4 @@ The best approach for most restaurants is both: apps for new customers, your own
 
 ## Getting started
 
-SMART sets this up as [RDOS](/services/restaurant-ordering), our Restaurant Digital Ordering System: website, QR menu, admin panel, WhatsApp orders and Google Business Profile setup for a one-time LKR 45,000 to 55,000, with no commission on orders.
+SMART sets this up as [RDOS](/services/restaurant-ordering), our Restaurant Digital Ordering System: website, QR menu, admin panel, WhatsApp orders and Google Business Profile setup for LKR 5,000 a month or LKR 45,000 a year, with no commission on orders.

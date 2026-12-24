@@ -222,3 +222,6 @@ html:lang(ta), html:lang(si) {
   --ios: -apple-system, BlinkMacSystemFont, 'Noto Sans Tamil', 'Noto Sans Sinhala', system-ui, sans-serif;
 }
 html:lang(ta) .lang-menu a, html:lang(si) .lang-menu a { font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', 'Noto Sans Sinhala', sans-serif; }
+
+/* long prices (two payment plans) wrap instead of running out of their box */
+.plock .plock-v { white-space: normal; min-width: 0; text-wrap: balance; }
