@@ -180,7 +180,6 @@
  "Do I own my website and domain?": "Website-உம் domain-உம் எனக்குச் சொந்தமா?",
  "Yes. The domain is registered in your name and the website is yours.": "ஆம். Domain உங்கள் பெயரிலேயே பதிவுசெய்யப்படும், website உங்களுடையது.",
  "Is there a commission on restaurant orders?": "Restaurant orders-க்கு commission உண்டா?",
- "No. You pay the one-time setup. Every order and every rupee goes straight to you.": "இல்லை. ஒருமுறை setup கட்டணம் மட்டும். ஒவ்வொரு order-உம் ஒவ்வொரு ரூபாயும் நேராக உங்களுக்கே.",
  "Can I change my menu or prices myself?": "Menu அல்லது விலைகளை நானே மாற்றலாமா?",
  "Yes. The admin panel lets you edit dishes, prices and photos, and mark items sold out, from your phone.": "ஆம். Admin panel மூலம் உங்கள் phone-இலிருந்தே உணவுகள், விலைகள், photos மாற்றலாம், items-ஐ sold out ஆக்கலாம்.",
  "Do you work with businesses outside Sri Lanka?": "இலங்கைக்கு வெளியே உள்ள வியாபாரங்களுடனும் வேலை செய்கிறீர்களா?",
@@ -378,5 +377,6 @@
  "Restaurant website, digital menu, QR codes and WhatsApp ordering, with Google Business Profile setup. One complete package.": "Restaurant website, digital menu, QR codes, WhatsApp ordering, Google Business Profile setup: எல்லாம் ஒரே package-இல்.",
  "Free QR": "இலவச QR",
  "Free QR code maker": "இலவச QR code maker",
- "For your link, WhatsApp, Wi-Fi or Google reviews.": "உங்கள் link, WhatsApp, Wi-Fi அல்லது Google reviews-க்கு."
+ "For your link, WhatsApp, Wi-Fi or Google reviews.": "உங்கள் link, WhatsApp, Wi-Fi அல்லது Google reviews-க்கு.",
+ "No. You pay LKR 45,000 a year or 5,000 a month. Every order and every rupee goes straight to you.": "இல்லை. வருடம் LKR 45,000 அல்லது மாதம் 5,000 மட்டும். ஒவ்வொரு order-உம், ஒவ்வொரு ரூபாயும் நேராக உங்களுக்கே."
 }
