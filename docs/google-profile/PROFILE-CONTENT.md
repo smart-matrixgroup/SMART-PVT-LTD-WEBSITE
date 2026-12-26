@@ -34,15 +34,15 @@ Keep name, address and phone **exactly** the same as the website.
 | Service | Price | Description |
 |---|---|---|
 | Portfolio Website | LKR 14,999 | One-page professional website for doctors, lawyers, teachers, consultants and freelancers. Domain and hosting for the first year, WhatsApp and call buttons, Google Maps and mobile-friendly design. Ready in 5–7 days. Range LKR 14,999–24,999. |
-| RDOS Restaurant Ordering System | LKR 45,000 | RDOS (Restaurant Digital Ordering System): restaurant website, digital menu, admin panel, QR codes (print and digital), WhatsApp ordering, and Google Business Profile setup, with setup, testing and staff training. No commission. Range LKR 45,000–55,000. |
+| RDOS Restaurant Ordering System | LKR 45,000 | RDOS (Restaurant Digital Ordering System): restaurant website, digital menu, admin panel, QR codes (print and digital), WhatsApp ordering, and Google Business Profile setup, with setup, testing and staff training. No commission. LKR 45,000 a year, or LKR 5,000 a month (same full package; the yearly plan saves LKR 15,000). |
 | WhatsApp AI Assistant | LKR 15,000 | Instant replies to prices, hours and common questions, takes orders and bookings, hands over to you when needed. Tamil, Sinhala and English. Range LKR 15,000–45,000 setup plus a small monthly plan. |
-| Digital Marketing | LKR 15,000 | Google Business Profile setup, monthly social media posts and reels, Facebook and Instagram ads with a monthly report. Range LKR 15,000–40,000 per month. |
+| Digital Marketing | LKR 14,900 | Monthly posts and reels designed and published for you, captions and page management. Three packages: Starter LKR 14,900 (3 platforms, 6 posts, 4 reels), Growth LKR 24,000 (6 platforms, 12 posts, 12 reels, monthly report), Premium LKR 49,900 (6 platforms, 16 posts, 16 reels, Meta ads, Google Business Profile). Ad budget is paid separately. Range LKR 14,900–49,900 per month. |
 | Business Websites & Web Apps | LKR 50,000 | Multi-page company websites, booking systems, client portals and dashboards, fast and search friendly. Range LKR 50,000–250,000. |
 | Mobile App Development | LKR 150,000 | Android and iOS apps from idea to Play Store and App Store, one codebase for both. Range LKR 150,000–750,000. |
 | Custom Software, POS & ERP | LKR 100,000 | Point of sale, inventory, HR and ERP systems built around how your business works, with training and support. Range LKR 100,000–1,000,000. |
 | KadaBook Shop Billing App | Free to start | Billing, stock and credit book (kadan) app for Sri Lankan shops in English, Tamil and Sinhala. Coming to Google Play — kadabook.app |
 
-*Google shows one price per service, so use the "from" price; the description gives the range.*
+*Google shows one price per service, so use the "from" price; the description gives the range (RDOS: the yearly price, with the monthly plan in the description).*
 
 ---
 
@@ -51,12 +51,12 @@ Keep name, address and phone **exactly** the same as the website.
 | Product | Category | Price | Image | Button / link |
 |---|---|---|---|---|
 | Portfolio Website | Websites | LKR 14,999 – 24,999 | `product-portfolio-website.jpg` | Learn more → findoursmart.com/services/portfolio-website |
-| RDOS Restaurant Ordering System | Websites | LKR 45,000 – 55,000 | `rdos-poster-en-square.jpg` | …/services/restaurant-ordering |
+| RDOS Restaurant Ordering System | Websites | LKR 45,000 / year or 5,000 / month | `rdos-poster-en-square.jpg` | …/services/restaurant-ordering |
 | Business Website & Web App | Websites | LKR 50,000 – 250,000 | `product-websites-web-apps.jpg` | …/services/websites-web-apps |
 | WhatsApp AI Assistant | Automation | LKR 15,000 – 45,000 | `product-whatsapp-ai.jpg` | …/services/whatsapp-ai |
 | Mobile App | Apps | LKR 150,000 – 750,000 | `product-mobile-apps.jpg` | …/services/mobile-apps |
 | Custom Software / POS | Software | LKR 100,000 – 1,000,000 | `product-custom-software.jpg` | …/services/custom-software |
-| Digital Marketing Plan | Marketing | LKR 15,000 – 40,000 / month | `product-digital-marketing.jpg` | …/services/digital-marketing |
+| Digital Marketing Plan | Marketing | LKR 14,900 – 49,900 / month | `product-digital-marketing.jpg` | …/services/digital-marketing |
 | KadaBook App | Apps | Free to start | `product-kadabook.jpg` | Learn more → kadabook.app |
 
 Product descriptions: use the same text as the Services table.
@@ -64,6 +64,8 @@ Product descriptions: use the same text as the Services table.
 ---
 
 ## 3b. RDOS posters (featured service, Dec 2026)
+
+> **Before uploading:** the `rdos-poster-*` files and the `product-*` images in `images/` were made before the 24 Dec 2026 price change and still show the old prices (RDOS "45,000 – 55,000" / "one-time", marketing "15,000 – 40,000"). Make new ones first, or leave them out.
 
 Files in `images/`: full posters `rdos-poster-en.jpg`, `rdos-poster-ta.jpg`, `rdos-poster-si.jpg`, `rdos-poster-en-ta.jpg`, and square versions `*-square.jpg` (1200×1200, for Products and Posts, where Google crops to a square).
 
@@ -76,7 +78,7 @@ Files in `images/`: full posters `rdos-poster-en.jpg`, `rdos-poster-ta.jpg`, `rd
 
 **RDOS offer text:**
 - Title: RDOS – Restaurant Digital Ordering System
-- Details: Your restaurant's own website, digital menu, QR code menu, admin panel and WhatsApp ordering, plus Google Business Profile setup, staff training and support. One-time complete package from LKR 45,000. No commission on orders.
+- Details: Your restaurant's own website, digital menu, QR code menu, admin panel and WhatsApp ordering, plus Google Business Profile setup, staff training and support. Complete package for LKR 45,000 a year, or LKR 5,000 a month. No commission on orders.
 - Link: https://findoursmart.com/services/restaurant-ordering
 - Button: Order online / Learn more
 

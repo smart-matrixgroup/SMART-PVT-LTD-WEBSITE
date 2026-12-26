@@ -85,6 +85,7 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 ## 5. Content rules
 
 - **Prices are always ranges** (`price`, `priceMin`, `priceMax` in `site.ts`). Never a single fixed price.
+  - The one exception is **RDOS**, the owner's choice: two plans for the same full package, **LKR 45,000 a year or LKR 5,000 a month**. Never call it a one-time price.
 - **Main number**: +94 78 999 9786 (mobile + WhatsApp). Office landline +94 26 222 7878. Never use +94 789 999 687 or +94 786 786 286.
 - **Never show a raw GitHub URL** as visible text. Show the client's domain as the name; the link may point elsewhere until the domain is live.
 - **Reviews**: only real clients, with their permission. Never write fake reviews.
