@@ -1,0 +1,201 @@
+---
+// Free QR code maker. The logic is in src/scripts/free-qr.ts and runs only in the browser.
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_URL, company } from '../data/site';
+
+const types = [
+  { id: 'link', t: 'Website', icon: 'globe', tone: 'blue' },
+  { id: 'whatsapp', t: 'WhatsApp', icon: 'whatsapp', tone: 'wa' },
+  { id: 'review', t: 'Google review', icon: 'star', tone: 'amber' },
+  { id: 'social', t: 'Facebook, Instagram', icon: 'heart', tone: 'pink' },
+  { id: 'wifi', t: 'Wi-Fi', icon: 'grid', tone: 'cyan' },
+  { id: 'phone', t: 'Phone call', icon: 'call', tone: 'violet' },
+] as const;
+const colours = [['#0a1230', 'Navy'], ['#000000', 'Black'], ['#1846d6', 'Blue'], ['#0b7a3b', 'Green'], ['#b91c1c', 'Red'], ['#6d28d9', 'Purple']];
+const uses = [
+  { icon: 'star', tone: 'amber', t: 'Get more Google reviews', d: 'Put it at the counter. Customers scan it and your review page opens.' },
+  { icon: 'whatsapp', tone: 'wa', t: 'Start WhatsApp chats', d: 'Print it on bags, bills or your shop door. No one has to save your number first.' },
+  { icon: 'grid', tone: 'cyan', t: 'Share your Wi-Fi', d: 'Guests scan and connect. No more reading out the password.' },
+] as const;
+const faqs = [
+  { q: 'Is it really free?', a: 'Yes. There is no login, no payment and no SMART watermark on your QR code. You can also use it for your business.' },
+  { q: 'Will my QR code expire?', a: 'No. Your link or number is stored inside the QR code itself, so it keeps working. If you change the link or number later, make a new QR code and print it again.' },
+  { q: 'Do you save what I type?', a: 'No. The QR code is made on your own phone or computer. Your links, numbers and Wi-Fi password are not sent to us. We only count how many QR codes are downloaded.' },
+  { q: 'What size should I print?', a: 'At least 2 × 2 cm for something held in the hand, and about 10 cm wide for a poster read from one metre away. Keep the white border and always test with your phone before printing many.' },
+  { q: 'Which file should I download?', a: 'PNG works for WhatsApp, Facebook, Word and normal printing. SVG is for designers and printing shops, because it stays sharp at any size.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SMART Free QR Code Maker', url: `${SITE_URL}/free-qr`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'LKR' }, provider: { '@type': 'Organization', name: company.legalName, url: SITE_URL } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Page tool title="Free QR Code Maker, No Login | SMART Sri Lanka"
+  description="Make a free QR code for your website, WhatsApp, Google reviews, Wi-Fi or phone number. Add your logo and colour, download for print. No login, never expires."
+  path="/free-qr" h1="Free QR code maker" kicker="Free · No login · Never expires"
+  lede="Choose what it should open, type it in and download. Add your logo and colour if you like."
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Free QR' }]} jsonLd={jsonLd}
+  waText="Hi SMART, I used your free QR maker and I need some help.">
+  <div class="pg-wrap">
+    <div class="fq" data-fq>
+      <form class="pg-card fq-form" novalidate autocomplete="off">
+        <fieldset>
+          <legend>What should the QR open?</legend>
+          <div class="fq-types">
+            {types.map((t, i) => (
+              <label><input type="radio" name="type" value={t.id} checked={i === 0} />
+                <span><i class={`pg-tile tone-${t.tone}`}>{t.id === 'wifi'
+                  ? <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.8a9 9 0 0 1 12 0M9.2 16.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="12" cy="19.6" r=".6" fill="currentColor"/></svg>
+                  : <Icon name={t.icon} size={19} stroke={2.1} />}</i>{t.t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="fq-fields" data-fq-for="link"><label>Your website link<input name="link" type="url" inputmode="url" placeholder="yourshop.lk" /></label></div>
+        <div class="fq-fields" data-fq-for="whatsapp" hidden>
+          <label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="077 123 4567" /></label>
+          <label><span>First message <em>Optional</em></span><input name="wamsg" maxlength="200" placeholder="Hi, I would like to order" /></label>
+        </div>
+        <div class="fq-fields" data-fq-for="review" hidden>
+          <label>Your Google review link<input name="review" type="url" inputmode="url" placeholder="g.page/r/…/review" /></label>
+          <p class="fq-help">To find it, open your Google Business Profile, tap “Ask for reviews” and copy the link.</p>
+        </div>
+        <div class="fq-fields" data-fq-for="social" hidden><label>Your page link<input name="social" type="url" inputmode="url" placeholder="facebook.com/yourshop" /></label></div>
+        <div class="fq-fields" data-fq-for="wifi" hidden>
+          <label>Wi-Fi name<input name="ssid" maxlength="32" autocapitalize="off" spellcheck="false" placeholder="Exactly as it shows on your phone" /></label>
+          <label data-fq-pass>Wi-Fi password<input name="wpass" maxlength="63" autocapitalize="off" autocorrect="off" spellcheck="false" /></label>
+          <label>Security<select name="sec"><option value="WPA">WPA / WPA2 (most routers)</option><option value="WEP">WEP (old routers)</option><option value="nopass">No password</option></select></label>
+        </div>
+        <div class="fq-fields" data-fq-for="phone" hidden><label>Phone number<input name="phone" type="tel" inputmode="tel" placeholder="077 123 4567" /></label></div>
+
+        <fieldset class="fq-look">
+          <legend>Make it yours</legend>
+          <div class="fq-row">
+            <div><b>Colour</b>
+              <div class="fq-colours">
+                {colours.map(([c, n]) => <button type="button" data-fq-colour={c} style={`--c:${c}`} aria-label={n} title={n}></button>)}
+                <label class="fq-pick" title="Your own colour"><input type="color" name="colour" value="#0a1230" aria-label="Your own colour" /></label>
+              </div>
+            </div>
+            <div><b>Shape</b>
+              <div class="fq-shapes">
+                {[['square', 'Square'], ['soft', 'Soft'], ['dots', 'Dots']].map(([v, n], i) => <label><input type="radio" name="shape" value={v} checked={i === 0} /><span>{n}</span></label>)}
+              </div>
+            </div>
+          </div>
+          <label><span>Text under the QR <em>Optional</em></span><input name="caption" maxlength="32" placeholder="Scan to order" /></label>
+          <div class="fq-logo">
+            <label class="fq-file"><input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" /><span data-fq-logoname>Add your logo</span></label>
+            <button type="button" class="fq-clear" data-fq-nologo hidden>Remove logo</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="fq-out">
+        <div class="pg-card fq-preview">
+          <div class="fq-paper"><canvas data-fq-canvas width="720" height="720" role="img" aria-label="Sample QR code"></canvas><span class="fq-sample">Sample</span></div>
+          <p class="fq-msg" data-fq-msg role="status">Paste your link to make your QR code.</p>
+          <button type="button" class="pg-btn pg-btn-fill" data-fq-dl="png" disabled>Download PNG</button>
+          <div class="fq-more">
+            <button type="button" class="fq-second" data-fq-share hidden disabled>Share</button>
+            <button type="button" class="fq-second" data-fq-dl="svg" disabled>SVG for printing shops</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="pg-sec">
+      <div class="pg-sec-head"><h2>Three good places to use it</h2></div>
+      <div class="pg-grid-3">
+        {uses.map((u) => <article class="pg-card pg-feature"><span class={`pg-tile tone-${u.tone}`}>{u.icon === 'grid'
+          ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.8a9 9 0 0 1 12 0M9.2 16.4a4.2 4.2 0 0 1 5.6 0"/><circle cx="12" cy="19.6" r=".6" fill="currentColor"/></svg>
+          : <Icon name={u.icon} size={22} stroke={2} />}</span><h3>{u.t}</h3><p>{u.d}</p></article>)}
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <a class="fq-rdos" href="/services/restaurant-ordering">
+        <img src="/img/svc/restaurant-ordering.svg" width="88" height="88" alt="" loading="lazy" />
+        <span><b>Own a restaurant? Put your whole menu behind a QR.</b>
+          <small>With RDOS, customers scan the table QR, see your menu with photos and order on WhatsApp. From LKR 5,000 a month, no commission.</small></span>
+        <em>See RDOS <Icon name="chev" size={16} stroke={2.6} /></em>
+      </a>
+    </section>
+
+    <section class="pg-sec">
+      <div class="pg-sec-head"><h2>Questions people ask</h2></div>
+      <div class="pg-faq">{faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+  </div>
+</Page>
+
+<script>import '../scripts/free-qr';</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .fq { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 24px; align-items: start; }
+  .fq-form { display: grid; gap: 26px; padding: 32px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; }
+  legend { padding: 0; margin-bottom: 14px; font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+  .fq-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fq-types label { position: relative; }
+  .fq-types input, .fq-shapes input, .fq-file input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .fq-types span { display: flex; align-items: center; gap: 10px; height: 100%; min-height: 60px; padding: 10px 12px; border-radius: 16px; font-size: 15px; line-height: 1.25; font-weight: 600; background: #f4f7fd; box-shadow: inset 0 0 0 1px #dbe3f2; transition: box-shadow 0.2s, background-color 0.2s; }
+  .fq-types .pg-tile { flex: none; width: 36px; height: 36px; margin: 0; }
+  .fq-types input:checked + span { background: #eef3ff; box-shadow: inset 0 0 0 2px #2563ff; }
+  .fq-types input:focus-visible + span, .fq-shapes input:focus-visible + span, .fq-file:focus-within { outline: 2px solid #48d6ff; outline-offset: 2px; }
+  .fq-fields { display: grid; gap: 16px; }
+  .fq-fields label, .fq-look > label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: #36405e; }
+  label em { display: inline; font-style: normal; font-weight: 500; color: #6b7794; }
+  .fq-fields input, .fq-fields select, .fq-look > label input { width: 100%; min-width: 0; font: inherit; font-size: 16px; font-weight: 500; color: #0a1230; padding: 14px; border-radius: 14px; border: 0; background: #f4f7fd; box-shadow: inset 0 0 0 1px #dbe3f2; }
+  .fq-fields input::placeholder, .fq-look > label input::placeholder { color: #6b7794; opacity: 1; }
+  .fq-fields input:focus, .fq-fields select:focus, .fq-look > label input:focus { outline: none; background: #fff; box-shadow: inset 0 0 0 2px #2563ff; }
+  .fq-help { margin: -6px 0 0 !important; font-size: 14px; line-height: 1.5; color: var(--mut) !important; }
+  .fq-look { padding-top: 26px; border-top: 1px solid var(--line); }
+  .fq-look legend { float: left; margin: 0; } .fq-look legend + * { clear: both; }
+  .fq-row { display: flex; flex-wrap: wrap; gap: 18px 36px; }
+  .fq-row b { display: block; margin-bottom: 8px; font-size: 14.5px; font-weight: 600; color: #36405e; }
+  .fq-colours { display: flex; gap: 8px; }
+  .fq-colours button { width: 36px; height: 36px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #dbe3f2; cursor: pointer; }
+  .fq-colours button[aria-pressed='true'] { box-shadow: 0 0 0 2px #2563ff; }
+  .fq-colours button:focus-visible { outline: 2px solid #48d6ff; outline-offset: 3px; }
+  .fq-pick { position: relative; width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(#ef4444, #f59e0b, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444); overflow: hidden; }
+  .fq-pick:focus-within { outline: 2px solid #48d6ff; outline-offset: 3px; }
+  .fq-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .fq-shapes { display: flex; padding: 3px; border-radius: 12px; background: #eaf0fb; }
+  .fq-shapes label { position: relative; }
+  .fq-shapes span { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: #46527a; }
+  .fq-shapes input:checked + span { background: #fff; color: #0a1230; box-shadow: 0 2px 8px -3px rgba(10,18,48,0.35); }
+  .fq-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .fq-file { position: relative; display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 14px; font-size: 15px; font-weight: 600; color: #1846d6; background: #eef3ff; overflow: hidden; }
+  .fq-clear { border: 0; background: none; padding: 10px 4px; font: inherit; font-size: 15px; font-weight: 600; color: #b42318; cursor: pointer; }
+
+  .fq-out { position: sticky; top: 84px; }
+  .fq-preview { display: grid; gap: 14px; padding: 24px; }
+  .fq-paper { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .fq-paper canvas { display: block; width: 100%; height: auto; opacity: 0.16; transition: opacity 0.3s; }
+  .fq-sample { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 22px; color: #46527a; }
+  .fq[data-ready] canvas { opacity: 1; } .fq[data-ready] .fq-sample { display: none; }
+  .fq-msg { margin: 0 !important; min-height: 3em; font-size: 15px; line-height: 1.5; text-align: center; color: var(--mut) !important; text-wrap: balance; }
+  .fq-msg.bad { color: #b42318 !important; font-weight: 600; }
+  .fq-preview button { border: 0; cursor: pointer; font-family: inherit; }
+  .fq-preview button:disabled { cursor: not-allowed; color: #6b7794 !important; background: #e6ecf7; box-shadow: none; }
+  .fq-more { display: flex; gap: 10px; }
+  .fq-second { flex: 1; height: 46px; padding: 0 12px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: #1846d6; background: #eef3ff; white-space: nowrap; }
+
+  .fq-rdos { display: flex; align-items: center; gap: 24px; padding: 28px 32px; border-radius: 26px; text-decoration: none; color: #fff !important; background: radial-gradient(90% 160% at 100% 0%, rgba(72,214,255,0.3), transparent 60%), linear-gradient(130deg, #0a1236, #1846d6); }
+  .fq-rdos img { flex: none; width: 88px; height: 88px; object-fit: contain; }
+  .fq-rdos b { display: block; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.25; letter-spacing: -0.025em; }
+  .fq-rdos small { display: block; margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: rgba(255,255,255,0.82); }
+  .fq-rdos em { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; height: 46px; padding: 0 20px; border-radius: 999px; font-style: normal; font-weight: 600; font-size: 15px; color: #0a1236; background: #fff; }
+
+  @media (max-width: 900px) {
+    .fq { grid-template-columns: minmax(0, 1fr); }
+    .fq-out { position: static; }
+    .fq-form { padding: 20px; gap: 22px; }
+    .fq-paper { width: min(300px, 100%); margin-inline: auto; }
+    .fq-rdos { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; } .fq-rdos em { margin: 0; }
+  }
+  @media (max-width: 560px) { .fq-types { grid-template-columns: 1fr 1fr; } .fq-types span { font-size: 14.5px; padding: 10px; } }
+</style>

@@ -41,7 +41,7 @@ if (process.argv.includes('--extract')) {
     if (!f.endsWith('.html')) continue;
     const rel = f.slice(DIST.length).replace(/\.html$/, '').replace(/\/index$/, '');
     if (['/index', '/ta', '/si', '/404', '/review', ''].includes(rel) || rel.startsWith('/google')) continue;
-    const pr = rel.startsWith('/services') || rel === '/software-company-trincomalee' ? '0.8' : rel.startsWith('/blog') ? '0.7' : '0.3';
+    const pr = rel.startsWith('/services') || rel === '/free-qr' || rel === '/software-company-trincomalee' ? '0.8' : rel.startsWith('/blog') ? '0.7' : '0.3';
     pages.push([`${SITE}${rel}`, pr, '']);
   }
   writeFileSync(`${DIST}/sitemap-0.xml`, '<?xml version="1.0" encoding="UTF-8"?>'

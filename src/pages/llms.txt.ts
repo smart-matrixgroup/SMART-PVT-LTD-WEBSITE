@@ -28,6 +28,7 @@ export function GET() {
     '## More',
     '',
     `- [Software company in Trincomalee](${SITE_URL}/software-company-trincomalee)`,
+    `- [Free QR code maker](${SITE_URL}/free-qr): free, no login, codes never expire`,
     `- [Blog and guides](${SITE_URL}/blog)`,
     `- [Privacy policy](${SITE_URL}/privacy-policy)`,
     `- [Terms](${SITE_URL}/terms)`,

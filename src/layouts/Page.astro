@@ -29,10 +29,12 @@ interface Props {
   h1Sub?: string;
   /** Real pixel size of `art`, so the page does not jump while it loads. */
   artSize?: [number, number];
+  /** Page that is itself a tool: short hero without buttons, so the tool starts near the top. */
+  tool?: boolean;
   /** Case-study hero: live screenshot in a browser frame + phone. */
   shot?: { img: string; phone?: string; label: string; url?: string };
 }
-const { title, description, path, h1, h1Sub, artSize = [1200, 800], shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
+const { title, description, path, h1, h1Sub, tool = false, artSize = [1200, 800], shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
   waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
 const c = company.contact;
 const breadcrumbLd = {
@@ -51,6 +53,7 @@ const year = new Date().getFullYear();
       </a>
       <nav aria-label="Main" class="pg-links">
         <a href="/#services">Services</a>
+        <a href="/free-qr" aria-current={path === '/free-qr' ? 'page' : undefined}>Free QR</a>
         <a href="/work" aria-current={path.startsWith('/work') ? 'page' : undefined}>Work</a>
         <a href="/software-company-trincomalee">About</a>
         <a href="/blog" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
@@ -59,7 +62,7 @@ const year = new Date().getFullYear();
       <a class="pg-cta" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> <span>WhatsApp</span></a>
     </header>
 
-    <section class:list={['pg-hero', { 'pg-hero-cs': shot, 'pg-h1-long': shot && h1.length > 15 }]}>
+    <section class:list={['pg-hero', { 'pg-hero-tool': tool, 'pg-hero-cs': shot, 'pg-h1-long': shot && h1.length > 15 }]}>
       <div class="pg-hero-bg" aria-hidden="true"><span class="pg-orb o1"></span><span class="pg-orb o2"></span></div>
       <div class="pg-wrap pg-hero-in">
         <div class="pg-hero-copy">
@@ -71,10 +74,10 @@ const year = new Date().getFullYear();
           {kicker && <p class="pg-kicker"><span class="pg-dot"></span>{kicker}</p>}
           <h1>{h1}{h1Sub && <span class="pg-h1-sub">{h1Sub}</span>}</h1>
           {lede && <p class="pg-lede">{lede}</p>}
-          <div class="pg-hero-cta">
+          {!tool && <div class="pg-hero-cta">
             <a class="pg-btn pg-btn-fill" href={waLink(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> Chat on WhatsApp</a>
             <a class="pg-btn pg-btn-ghost" href={`tel:${c.phone}`}><Icon name="call" size={18} /> {c.phoneDisplay}</a>
-          </div>
+          </div>}
         </div>
         {shot && (
           <div class="pg-shot">
@@ -147,6 +150,7 @@ const year = new Date().getFullYear();
             <li><a href="/">Home</a></li>
             <li><a href="/software-company-trincomalee">Software company in Trincomalee</a></li>
             <li><a href="/work">Our work and case studies</a></li>
+            <li><a href="/free-qr">Free QR code maker</a></li>
             <li><a href="/blog">Blog and guides</a></li>
             <li><a href={c.googleReviewUrl} target="_blank" rel="noopener">Review us on Google</a></li>
             <li><a href="/privacy-policy">Privacy policy</a></li>
@@ -268,6 +272,12 @@ const year = new Date().getFullYear();
     .pg-facts { grid-template-columns: 1fr 1fr; }
     .pg-lede { font-size: 16.5px; }
   }
+
+  .pg-hero-tool { padding: 40px 0 44px; }
+  .pg-hero-tool .pg-hero-in { grid-template-columns: 1fr; }
+  .pg-hero-tool .pg-lede { margin-top: 14px; }
+  .pg-hero-tool + .pg-main { padding-top: 32px; }
+  @media (max-width: 860px) { .pg-hero-tool { padding: 24px 0 26px; } .pg-hero-tool .pg-crumbs { margin-bottom: 14px; } .pg-hero-tool + .pg-main { padding-top: 20px; } }
 
   /* body */
   .pg-main { padding: 64px 0 80px; }

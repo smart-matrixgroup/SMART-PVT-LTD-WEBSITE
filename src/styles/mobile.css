@@ -737,3 +737,12 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 
 .m-go { flex: none; }
 .m-kb .m-kb-copy > b { color: #fff; }
+
+/* Free QR card on the home tab */
+.m-fqr { display: flex; align-items: center; gap: 14px; margin: 14px 16px 0; padding: 14px 16px; border-radius: 22px; background: var(--cell); box-shadow: var(--card-sh); color: var(--label); transition: transform 0.25s var(--ease-ios); }
+.m-fqr:active { transform: scale(0.97); }
+.m-fqr .t3d { flex: none; }
+.m-fqr-t { flex: 1; min-width: 0; }
+.m-fqr-t b { display: block; font-family: var(--display); font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+.m-fqr-t small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--label-2); }
+.m-fqr-new { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #04122e; background: linear-gradient(120deg, #9fe7ff, #48d6ff); }
