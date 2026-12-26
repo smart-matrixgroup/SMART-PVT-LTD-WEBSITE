@@ -982,5 +982,5 @@
   .nav .nav-links a { padding-inline: 9px; font-size: 14.5px; white-space: nowrap; }
   .nav .nav-links li:nth-child(3) { display: none; }
 }
-@media (max-width: 1120px) { .nav .nav-links li:nth-child(5), .nav .nav-word { display: none; } }
+@media (max-width: 1200px) { .nav .nav-links li:nth-child(5), .nav .nav-word { display: none; } }
 @media (max-width: 980px) { .nav .nav-links li:nth-child(7), .nav .nav-links li:nth-child(4) { display: none; } }
