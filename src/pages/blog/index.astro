@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import ServiceArt from '../../components/ServiceArt.astro';
 import { services } from '../../data/site';
 const posts = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('./*.md', { eager: true }))
+  .map((p) => ({ ...p, url: p.url.replace(/\.html$/, '') })) // build.format 'file' adds .html; pages live without it
   .sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date));
 const nice = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const tag = (id: string) => services.find((s) => s.id === id)?.name ?? 'Guide';

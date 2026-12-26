@@ -6,12 +6,13 @@ import Icon from '../components/Icon.astro';
 import ServiceArt from '../components/ServiceArt.astro';
 import { SITE_URL, company, services, waLink } from '../data/site';
 const { frontmatter, url, headings = [] } = Astro.props;
-const path = url;
+const path = url.replace(/\.html$/, ''); // build.format 'file' adds .html; the page lives without it
 const svc = services.find((s) => s.id === frontmatter.service);
 const nice = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const toc = headings.filter((h: { depth: number }) => h.depth === 2);
-const all = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('../pages/blog/*.md', { eager: true }));
-const more = all.filter((p) => p.url !== url).sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date)).slice(0, 3);
+const all = Object.values(import.meta.glob<{ frontmatter: any; url: string }>('../pages/blog/*.md', { eager: true }))
+  .map((p) => ({ ...p, url: p.url.replace(/\.html$/, '') }));
+const more = all.filter((p) => p.url !== path).sort((a, b) => +new Date(b.frontmatter.date) - +new Date(a.frontmatter.date)).slice(0, 3);
 const words = (await Astro.slots.render('default')).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const mins = Math.max(2, Math.round(words / 200));
 const ld = {
