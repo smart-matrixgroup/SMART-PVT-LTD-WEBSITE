@@ -202,6 +202,7 @@ const year = new Date().getFullYear();
   .pg-orb.o1 { width: 520px; height: 520px; right: -120px; top: -160px; background: #2563ff; }
   .pg-orb.o2 { width: 380px; height: 380px; left: -140px; bottom: -220px; background: #48d6ff; opacity: 0.25; animation-delay: -7s; }
   @keyframes pg-drift { 50% { transform: translate(30px, 24px) scale(1.06); } }
+  @media (max-width: 860px) { .pg-orb { animation: none; filter: blur(48px); } }
   .pg-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
   .pg-crumbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 22px; padding: 0; font-size: 14px; color: rgba(238,242,249,0.6); }
   .pg-crumbs li + li::before { content: '›'; margin-right: 6px; opacity: 0.6; }

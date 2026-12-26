@@ -205,7 +205,16 @@ function initOrbit(root: HTMLElement) {
   stage.addEventListener('focusin', hoverOn);
   stage.addEventListener('focusout', hoverOff);
 
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
+  // The loop only runs while the orbit is on screen (it is hidden on phones), so it costs nothing elsewhere.
+  let running = false, started = false;
+  const run = () => {
+    if (running || !started || !visible || document.hidden) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(stage);
+  document.addEventListener('visibilitychange', run);
 
   // Bring one service to the front of the orbit (driven by the problem picker).
   let focusAngle: number | null = null;
@@ -251,9 +260,10 @@ function initOrbit(root: HTMLElement) {
         el.style.filter = depth < -0.35 ? `blur(${(-depth - 0.35) * 2.2}px)` : '';
       }
     }
-    requestAnimationFrame(frame);
+    if (visible && !document.hidden) requestAnimationFrame(frame);
+    else running = false;
   };
-  setTimeout(() => requestAnimationFrame((t) => ((last = t), frame(t))), 500);
+  setTimeout(() => { started = true; run(); }, 500);
 }
 
 function initPicker(root: HTMLElement) {
@@ -309,19 +319,28 @@ function initPicker(root: HTMLElement) {
   stage.addEventListener('click', stopAuto);
 
   // Until someone interacts, walk through the problems so the hero explains itself.
-  let visible = true;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(picker);
+  // The loop stops while the picker is off screen or hidden (phones) and picks up where it was.
+  let visible = true, ticking = false, started = false;
   const tick = (now: number) => {
     if (auto && visible && !document.hidden) {
       const p = (now - t0) / CYCLE;
       if (p >= 1) pick((idx + 1) % chips.length);
       else card.style.setProperty('--prog', p.toFixed(3));
-    } else if (auto) t0 = now - (Number(card.style.getPropertyValue('--prog')) || 0) * CYCLE;
-    if (auto) requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
+    } else ticking = false;
   };
+  const resume = () => {
+    if (ticking || !started || !auto || !visible || document.hidden) return;
+    ticking = true;
+    t0 = performance.now() - (Number(card.style.getPropertyValue('--prog')) || 0) * CYCLE;
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; resume(); }).observe(picker);
+  document.addEventListener('visibilitychange', resume);
   setTimeout(() => {
     pick(0);
-    if (auto) requestAnimationFrame(tick);
+    started = true;
+    resume();
   }, 1400);
 }
 

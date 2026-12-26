@@ -159,5 +159,7 @@ const graph = [org, website, ...jsonLd];
     )}
     <Christmas />
     <slot />
+    {/* Pause endless animations while their block is off screen: they cost paint time on phones. */}
+    <script is:inline>(function(){if(!('IntersectionObserver'in window)||!document.getAnimations)return;var seen=new WeakSet(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})},{rootMargin:'150px 0px'});function scan(){document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.target;if(!t||!t.closest||t.closest('nav,.nav,.m-top,.m-tabbar'))return;var b=t.closest('.m-tab > *')||t.closest('section,footer')||t;if(!seen.has(b)){seen.add(b);io.observe(b)}})}addEventListener('load',function(){scan();setTimeout(scan,2500)})})();</script>
   </body>
 </html>

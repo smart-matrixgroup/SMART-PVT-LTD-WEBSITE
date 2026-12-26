@@ -44,6 +44,8 @@ a { color: inherit; }
   .mobile { display: block; }
 }
 
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

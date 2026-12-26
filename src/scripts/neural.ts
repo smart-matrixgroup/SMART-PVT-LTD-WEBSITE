@@ -190,7 +190,6 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   }, { passive: true });
 
   let visible = true;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
 
   const t0 = performance.now();
   const render = (now: number) => {
@@ -220,9 +219,14 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
     render(t0 + 4000);
     return;
   }
+  // Stops while the hero is scrolled away or the tab is hidden, and starts again when it is back.
+  let running = false;
   const loop = (now: number) => {
-    if (visible && !document.hidden) render(now);
-    requestAnimationFrame(loop);
+    if (visible && !document.hidden) { render(now); requestAnimationFrame(loop); }
+    else running = false;
   };
-  requestAnimationFrame(loop);
+  const run = () => { if (!running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
+  document.addEventListener('visibilitychange', run);
+  run();
 }
