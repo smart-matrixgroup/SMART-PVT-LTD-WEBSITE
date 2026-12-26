@@ -31,10 +31,12 @@ interface Props {
   artSize?: [number, number];
   /** Page that is itself a tool: short hero without buttons, so the tool starts near the top. */
   tool?: boolean;
+  /** Own share card for this page (1200 x 630 JPG in /public). Without it the SMART visiting card is used. */
+  ogImage?: { src: string; alt: string };
   /** Case-study hero: live screenshot in a browser frame + phone. */
   shot?: { img: string; phone?: string; label: string; url?: string };
 }
-const { title, description, path, h1, h1Sub, tool = false, artSize = [1200, 800], shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
+const { title, description, path, h1, h1Sub, tool = false, ogImage, artSize = [1200, 800], shot, kicker, lede, crumbs, jsonLd = [], artId, art, badge, facts = [],
   waText = 'Hi SMART, I would like to talk about a project.' } = Astro.props;
 const c = company.contact;
 const breadcrumbLd = {
@@ -44,7 +46,7 @@ const breadcrumbLd = {
 };
 const year = new Date().getFullYear();
 ---
-<Base title={title} description={description} path={path} jsonLd={[breadcrumbLd, ...jsonLd]}>
+<Base title={title} description={description} path={path} ogImage={ogImage} jsonLd={[breadcrumbLd, ...jsonLd]}>
   <div class="pg">
     <header class="pg-nav">
       <a href="/" class="pg-brand" aria-label="SMART home">
