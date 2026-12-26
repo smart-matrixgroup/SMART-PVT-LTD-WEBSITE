@@ -1,234 +1,80 @@
 ---
-// Quiet Christmas touch: a thin strand of warm lights, two small ornaments and a short greeting.
-// Switches itself on from 1 December to 6 January (visitor's clock). Test any time with ?xmas=1,
-// turn off with ?xmas=0. Everything is hidden unless <html> has the "xmas" class.
+// Soft falling snow, nothing else. On from 1 December to 6 January (visitor's clock).
+// Test any time with ?xmas=1, turn off with ?xmas=0. Off for visitors who prefer reduced motion.
 ---
-<script is:inline>
-  (function () {
-    var q = location.search, d = new Date(), m = d.getMonth(), t = d.getDate();
-    var on = m === 11 || (m === 0 && t <= 6);
-    if (/[?&]xmas=1/.test(q)) on = true;
-    if (/[?&]xmas=0/.test(q)) on = false;
-    if (on) document.documentElement.classList.add('xmas');
-  })();
-</script>
+<canvas id="xm-snow" aria-hidden="true" hidden></canvas>
 
-<div class="xm" id="xm" aria-hidden="true">
-  <svg class="xm-wire" id="xm-wire"></svg>
-  <div class="xm-bulbs" id="xm-bulbs"></div>
-  <div class="xm-orns" id="xm-orns"></div>
-</div>
-
-<div class="xm-toast" id="xm-toast" role="status">
-  <span class="xm-toast-orn" aria-hidden="true"><i class="xm-ball xm-red xm-band"></i></span>
-  <div class="xm-toast-txt">
-    <b>Merry Christmas</b>
-    <span>And a happy New Year 2027 from all of us at SMART!</span>
-  </div>
-  <button class="xm-x" type="button" aria-label="Close">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-  </button>
-</div>
-
-<style is:global>
-  .xm, .xm-toast { display: none; }
-  html.xmas .xm { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 49; pointer-events: none; }
-  html.xmas .xm-toast { display: flex; }
-
-  /* garland */
-  .xm-wire { position: absolute; top: 0; left: 0; overflow: visible; }
-  .xm-wire path { fill: none; stroke: rgba(226, 186, 92, 0.32); stroke-width: 1; }
-  .xm-bulb {
-    position: absolute; width: 5px; height: 8px; margin: 0 0 0 -2.5px; border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
-    background: radial-gradient(circle at 40% 35%, #fff 0 18%, var(--b) 55%); box-shadow: 0 0 10px 1px var(--g);
-    transform-origin: 50% 0; animation: xm-twinkle var(--tw, 2.4s) ease-in-out var(--dl, 0s) infinite alternate;
-  }
-  .xm-bulb::before { content: ''; position: absolute; left: 1px; right: 1px; top: -3px; height: 4px; border-radius: 1px; background: linear-gradient(#f4d991, #9a7426); }
-  @keyframes xm-twinkle { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
-
-  /* ornaments: .xm-orn (drop in) > .xm-sw (idle sway) > .xm-kk (tap kick) */
-  .xm-orn { position: absolute; top: 0; width: 0; transform-origin: 50% 0; animation: xm-drop 1.5s cubic-bezier(0.34, 1.4, 0.5, 1) var(--dl, 0s) both; }
-  .xm-sw { transform-origin: 50% 0; animation: xm-sway var(--t, 5s) ease-in-out var(--ph, 0s) infinite alternate; }
-  .xm-kk { transform-origin: 50% 0; }
-  .xm-kk.kick { animation: xm-kick 1.9s cubic-bezier(0.3, 0.6, 0.3, 1); }
-  .xm-str { position: absolute; left: -0.5px; top: 0; width: 1px; height: var(--len); background: linear-gradient(rgba(226, 186, 92, 0.35), rgba(240, 205, 120, 0.95)); }
-  .xm-hang { position: absolute; top: var(--len); left: calc(var(--d) / -2); width: var(--d); pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .xm-hang::before { /* loop */
-    content: ''; position: absolute; left: 50%; top: -5px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
-    border: 1.4px solid #e8c66f; box-sizing: border-box;
-  }
-  .xm-cap {
-    position: relative; display: block; width: 32%; height: calc(var(--d) * 0.14); min-height: 4px; margin: 0 auto -1px; border-radius: 2px 2px 1px 1px;
-    background: linear-gradient(90deg, #8a651c, #f6dc8e 35%, #fff4cf 50%, #c9a03f 70%, #7a5714); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
-  @keyframes xm-drop { 0% { transform: translateY(calc(-1 * (var(--len) + var(--d) + 60px))); opacity: 0; } 15% { opacity: 1; } 100% { transform: none; opacity: 1; } }
-  @keyframes xm-sway { 0% { rotate: calc(var(--a, 4deg) * -1); } 100% { rotate: var(--a, 4deg); } }
-  @keyframes xm-kick { 0% { rotate: 0deg; } 14% { rotate: 9deg; } 34% { rotate: -6deg; } 52% { rotate: 4deg; } 70% { rotate: -2deg; } 86% { rotate: 1deg; } 100% { rotate: 0deg; } }
-
-  /* glass ball */
-  .xm-ball {
-    --c1: #ff6b7d; --c2: #c8102e; --c3: #4a000c; --glow: rgba(214, 24, 56, 0.55);
-    position: relative; display: block; width: var(--d, 40px); height: var(--d, 40px); border-radius: 50%; overflow: hidden;
-    background:
-      radial-gradient(circle at 31% 27%, rgba(255, 255, 255, 0.95) 0 3.5%, rgba(255, 255, 255, 0.42) 8%, transparent 21%),
-      radial-gradient(circle at 72% 80%, rgba(255, 255, 255, 0.22), transparent 30%),
-      radial-gradient(circle at 42% 40%, var(--c1) 0%, var(--c2) 52%, var(--c3) 100%);
-    box-shadow: inset -5px -7px 14px rgba(0, 0, 0, 0.42), inset 3px 3px 8px rgba(255, 255, 255, 0.16), 0 10px 26px -6px var(--glow), 0 0 30px -8px var(--glow);
-  }
-  .xm-ball::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
-  .xm-gold { --c1: #fff0bd; --c2: #d4a537; --c3: #5c3f08; --glow: rgba(226, 178, 64, 0.55); }
-  .xm-blue { --c1: #8fbaff; --c2: #2563ff; --c3: #071a5c; --glow: rgba(37, 99, 255, 0.6); }
-  .xm-silver { --c1: #ffffff; --c2: #b8c3d8; --c3: #3d4860; --glow: rgba(190, 205, 235, 0.5); }
-  .xm-emerald { --c1: #7debb3; --c2: #0f7a4b; --c3: #032617; --glow: rgba(20, 160, 95, 0.5); }
-  .xm-band::after { /* gold belt around the middle */
-    background: linear-gradient(180deg, transparent 43%, #6f4f12 43.5%, #f7dd92 47%, #fff3c9 50%, #c79c3a 54%, #6f4f12 57%, transparent 57.5%);
-    border-radius: 50%; transform: perspective(60px) rotateX(18deg);
-  }
-  .xm-glitter::after { /* fine sparkle dust */
-    background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 1.1px), radial-gradient(rgba(255, 236, 170, 0.6) 0.6px, transparent 1.1px);
-    background-size: 6px 6px, 9px 9px; background-position: 0 0, 3px 4px; mix-blend-mode: screen;
-    -webkit-mask: radial-gradient(circle at 60% 70%, #000 30%, transparent 75%); mask: radial-gradient(circle at 60% 70%, #000 30%, transparent 75%);
-    animation: xm-glint 3.2s linear infinite;
-  }
-  @keyframes xm-glint { to { background-position: 6px 6px, -6px 13px; } }
-  .xm-hang:hover .xm-ball { filter: brightness(1.12); }
-
-  /* greeting */
-  .xm-toast {
-    position: fixed; left: 28px; bottom: 28px; z-index: 60; align-items: center; gap: 14px; max-width: 400px; padding: 14px 14px 14px 16px;
-    border-radius: 22px; color: #fff; font-family: var(--body);
-    background: linear-gradient(140deg, rgba(20, 30, 66, 0.9), rgba(8, 12, 32, 0.92)); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(232, 198, 111, 0.28) inset, 0 0 40px -12px rgba(214, 165, 55, 0.35);
-    opacity: 0; transform: translateY(26px) scale(0.96); filter: blur(6px); pointer-events: none;
-    transition: opacity 0.7s var(--ease-out), transform 0.9s cubic-bezier(0.34, 1.4, 0.5, 1), filter 0.7s var(--ease-out);
-  }
-  .xm-toast.show { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-  .xm-toast-orn { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 56px; }
-  .xm-toast-orn::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 14px; background: linear-gradient(transparent, #e8c66f); }
-  .xm-toast-orn .xm-ball { --d: 38px; margin-top: 10px; animation: xm-bob 3.4s ease-in-out infinite; transform-origin: 50% -10px; }
-  @keyframes xm-bob { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
-  .xm-toast-txt { display: grid; gap: 3px; min-width: 0; }
-  .xm-toast-txt b {
-    font-family: var(--display); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;
-    background: linear-gradient(100deg, #f4d483 0%, #fff6d8 22%, #d4a537 45%, #fff1c2 62%, #e7bd5c 100%); background-size: 220% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent; animation: xm-shine 4.5s linear infinite;
-  }
-  @keyframes xm-shine { to { background-position: -220% 0; } }
-  .xm-toast-txt span { font-size: 13.5px; line-height: 1.4; color: rgba(225, 232, 248, 0.82); }
-  .xm-x {
-    flex: none; align-self: flex-start; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; cursor: pointer;
-    color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.08); transition: background 0.2s, color 0.2s;
-  }
-  .xm-x:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
-
-  @media (max-width: 860px) {
-    .xm-toast { left: 12px; right: 12px; bottom: calc(102px + env(safe-area-inset-bottom)); max-width: none; padding: 12px 12px 12px 12px; border-radius: 20px; }
-    .xm-toast-txt b { font-size: 18px; }
-    .xm-toast-txt span { font-size: 13px; }
-    .xm-bulb { width: 4px; height: 6px; margin-left: -2px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .xm-orn, .xm-sw, .xm-kk.kick, .xm-bulb, .xm-glitter::after, .xm-toast-orn .xm-ball, .xm-toast-txt b { animation: none !important; }
-  }
-  @media print { .xm, .xm-toast { display: none !important; } }
+<style>
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 44; pointer-events: none; }
+  @media print { canvas { display: none; } }
 </style>
 
 <script>
-  const root = document.documentElement;
-  if (root.classList.contains('xmas')) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mq = matchMedia('(max-width: 860px)');
+  const now = new Date();
+  const q = new URLSearchParams(location.search).get('xmas');
+  const season = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+  const on = q === '1' || (q !== '0' && season);
 
-    type Orn = { r: number; len: number; d: number; c: string; v: string };
-    const DESK: Orn[] = [
-      { r: 38, len: 118, d: 34, c: 'gold', v: 'band' },
-      { r: 78, len: 58, d: 22, c: 'blue', v: 'glitter' },
-    ];
-    const MOB: Orn[] = [{ r: 0, len: 52, d: 22, c: 'gold', v: 'band' }];
+  if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cv = document.getElementById('xm-snow') as HTMLCanvasElement;
+    const ctx = cv.getContext('2d')!;
+    cv.hidden = false;
 
-    const wire = document.getElementById('xm-wire') as unknown as SVGSVGElement;
-    const bulbs = document.getElementById('xm-bulbs')!;
-    const orns = document.getElementById('xm-orns')!;
-    let built = '';
+    // one soft flake with a faint blue rim, so it also shows on the white sections
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const sg = sprite.getContext('2d')!;
+    const g = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.4, 'rgba(226,236,255,.8)');
+    g.addColorStop(0.7, 'rgba(150,180,235,.28)');
+    g.addColorStop(1, 'rgba(150,180,235,0)');
+    sg.fillStyle = g;
+    sg.fillRect(0, 0, 32, 32);
 
-    function build() {
-      const W = root.clientWidth;
-      const mob = mq.matches;
-      const key = `${W}|${mob}`;
-      if (key === built) return;
-      built = key;
-      const P = mob ? 195 : 360, D = mob ? 7 : 11, top = 1, gap = mob ? 39 : 60;
-      const yAt = (x: number) => { const t = (((x % P) + P) % P) / P; return top + 4 * D * t * (1 - t); };
-
-      // wire: one sagging scallop per segment
-      let d = `M0 ${top}`;
-      for (let x = 0; x < W + P; x += P) d += ` Q${x + P / 2} ${top + 2 * D} ${x + P} ${top}`;
-      wire.setAttribute('width', String(W));
-      wire.setAttribute('height', String(D + 20));
-      wire.innerHTML = `<path d="${d}"/>`;
-
-      // bulbs hang along the wire, tilted to its slope
-      let html = '';
-      for (let x = gap / 2; x < W; x += gap) {
-        const t = (x % P) / P;
-        const ang = (Math.atan((4 * D * (1 - 2 * t)) / P) * 180) / Math.PI;
-        html += `<i class="xm-bulb" style="left:${x.toFixed(1)}px;top:${yAt(x).toFixed(1)}px;rotate:${ang.toFixed(1)}deg;--b:#ffd890;--g:rgba(255,200,110,.5);--tw:${(3 + Math.random() * 2.5).toFixed(2)}s;--dl:${(-Math.random() * 3).toFixed(2)}s"></i>`;
-      }
-      bulbs.innerHTML = html;
-
-      // ornaments
-      const list = mob ? MOB : DESK;
-      orns.innerHTML = list.map((o, i) => {
-        const x = mob ? 24 : W - o.r;
-        const y = yAt(x);
-        const a = (1.4 + Math.random() * 1.2).toFixed(2);
-        const t = (5 + Math.random() * 2).toFixed(2);
-        return `<div class="xm-orn" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--len:${o.len}px;--d:${o.d}px;--dl:${(0.25 + i * 0.13).toFixed(2)}s">`
-          + `<div class="xm-sw" style="--a:${a}deg;--t:${t}s;--ph:${(-Math.random() * 4).toFixed(2)}s"><div class="xm-kk">`
-          + `<span class="xm-str"></span><span class="xm-hang"><i class="xm-cap"></i><i class="xm-ball xm-${o.c}${o.v ? ' xm-' + o.v : ''}"></i></span>`
-          + `</div></div></div>`;
-      }).join('');
-    }
-
-    function kick(hang: HTMLElement) {
-      const kk = hang.closest('.xm-kk') as HTMLElement;
-      if (!kk) return;
-      if (!reduce) { kk.classList.remove('kick'); void kk.offsetWidth; kk.classList.add('kick'); }
-    }
-
-    orns.addEventListener('click', (e) => {
-      const h = (e.target as HTMLElement).closest('.xm-hang') as HTMLElement | null;
-      if (h) kick(h);
-    });
-    orns.addEventListener('pointerover', (e) => {
-      if ((e as PointerEvent).pointerType !== 'mouse') return;
-      const h = (e.target as HTMLElement).closest('.xm-hang') as HTMLElement | null;
-      if (h && !h.closest('.xm-kk')!.classList.contains('kick')) kick(h);
-    });
-    orns.addEventListener('animationend', (e) => {
-      const el = e.target as HTMLElement;
-      if (el.classList.contains('xm-kk')) el.classList.remove('kick');
-    });
-
-    build();
-    let rt = 0;
-    addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(build, 150); });
-
-    // greeting, once per visit
-    const toast = document.getElementById('xm-toast')!;
-    let seen = false;
-    try { seen = sessionStorage.getItem('xm-greet') === '1'; } catch {}
-    if (!seen) {
-      let hideT = 0;
-      const close = () => {
-        toast.classList.remove('show');
-        clearTimeout(hideT);
+    type Flake = { x: number; y: number; r: number; vy: number; ph: number; o: number };
+    let flakes: Flake[] = [], W = 0, H = 0;
+    const make = (y?: number): Flake => {
+      const near = Math.random() < 0.25;
+      return {
+        x: Math.random() * W, y: y ?? -10,
+        r: near ? 2.2 + Math.random() * 1.8 : 1 + Math.random() * 1.2,
+        vy: (near ? 0.5 : 0.25) + Math.random() * 0.35,
+        ph: Math.random() * 6.28,
+        o: near ? 0.75 : 0.45 + Math.random() * 0.25,
       };
-      setTimeout(() => {
-        try { sessionStorage.setItem('xm-greet', '1'); } catch {}
-        toast.classList.add('show');
-        hideT = window.setTimeout(close, 6000); }, 1500);
-      toast.querySelector('.xm-x')!.addEventListener('click', close);
-    }
+    };
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = W <= 860 ? 26 : 60;
+      while (flakes.length < n) flakes.push(make(Math.random() * H));
+      flakes.length = n;
+    };
+    size();
+    addEventListener('resize', size);
+
+    let last = performance.now(), raf = 0, t = 0;
+    const step = (ts: number) => {
+      const dt = Math.min((ts - last) / 16.7, 3);
+      last = ts; t += dt * 0.012;
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.vy * dt;
+        f.x += (Math.sin(t * 2 + f.ph) * 0.22 + Math.sin(t * 0.7) * 0.2) * dt;
+        if (f.y > H + 10) Object.assign(f, make());
+        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
+        ctx.globalAlpha = f.o;
+        ctx.drawImage(sprite, f.x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); }
+    });
   }
 </script>
