@@ -65,7 +65,7 @@ Product descriptions: use the same text as the Services table.
 
 ## 3b. RDOS posters (featured service, Dec 2026)
 
-> **Before uploading:** the `rdos-poster-*` files and the `product-*` images in `images/` were made before the 24 Dec 2026 price change and still show the old prices (RDOS "45,000 – 55,000" / "one-time", marketing "15,000 – 40,000"). Make new ones first, or leave them out.
+> **Updated 27 Dec 2026:** the `rdos-poster-*` files are now the corrected posters (LKR 45,000 a year or 5,000 a month), and `product-restaurant-ordering.jpg` and `product-digital-marketing.jpg` show the current prices. If you uploaded the older versions to Google before, replace them.
 
 Files in `images/`: full posters `rdos-poster-en.jpg`, `rdos-poster-ta.jpg`, `rdos-poster-si.jpg`, `rdos-poster-en-ta.jpg`, and square versions `*-square.jpg` (1200×1200, for Products and Posts, where Google crops to a square).
 

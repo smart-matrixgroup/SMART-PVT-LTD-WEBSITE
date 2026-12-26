@@ -25,16 +25,16 @@ const foot = `<div style="position:absolute;left:60px;right:60px;bottom:44px;dis
 
 const products = [
   ['portfolio-website', 'Portfolio Website', 'Your professional one-page website, live in a week', 'LKR 14,999 – 24,999', ['Domain & hosting included', 'WhatsApp & call buttons', 'Google Maps & mobile ready']],
-  ['restaurant-ordering', 'Restaurant Ordering', 'QR menu orders straight to your WhatsApp', 'LKR 29,999 – 59,999', ['No commission, ever', 'Admin panel for prices', 'QR codes for tables']],
+  ['restaurant-ordering', 'RDOS Restaurant Ordering', 'Website, QR menu and WhatsApp orders in one package', 'LKR 45,000 / year', ['Or LKR 5,000 a month', 'No commission, ever', 'Google Business Profile setup'], 'Yearly plan'],
   ['websites-web-apps', 'Business Websites & Web Apps', 'Company sites, bookings, portals and dashboards', 'LKR 50,000 – 250,000', ['Multi-page & content editor', 'Bookings and payments', 'Fast and search friendly']],
   ['whatsapp-ai', 'WhatsApp AI Assistant', 'Replies to customers instantly, day and night', 'LKR 15,000 – 45,000', ['Tamil · Sinhala · English', 'Takes orders and bookings', 'Hands over to you']],
   ['mobile-apps', 'Mobile Apps', 'Android and iPhone apps, idea to app store', 'LKR 150,000 – 750,000', ['One codebase, both stores', 'Design you can try first', 'Updates after launch']],
   ['custom-software', 'Custom Software & POS', 'Systems built around how your business works', 'LKR 100,000 – 1,000,000', ['POS · Inventory · HR · ERP', 'Reports on your phone', 'Training and support']],
-  ['digital-marketing', 'Digital Marketing', 'Posts, reels and ads that bring customers in', 'LKR 15,000 – 40,000 / month', ['Google Business Profile', 'Monthly posts and reels', 'Facebook & Instagram ads']],
+  ['digital-marketing', 'Digital Marketing', 'Posts, reels and ads that bring in customers', 'LKR 14,900 – 49,900 / month', ['Starter · Growth · Premium', 'Monthly posts and reels', 'Meta ads & Google profile (Premium)']],
   ['kadabook', 'KadaBook Shop App', 'Billing, stock and credit book on your phone', 'Free to start', ['Bills in seconds', 'Credit book reminders', 'English · தமிழ் · සිංහල']],
 ];
 
-const productHtml = ([id, name, line, price, pts]) => `
+const productHtml = ([id, name, line, price, pts, priceLabel = 'Price range']) => `
 <div style="position:relative;width:1200px;height:900px;overflow:hidden;color:#eef2f9">
  <div class="bg"></div>${brand(60, 48, 64)}
  <div style="position:absolute;right:-40px;top:110px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(72,214,255,.35),transparent 65%)"></div>
@@ -45,7 +45,7 @@ const productHtml = ([id, name, line, price, pts]) => `
   <p style="margin-top:20px;font-size:32px;line-height:1.35;color:rgba(238,242,249,.8)">${line}</p>
   <ul style="list-style:none;padding:0;margin-top:30px;display:grid;gap:14px;font-size:27px;font-weight:600">${pts.map((p) => `<li>✓&nbsp; ${p}</li>`).join('')}</ul>
  </div>
- <div style="position:absolute;left:60px;bottom:104px;padding:16px 26px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)"><small style="display:block;font-size:20px;color:#9fd8ff;font-weight:700">Price range</small><b class="d" style="font-size:40px">${price}</b></div>
+ <div style="position:absolute;left:60px;bottom:104px;padding:16px 26px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)"><small style="display:block;font-size:20px;color:#9fd8ff;font-weight:700">${priceLabel}</small><b class="d" style="font-size:40px">${price}</b></div>
  ${foot}
 </div>`;
 
@@ -112,7 +112,10 @@ const logoHtml = `<div style="position:relative;width:720px;height:720px;overflo
 const b = await chromium.launch({ channel: 'chrome' });
 const ctx = await b.newContext({ deviceScaleFactor: 1 });
 const page = await ctx.newPage();
+// ONLY=product-restaurant-ordering.jpg,cover.jpg renders just those files.
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const render = async (html, w, h, file, type = 'jpeg') => {
+  if (ONLY.length && !ONLY.includes(file)) return;
   await page.setViewportSize({ width: w, height: h });
   const tmp = ROOT + '/public/_gbp_tmp.html';
   writeFileSync(tmp, `<html><head><meta charset="utf-8"><style>${fontCss}</style></head><body>${html}</body></html>`);
