@@ -79,7 +79,9 @@ To share it: Semrush → Site Audit → run on findoursmart.com → Export (PDF 
 
 ## Handoff
 
-**State on 27 Dec (evening):** fixes #1, #2, #3, #5 and #9 are committed. The first two items (`5cc23a6`, `f4dcea0`) and everything after `60a0e14` are **not pushed** yet. Next in order: #15, #4, #7, #8, #10, #11, #12, #13.
+**State on 27 Dec (night):** fixes #1, #2, #3, #5 and #9 are **pushed and live** (up to `58911ce`). Still to do, in order: #15 (the 3–6 s long task on the phone home), #4 (image sizes), #7, #8, #10, #11, #12, #13.
+
+**Owner's direction (27 Dec):** the site must rank high in search, look "wow" and explain everything simply, because it is SMART's own showcase. A new session will plan and do a full SEO plus UI/UX pass. For speed, the chosen direction is to **turn off the 3D and heavy animations on phones** (keep the phone app look, but replace endless blur, `backdrop-filter` and spinning effects with static or light versions), aiming at a phone Lighthouse score of 70+. Keep the laptop look. Keep the two separate experiences (laptop website, phone app). Plan first, show the owner the plan, then build; no framework change without asking.
 
 
 If a new session continues this: read `memory.md`, `CLAUDE.md`, `docs/DESIGN-SYSTEM.md`, then this file. Work down the table from the first "To do". After each fix: `npm run build`, check laptop 1440×900 and phone 390×844 (and 360px) in en/ta/si, commit. Re-run Lighthouse on the live site only after the owner says push. Temporary test scripts live outside the repo; Playwright and Lighthouse are installed in `C:\Users\SMART_ORIX\AppData\Local\Temp\pw-test` (Chromium at `C:/Users/SMART_ORIX/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe`).
