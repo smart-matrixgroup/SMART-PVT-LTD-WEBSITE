@@ -709,7 +709,7 @@ export const faqs = [
   },
   {
     q: 'Is there a commission on restaurant orders?',
-    a: 'No. You pay the one-time setup. Every order and every rupee goes straight to you.',
+    a: 'No. You pay LKR 45,000 a year or 5,000 a month. Every order and every rupee goes straight to you.',
   },
   {
     q: 'Can I change my menu or prices myself?',
