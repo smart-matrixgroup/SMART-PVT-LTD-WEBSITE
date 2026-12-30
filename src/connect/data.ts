@@ -61,14 +61,14 @@ export const glyph: Record<SocialKey, string> = {
 
 /** Real milestones only (from src/data/site.ts). No invented dates or numbers. */
 export const journey = [
-  { when: '6 June 2023', title: 'SMART [PVT] LTD is registered', text: 'Incorporated in Sri Lanka under the Companies Act No. 7 of 2007 (PV 00277791), with our office in Trincomalee.' },
-  { when: '2025 – 2026', title: 'Client websites go live', text: 'Websites for an academy, a cake house, business consultants and professionals, each built around how that business really works.' },
-  { when: 'Now', title: 'Our own products', text: 'RDOS restaurant ordering, the KadaBook shop app, and Smart ERP (SMART ORIX HUB) for restaurants and hardware shops.' },
+  { when: '2023', title: 'Registered in Trincomalee', text: 'SMART [PVT] LTD was incorporated on 6 June 2023 (PV 00277791).' },
+  { when: '2025 – 2026', title: 'Websites for local businesses', text: 'An academy, a cake house, business consultants and professionals.' },
+  { when: 'Now', title: 'Our own products', text: 'KadaBook, RDOS restaurant ordering and Smart ERP (SMART ORIX HUB).' },
 ];
 
-export const innovations = [
-  { title: 'WhatsApp AI', text: 'An assistant that answers customers and takes orders on WhatsApp, day and night.', tone: 'wa' },
-  { title: 'Three languages', text: 'Apps and websites that work in English, Tamil and Sinhala.', tone: 'violet' },
-  { title: 'QR menus and ordering', text: 'Restaurants get a digital menu, QR codes and WhatsApp ordering in one package.', tone: 'amber' },
-  { title: 'Mobile first', text: 'Everything we build is designed for the phone in your customer’s hand.', tone: 'cyan' },
+/** What visitors find on the official website (all true of findoursmart.com). */
+export const sitePoints = [
+  'All our services, with clear price ranges',
+  'Our work: client websites and our own products',
+  'WhatsApp, call and directions to our office',
 ];

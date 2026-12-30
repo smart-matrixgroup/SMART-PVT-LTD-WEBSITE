@@ -1,16 +1,17 @@
 ---
-// /connect: standalone promotional page for SMART's social media and brand story.
-// Separate layout, styles and script (src/connect/*). Reads company facts from site.ts but changes nothing there.
+// /connect: standalone promotional page. Social media first, a short introduction to SMART,
+// and the official website promoted like an advert. Separate layout, styles and script (src/connect/*).
+// Reads company facts from site.ts but changes nothing there.
 import Layout from '../connect/ConnectLayout.astro';
-import { SITE_URL, company, services, projects, roadmap, rdos } from '../data/site';
-import { socials, glyph, journey, innovations } from '../connect/data';
+import { SITE_URL, company } from '../data/site';
+import { socials, glyph, journey, sitePoints } from '../connect/data';
 
-const title = 'Follow SMART [PVT] LTD | Our social media, story and products';
+const title = 'Follow SMART [PVT] LTD on social media | Facebook, Instagram, TikTok and more';
 const description =
-  'Follow SMART [PVT] LTD on Facebook, Instagram, LinkedIn, TikTok, YouTube and Threads, and discover our story, services and products: KadaBook, Smart ERP and RDOS.';
+  'Follow SMART [PVT] LTD, a software company in Trincomalee, Sri Lanka, on Facebook, Instagram, LinkedIn, TikTok, YouTube and Threads. Our full website is findoursmart.com.';
 const official = `${SITE_URL}/`;
-const sites = projects.filter((p) => p.image && !p.phone);
 const year = new Date().getFullYear();
+const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
 ---
 <Layout title={title} description={description} path="/connect">
   <!-- ── Cinematic welcome ── -->
@@ -31,257 +32,146 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="cx" data-cx>
-    <div class="cx-bg" aria-hidden="true"><span class="cx-orb o1"></span><span class="cx-orb o2"></span><span class="cx-floor"></span></div>
+    <div class="cx-bg" aria-hidden="true"><span class="cx-orb o1"></span><span class="cx-orb o2"></span></div>
 
     <header class="cx-top">
       <a class="cx-top-logo" href={official} aria-label="SMART [PVT] LTD official website">
         <img src="/img/head-180.webp" width="174" height="180" alt="" />
         <img src="/img/wordmark-dark.webp" width="420" height="225" alt="SMART [PVT] LTD" class="cx-top-word" />
       </a>
-      <a class="cx-top-link" href={official}>Official website <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="cx-visit" href={official}>
+        <span class="cx-live" aria-hidden="true"></span>
+        <span class="cx-visit-long">Visit findoursmart.com</span><span class="cx-visit-short">Visit website</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={arrow} />
+      </a>
     </header>
 
-    <!-- ── Hero ── -->
+    <!-- ── 1 · Social media, first thing on screen ── -->
     <section class="cx-hero" aria-labelledby="cx-h1">
       <div class="cx-hero-copy">
-        <p class="cx-eyebrow cx-in" style="--d:0">Software company · Trincomalee, Sri Lanka</p>
-        <h1 id="cx-h1" class="cx-h1">
-          <span class="cx-in" style="--d:1">Connect with</span>
-          <span class="cx-in cx-grad" style="--d:2">SMART</span>
-        </h1>
-        <p class="cx-tagline cx-in" style="--d:3">{company.tagline}</p>
-        <p class="cx-lede cx-in" style="--d:4">Websites, apps, AI and business software, made in Sri Lanka. Follow us for launches, tips and behind-the-scenes, then scroll through our story.</p>
-        <div class="cx-hero-cta cx-in" style="--d:5">
-          <a class="cx-btn cx-btn-main" href="#follow">Follow us <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="cx-btn cx-btn-ghost" href="#story">Our story</a>
-        </div>
+        <p class="cx-eyebrow cx-in" style="--d:0">SMART [PVT] LTD · Official social media</p>
+        <h1 id="cx-h1" class="cx-h1 cx-in" style="--d:1">Follow <span class="cx-grad">SMART</span> everywhere</h1>
+        <p class="cx-lede cx-in" style="--d:2">Updates, offers and behind-the-scenes from a software company in Trincomalee, Sri Lanka. Pick your platform and tap <b>Follow</b>.</p>
+
+        <ul class="cx-socials">
+          {socials.map((s, i) => (
+            <li class={`cx-card cx-${s.key} cx-in`} style={`--c:${s.color};--c2:${s.color2};--d:${3 + i * 0.6}`} data-tilt>
+              <span class="cx-card-shine" aria-hidden="true"></span>
+              <span class="cx-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" set:html={glyph[s.key]} /></span>
+              <span class="cx-card-text">
+                <span class="cx-card-platform">{s.platform}</span>
+                <span class="cx-card-name">{s.name}</span>
+                <span class="cx-card-handle">{s.handle}</span>
+              </span>
+              <a class="cx-follow" href={s.url} target="_blank" rel="noopener" aria-label={`Follow SMART on ${s.platform} (opens ${s.platform})`}>Follow</a>
+            </li>
+          ))}
+        </ul>
+
+        <a class="cx-hint cx-in" style="--d:7" href={official}>
+          Looking for our services and prices? <b>They are on findoursmart.com</b>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" set:html={arrow} />
+        </a>
       </div>
 
-      <div class="cx-hero-art cx-in" style="--d:2" aria-hidden="true">
+      <div class="cx-hero-art cx-in" style="--d:1" aria-hidden="true">
         <canvas class="cx-globe" data-globe></canvas>
         <div class="cx-hero-emblem">
           <span class="cx-emblem-glow"></span>
-          <img src="/img/head-400.webp" srcset="/img/head-400.webp 400w, /img/head-800.webp 800w" sizes="(max-width: 700px) 46vw, 300px" width="387" height="400" alt="" />
+          <img src="/img/head-400.webp" srcset="/img/head-400.webp 400w, /img/head-800.webp 800w" sizes="(max-width: 700px) 40vw, 240px" width="387" height="400" alt="" />
         </div>
         <ul class="cx-orbit">
-          {socials.map((s, i) => (
-            <li class={`k-${s.key}`} style={`--i:${i};--n:${socials.length};--c:${s.color}`}><span class="cx-orbit-chip"><svg viewBox="0 0 24 24" width="22" height="22" set:html={glyph[s.key]} /></span></li>
+          {socials.map((s) => (
+            <li class={`k-${s.key}`} style={`--c:${s.color}`}><span class="cx-orbit-chip"><svg viewBox="0 0 24 24" width="22" height="22" set:html={glyph[s.key]} /></span></li>
           ))}
         </ul>
       </div>
-
-      <a class="cx-scroll" href="#follow" aria-label="Scroll to our social media"><span></span></a>
     </section>
 
-    <!-- ── Social media ── -->
-    <section class="cx-sec" id="follow" aria-labelledby="follow-title">
-      <div class="cx-head" data-rv>
-        <p class="cx-kicker"><span>01</span> Follow us</p>
-        <h2 id="follow-title">One company. <em>Six</em> places to find us.</h2>
-        <p>Tap <b>Follow</b> to open our official profile on each platform.</p>
+    <!-- ── 2 · The official website, promoted like an advert ── -->
+    <section class="cx-ad" aria-labelledby="ad-title" data-ad>
+      <div class="cx-ad-in">
+        <div class="cx-ad-copy" data-rv>
+          <p class="cx-ad-tag"><span class="cx-live" aria-hidden="true"></span> Our official website</p>
+          <h2 id="ad-title">Everything about SMART is on <span class="cx-url">findoursmart.com</span></h2>
+          <p class="cx-ad-lede">This page is where we share our social media. Our full website has everything else:</p>
+          <ul class="cx-ad-points">
+            {sitePoints.map((p) => (
+              <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{p}</li>
+            ))}
+          </ul>
+          <a class="cx-btn cx-btn-xl" href={official}>
+            <span>Visit findoursmart.com</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={arrow} />
+          </a>
+        </div>
+
+        <a class="cx-ad-visual" href={official} aria-label="Open findoursmart.com" data-rv>
+          <span class="cx-ad-glow" aria-hidden="true"></span>
+          <span class="cx-laptop">
+            <span class="cx-laptop-screen">
+              <span class="cx-addr" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="cx-addr-url"><svg viewBox="0 0 24 24" width="12" height="12"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>findoursmart.com</span>
+              </span>
+              <span class="cx-screen-img">
+                <img src="/img/connect/site-desktop.webp" width="1200" height="750" alt="The findoursmart.com home page" loading="lazy" decoding="async" />
+                <span class="cx-sweep" aria-hidden="true"></span>
+              </span>
+            </span>
+            <span class="cx-laptop-base" aria-hidden="true"></span>
+          </span>
+          <span class="cx-phone-mock">
+            <img src="/img/connect/site-phone.webp" width="520" height="1125" alt="findoursmart.com on a phone" loading="lazy" decoding="async" />
+          </span>
+          <span class="cx-ad-sticker" aria-hidden="true">Open the website <svg viewBox="0 0 24 24" width="14" height="14" set:html={arrow} /></span>
+        </a>
       </div>
-      <ul class="cx-socials">
-        {socials.map((s, i) => (
-          <li class={`cx-card cx-${s.key}`} style={`--c:${s.color};--c2:${s.color2};--i:${i}`} data-rv data-tilt>
-            <span class="cx-card-shine" aria-hidden="true"></span>
-            <div class="cx-card-top">
-              <span class="cx-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" set:html={glyph[s.key]} /></span>
-              <span class="cx-card-platform">{s.platform}</span>
-            </div>
-            <h3 class="cx-card-name">{s.name}</h3>
-            <p class="cx-card-handle">{s.handle}</p>
-            <p class="cx-card-line">{s.line}</p>
-            <a class="cx-follow" href={s.url} target="_blank" rel="noopener" aria-label={`Follow SMART on ${s.platform} (opens ${s.platform})`}>
-              <span>Follow</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            </a>
-          </li>
+    </section>
+
+    <!-- ── 3 · Who we are, in short ── -->
+    <section class="cx-about" aria-labelledby="about-title">
+      <div class="cx-about-head" data-rv>
+        <p class="cx-kicker">Who we are</p>
+        <h2 id="about-title">A Sri Lankan software company, <em>since 2023</em></h2>
+        <p>{company.description}</p>
+        <ul class="cx-chips">
+          <li>Reg. {company.registration.number}</li>
+          <li>{company.contact.city}, Sri Lanka</li>
+          <li>English · Tamil · Sinhala</li>
+        </ul>
+      </div>
+
+      <div class="cx-mv">
+        <div class="cx-mv-i" data-rv style="--i:0">
+          <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+          <h3>Our mission</h3>
+          <p>{company.missionShort}</p>
+        </div>
+        <div class="cx-mv-i" data-rv style="--i:1">
+          <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <h3>Our vision</h3>
+          <p>{company.visionShort}</p>
+        </div>
+      </div>
+
+      <ol class="cx-journey" data-rv>
+        {journey.map((j, i) => (
+          <li style={`--i:${i}`}><span class="cx-dot" aria-hidden="true"></span><span class="cx-when">{j.when}</span><h3>{j.title}</h3><p>{j.text}</p></li>
         ))}
-      </ul>
+      </ol>
     </section>
 
-    <!-- ── Story timeline ── -->
-    <section class="cx-sec cx-story" id="story" aria-labelledby="story-title">
-      <div class="cx-head" data-rv>
-        <p class="cx-kicker"><span>02</span> The SMART story</p>
-        <h2 id="story-title">From Trincomalee, <em>software</em> for every business.</h2>
-        <p>Scroll through who we are, what we believe, and what we are building next.</p>
-      </div>
-
-      <div class="cx-tl" data-tl>
-        <div class="cx-tl-line" aria-hidden="true"><i></i></div>
-
-        <!-- 1 · Who we are -->
-        <article class="cx-ch" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>01</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Who we are</p>
-            <h3>A Sri Lankan software company</h3>
-            <p>{company.description}</p>
-            <ul class="cx-facts">
-              <li class="cx-st"><b>{company.registration.number}</b><span>Registered company</span></li>
-              <li class="cx-st"><b>{company.registration.incorporated}</b><span>Incorporated</span></li>
-              <li><b>EN · TA · SI</b><span>We work in three languages</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 2 · Mission & vision -->
-        <article class="cx-ch" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>02</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Mission &amp; vision</p>
-            <h3>Why we do this</h3>
-            <div class="cx-mv">
-              <div class="cx-mv-i cx-st">
-                <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
-                <h4>Mission</h4>
-                <p>{company.mission}</p>
-              </div>
-              <div class="cx-mv-i cx-st">
-                <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-                <h4>Vision</h4>
-                <p>{company.vision}</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3 · Journey -->
-        <article class="cx-ch" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>03</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Our journey</p>
-            <h3>How SMART grew</h3>
-            <ol class="cx-steps">
-              {journey.map((j) => (
-                <li class="cx-st"><span class="cx-when">{j.when}</span><h4>{j.title}</h4><p>{j.text}</p></li>
-              ))}
-            </ol>
-          </div>
-        </article>
-
-        <!-- 4 · Innovation -->
-        <article class="cx-ch" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>04</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Innovation</p>
-            <h3>Ideas we bring to every project</h3>
-            <ul class="cx-inno">
-              {innovations.map((n) => (
-                <li class={`t-${n.tone} cx-st`}><span class="cx-dot" aria-hidden="true"></span><h4>{n.title}</h4><p>{n.text}</p></li>
-              ))}
-            </ul>
-          </div>
-        </article>
-
-        <!-- 5 · Services -->
-        <article class="cx-ch cx-wide" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>05</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Services</p>
-            <h3>What we build for you</h3>
-            <ul class="cx-svcs">
-              {services.map((s) => (
-                <li class="cx-st">
-                  {s.cover ? <img src={s.cover} width="1094" height="920" alt="" loading="lazy" decoding="async" /> : <span class="cx-svc-ph" aria-hidden="true"></span>}
-                  <div><h4>{s.name}</h4><p>{s.short}</p></div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
-
-        <!-- 6 · Products -->
-        <article class="cx-ch cx-wide" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>06</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Our products</p>
-            <h3>Software we make for ourselves</h3>
-            <div class="cx-products">
-              <!-- KadaBook: real app screens in phones -->
-              <div class="cx-prod cx-st">
-                <div class="cx-mock cx-mock-phones" aria-hidden="true">
-                  <span class="cx-phone p2"><img src="/img/kadabook-ui-sale.webp" width="390" height="844" alt="" loading="lazy" decoding="async" /></span>
-                  <span class="cx-phone p1"><img src="/img/kadabook-ui-home.webp" width="390" height="844" alt="" loading="lazy" decoding="async" /></span>
-                </div>
-                <p class="cx-badge">Coming to Google Play</p>
-                <h4>KadaBook</h4>
-                <p>Billing, stock and credit book for Sri Lankan shops, on your phone. In English, Tamil and Sinhala.</p>
-              </div>
-              <!-- Smart ERP: drawn dashboard (illustration, not a screenshot) -->
-              <div class="cx-prod cx-st">
-                <div class="cx-mock cx-erp" aria-hidden="true">
-                  <div class="cx-erp-side"><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="cx-erp-main">
-                    <div class="cx-erp-bar"><b>SMART ORIX HUB</b><span></span></div>
-                    <div class="cx-erp-kpis"><span><em>Sales</em><b></b></span><span><em>Orders</em><b></b></span><span><em>Stock</em><b></b></span></div>
-                    <div class="cx-erp-chart">{[38, 56, 44, 70, 62, 84, 76].map((h, i) => <i style={`--h:${h}%;--i:${i}`}></i>)}</div>
-                    <div class="cx-erp-rows"><i></i><i></i><i></i></div>
-                  </div>
-                </div>
-                <p class="cx-badge">In development</p>
-                <h4>Smart ERP · SMART ORIX HUB</h4>
-                <p>Point of sale and business management for restaurants and hardware shops: sales, stock and reports in one place.</p>
-              </div>
-              <!-- RDOS: the real package poster -->
-              <div class="cx-prod cx-st">
-                <div class="cx-mock cx-mock-poster" aria-hidden="true">
-                  <img src={rdos.poster} width="1200" height="1313" alt="" loading="lazy" decoding="async" />
-                </div>
-                <p class="cx-badge">Available now</p>
-                <h4>RDOS</h4>
-                <p>{rdos.tagline}</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7 · Projects -->
-        <article class="cx-ch cx-wide" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>07</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">Projects</p>
-            <h3>Websites we have built</h3>
-            <div class="cx-marquee" aria-label="Client websites built by SMART">
-              <ul class="cx-marquee-row">
-                {[...sites, ...sites].map((p, i) => (
-                  <li aria-hidden={i >= sites.length ? 'true' : undefined}>
-                    <span class="cx-browser"><span class="cx-browser-bar"><i></i><i></i><i></i><em>{p.name}</em></span><img src={p.image} width="1080" height="675" alt={i < sites.length ? `${p.name} website` : ''} loading="lazy" decoding="async" /></span>
-                    <span class="cx-site-name">{p.name}</span><span class="cx-site-kind">{p.kind}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8 · What's next -->
-        <article class="cx-ch" data-ch>
-          <span class="cx-node" aria-hidden="true"><b>08</b></span>
-          <div class="cx-ch-card">
-            <p class="cx-ch-label">What's next</p>
-            <h3>Where we are going</h3>
-            <ol class="cx-road">
-              {roadmap.map((r) => (
-                <li class="cx-st"><span class="cx-when">{r.when}</span><h4>{r.title}</h4><ul>{r.points.map((pt) => <li>{pt}</li>)}</ul></li>
-              ))}
-            </ol>
-            <p class="cx-ambition">{company.ambition}</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ── Final call to action ── -->
-    <section class="cx-end" aria-labelledby="end-title" data-rv>
+    <!-- ── 4 · Final advert ── -->
+    <section class="cx-end" aria-labelledby="end-title" data-rv data-ad>
       <div class="cx-end-glow" aria-hidden="true"></div>
       <img class="cx-end-head" src="/img/head-400.webp" width="387" height="400" alt="" loading="lazy" decoding="async" />
-      <h2 id="end-title">See everything SMART can do</h2>
-      <p>Services, prices, our work and how to reach us, all on our official website.</p>
+      <p class="cx-ad-tag"><span class="cx-live" aria-hidden="true"></span> Official website</p>
+      <h2 id="end-title"><span class="cx-url cx-url-xl">findoursmart.com</span></h2>
+      <p>Services, prices, our work and how to reach us.</p>
       <a class="cx-btn cx-btn-xl" href={official}>
         <span>Explore Our Official Website</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={arrow} />
       </a>
       <ul class="cx-end-social" aria-label="SMART on social media">
         {socials.map((s) => (
@@ -294,6 +184,13 @@ const year = new Date().getFullYear();
       <p>© {year} {company.name} · Reg. {company.registration.number} · {company.contact.city}, Sri Lanka</p>
       <p><a href={`tel:${company.contact.phone}`}>{company.contact.phoneDisplay}</a> · <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a></p>
     </footer>
+
+    <!-- floating advert while scrolling -->
+    <a class="cx-float" href={official} data-float>
+      <img src="/img/head-180.webp" width="174" height="180" alt="" />
+      <span><small>Our official website</small><b>findoursmart.com</b></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={arrow} />
+    </a>
   </div>
   <script>
     import '../connect/connect';

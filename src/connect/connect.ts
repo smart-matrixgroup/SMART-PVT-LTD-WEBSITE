@@ -1,4 +1,4 @@
-// /connect page script: welcome sequence, 3D globe, orbiting platform icons, scroll story and card tilt.
+// /connect page script: welcome sequence, 3D globe, orbiting platform icons, reveals, floating website advert and card tilt.
 // Performance rules (learned on the main site): no layout reads while loading, sizes come from
 // ResizeObserver, every animation loop pauses when off screen or when the tab is hidden.
 
@@ -23,7 +23,8 @@ if (intro && html.classList.contains('cx-intro-on')) {
       intro.remove();
     }, 850);
   };
-  const timer = setTimeout(finish, quick ? 1500 : 4300);
+  // short on purpose: the social media pages should come quickly
+  const timer = setTimeout(finish, quick ? 1300 : 2900);
   const skip = () => { clearTimeout(timer); finish(); };
   intro.addEventListener('click', skip);
   addEventListener('keydown', (e) => { if (!done && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); skip(); } });
@@ -32,8 +33,6 @@ if (intro && html.classList.contains('cx-intro-on')) {
   ready();
 }
 
-// ── Header background after scrolling ──
-const top = document.querySelector<HTMLElement>('.cx-top');
 
 // ── 3D globe of light (2D canvas, projected points) ──
 function initGlobe(cv: HTMLCanvasElement) {
@@ -184,7 +183,7 @@ function initOrbit(list: HTMLElement) {
 
 // ── Reveal on scroll ──
 function initReveal() {
-  const els = document.querySelectorAll<HTMLElement>('[data-rv], [data-ch]');
+  const els = document.querySelectorAll<HTMLElement>('[data-rv]');
   if (still || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -192,27 +191,27 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
-// ── Timeline line fills as you read ──
-function initTimeline(tl: HTMLElement) {
-  const line = tl.querySelector<HTMLElement>('.cx-tl-line')!;
-  let lineH = 0;
-  new ResizeObserver(([e]) => (lineH = e.contentRect.height)).observe(line);
-  let queued = false, prev = '';
-  const update = () => {
-    queued = false;
-    const r = tl.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / (r.height - 60)));
-    const v = p.toFixed(3);
-    if (v !== prev) {
-      prev = v;
-      line.style.setProperty('--p', v);
-      line.style.setProperty('--py', `${(p * lineH).toFixed(1)}px`);
-    }
-    top?.classList.toggle('scrolled', scrollY > 30);
-  };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', () => requestAnimationFrame(update));
-  requestAnimationFrame(update);
+// ── Header shadow, and the floating website advert ──
+// The pill shows once the social cards have scrolled away, and hides while a website advert is on screen.
+function initFloat() {
+  const top = document.querySelector<HTMLElement>('.cx-top');
+  const pill = document.querySelector<HTMLElement>('[data-float]');
+  const hero = document.querySelector<HTMLElement>('.cx-hero');
+  let heroIn = true;
+  const adsIn = new Set<Element>();
+  const set = () => pill?.classList.toggle('on', !heroIn && adsIn.size === 0);
+  if (hero) new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; set(); }, { rootMargin: '0px 0px -40% 0px' }).observe(hero);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? adsIn.add(e.target) : adsIn.delete(e.target);
+    set();
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-ad]').forEach((el) => io.observe(el));
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; top?.classList.toggle('scrolled', scrollY > 30); });
+  }, { passive: true });
 }
 
 // ── Cards lean toward the pointer (mouse only) ──
@@ -237,6 +236,5 @@ if (globe) initGlobe(globe);
 const orbit = document.querySelector<HTMLElement>('.cx-orbit');
 if (orbit) initOrbit(orbit);
 initReveal();
-const tl = document.querySelector<HTMLElement>('[data-tl]');
-if (tl) initTimeline(tl);
+initFloat();
 initTilt();
