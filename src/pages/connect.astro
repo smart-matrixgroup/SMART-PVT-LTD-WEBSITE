@@ -17,18 +17,39 @@ const wave = (amp: number, base: number) => {
   for (let k = 0; k < 8; k++) d += ` Q${k * 360 + 180} ${base + (k % 2 ? amp : -amp)} ${(k + 1) * 360} ${base}`;
   return d + ' V120 H0 Z';
 };
-// sea footer: fish (y = depth %, s = size px, dur/dl = seconds, a/b = body/fin colours)
+// ── Sea footer ──
+// fish: t = kind, y = depth %, s = width px, dur/dl = seconds, rtl = swims right to left
 const fish = [
-  { y: 14, s: 74, dur: 24, dl: -4, a: '#ff8a3d', b: '#ffffff', rtl: false, o: 1 },
-  { y: 26, s: 46, dur: 30, dl: -18, a: '#ffd43b', b: '#ff9f1c', rtl: true, o: 0.9 },
-  { y: 8, s: 34, dur: 36, dl: -9, a: '#7dd3fc', b: '#2563ff', rtl: false, o: 0.55 },
-  { y: 40, s: 58, dur: 28, dl: -22, a: '#ff6b9a', b: '#ffe1ea', rtl: true, o: 0.95 },
-  { y: 72, s: 66, dur: 26, dl: -12, a: '#5ef0a8', b: '#0f9f8f', rtl: false, o: 0.95 },
-  { y: 82, s: 40, dur: 33, dl: -2, a: '#a78bfa', b: '#f0abfc', rtl: true, o: 0.75 },
-  { y: 62, s: 30, dur: 40, dl: -27, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.5 },
-  { y: 66, s: 26, dur: 40, dl: -25.6, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.5 },
-  { y: 58, s: 24, dur: 40, dl: -24.4, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.45 },
+  { t: 'clown', y: 14, s: 82, dur: 26, dl: -4, rtl: false, o: 1 },
+  { t: 'tang', y: 30, s: 76, dur: 31, dl: -16, rtl: true, o: 1 },
+  { t: 'butter', y: 8, s: 48, dur: 35, dl: -9, rtl: false, o: 0.8 },
+  { t: 'clown', y: 80, s: 56, dur: 29, dl: -21, rtl: true, o: 0.9 },
+  { t: 'tang', y: 88, s: 50, dur: 33, dl: -7, rtl: false, o: 0.85 },
+  { t: 'butter', y: 70, s: 64, dur: 27, dl: -13, rtl: true, o: 0.95 },
 ];
+// a small school of silver fish that swims as one
+const school = [
+  [0, 0], [26, -14], [30, 14], [54, -24], [58, 2], [60, 26], [84, -8], [88, 18],
+];
+const jellies = [
+  { x: 9, y: 34, s: 54, dl: 0 }, { x: 84, y: 22, s: 40, dl: -2.6 }, { x: 70, y: 58, s: 30, dl: -1.3 },
+];
+const stars = [[6, 20], [18, 46], [31, 12], [44, 34], [57, 16], [73, 40], [88, 14], [95, 50]];
+const BODY = 'M8 22 C16 6 44 2 66 12 C74 16 78 20 78 22 C78 24 74 28 66 32 C44 42 16 38 8 22 Z';
+const kinds: Record<string, { body: string; tail: string; fin: string; marks: string }> = {
+  clown: { body: 'url(#cxgClown)', tail: '#ff7a1a', fin: '#ff9a3c',
+    marks: '<g clip-path="url(#cxcBody)" fill="none"><path d="M36 0 Q29 22 36 44" stroke="#14100c" stroke-width="10"/><path d="M36 0 Q29 22 36 44" stroke="#fff" stroke-width="6.5"/><path d="M59 2 Q54 22 59 42" stroke="#14100c" stroke-width="8.5"/><path d="M59 2 Q54 22 59 42" stroke="#fff" stroke-width="5"/><path d="M12 6 Q8 22 12 38" stroke="#14100c" stroke-width="5"/></g>' },
+  tang: { body: 'url(#cxgTang)', tail: '#ffd43b', fin: '#1d4ed8',
+    marks: '<path clip-path="url(#cxcBody)" d="M20 15 Q42 6 66 14 Q56 21 42 24 Q31 27 27 35 Q33 22 52 17 Q37 15 20 15Z" fill="#081233" opacity=".9"/>' },
+  butter: { body: 'url(#cxgButter)', tail: '#ffe066', fin: '#ffcf33',
+    marks: '<g clip-path="url(#cxcBody)"><path d="M65 0 V44" stroke="#1b1b1b" stroke-width="5"/><circle cx="30" cy="27" r="4.5" fill="#1b1b1b" opacity=".55"/><path d="M8 30 Q40 40 78 26" stroke="#ff9f1c" stroke-width="3" fill="none" opacity=".6"/></g>' },
+  silver: { body: 'url(#cxgSilver)', tail: '#9fb4cc', fin: '#c4d3e6',
+    marks: '<path clip-path="url(#cxcBody)" d="M10 22 Q40 18 78 21" stroke="#4f6f96" stroke-width="2.4" fill="none"/>' },
+};
+const fishSvg = (t: string) => {
+  const k = kinds[t];
+  return `<path class="cx-fish-tail" d="M13 22 L0 7 Q5 22 0 37 Z" fill="${k.tail}"/><path d="M28 8 Q42 -3 57 9 Z" fill="${k.fin}"/><path d="M30 36 Q40 45 50 35 Z" fill="${k.fin}" opacity=".85"/><path d="${BODY}" fill="${k.body}"/>${k.marks}<path d="${BODY}" fill="url(#cxgShade)"/><path d="M60 12 Q56 22 60 32" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.4"/><path class="cx-fish-pec" d="M49 25 Q41 34 35 29 Q42 27 49 25Z" fill="${k.fin}"/><circle cx="68" cy="19" r="3.3" fill="#fff"/><circle cx="68.8" cy="19" r="1.9" fill="#0b1533"/><circle cx="69.5" cy="18.1" r=".7" fill="#fff"/>`;
+};
 const bubbles = Array.from({ length: 16 }, (_, i) => ({ x: (i * 37 + 7) % 100, s: 5 + ((i * 7) % 10), d: 7 + ((i * 5) % 7), dl: -((i * 1.7) % 9) }));
 const weeds = [
   { x: 2, h: 150, c: '#14b8a6', dl: 0 }, { x: 5.5, h: 100, c: '#22c55e', dl: -1.2 }, { x: 9, h: 130, c: '#0d9488', dl: -0.6 },
@@ -218,52 +239,106 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
       </div>
     </section>
 
-    <!-- ── 4 · Final advert ── -->
-    <section class="cx-end" aria-labelledby="end-title" data-rv data-ad>
-      <div class="cx-end-glow" aria-hidden="true"></div>
-      <img class="cx-end-head" src="/img/head-400.webp" width="387" height="400" alt="" loading="lazy" decoding="async" />
-      <p class="cx-ad-tag"><span class="cx-live" aria-hidden="true"></span> Official website</p>
-      <h2 id="end-title"><span class="cx-url cx-url-xl">findoursmart.com</span></h2>
-      <p>Services, prices, our work and how to reach us.</p>
-      <a class="cx-btn cx-btn-xl" href={official}>
-        <span>Explore Our Official Website</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={arrow} />
-      </a>
-      <ul class="cx-brands" aria-label="SMART on social media">
-        {socials.map((s) => (
-          <li><a class={`cx-brand k-${s.key}`} href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color};--c2:${s.color2}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={glyph[s.key]} /><span class="cx-brand-tip">{s.platform}</span></a></li>
-        ))}
-      </ul>
-    </section>
-
-    <!-- ── Footer: under the sea ── -->
+    <!-- ── Footer: night sky, a fishing boat, and under the sea ── -->
     <footer class="cx-sea" data-ad>
-      <div class="cx-sea-waves" aria-hidden="true" data-anim>
+      <svg class="cx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="cxcBody"><path d={BODY} /></clipPath>
+          <linearGradient id="cxgShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28" /><stop offset=".42" stop-color="#000" stop-opacity="0" /><stop offset=".72" stop-color="#fff" stop-opacity=".2" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></linearGradient>
+          <linearGradient id="cxgClown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" /><stop offset=".6" stop-color="#ff8f2e" /><stop offset="1" stop-color="#ffb066" /></linearGradient>
+          <linearGradient id="cxgTang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3fd6" /><stop offset=".55" stop-color="#3b82ff" /><stop offset="1" stop-color="#7cc4ff" /></linearGradient>
+          <linearGradient id="cxgButter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc300" /><stop offset=".6" stop-color="#ffe14d" /><stop offset="1" stop-color="#fff3b0" /></linearGradient>
+          <linearGradient id="cxgSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7ea8" /><stop offset=".5" stop-color="#b9cde3" /><stop offset="1" stop-color="#eef5ff" /></linearGradient>
+          <radialGradient id="cxgJelly" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffe0f5" stop-opacity=".95" /><stop offset=".5" stop-color="#f472b6" stop-opacity=".6" /><stop offset="1" stop-color="#a855f7" stop-opacity=".3" /></radialGradient>
+          <linearGradient id="cxgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5652e" /><stop offset=".5" stop-color="#8a4a22" /><stop offset="1" stop-color="#5a2e14" /></linearGradient>
+          <radialGradient id="cxgLamp"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9" /><stop offset="1" stop-color="#ffb703" stop-opacity="0" /></radialGradient>
+        </defs>
+      </svg>
+
+      <!-- night sky with a boat on the waves -->
+      <div class="cx-sky" aria-hidden="true" data-anim>
+        <span class="cx-moon"></span>
+        {stars.map(([x, y], i) => (<i class="cx-star" style={`left:${x}%;top:${y}%;--dl:${(i * -0.7).toFixed(1)}s`}></i>))}
+        <svg class="cx-bird b1" viewBox="0 0 26 10"><path d="M1 8 Q7 1 13 7 Q19 1 25 8" /></svg>
+        <svg class="cx-bird b2" viewBox="0 0 26 10"><path d="M1 8 Q7 1 13 7 Q19 1 25 8" /></svg>
         <div class="cx-wv s1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(24, 54)} /></svg></div>
         <div class="cx-wv s2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(18, 66)} /></svg></div>
         <div class="cx-wv s3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(14, 80)} /></svg></div>
+        <div class="cx-boat">
+          <div class="cx-boat-rock">
+            <svg class="cx-boat-svg" viewBox="0 0 250 130" width="250" height="130">
+              <circle class="cx-lamp-glow" cx="37.5" cy="64" r="22" fill="url(#cxgLamp)" />
+              <path d="M28 88 V56" stroke="#3b2a1a" stroke-width="3" />
+              <path d="M28 57 Q33 52 38 57" stroke="#3b2a1a" stroke-width="2" fill="none" />
+              <rect x="33" y="57" width="9.5" height="13" rx="2.6" fill="#ffd166" stroke="#3b2a1a" stroke-width="1.4" />
+              <path d="M84 90 L87 60 Q97 50 108 60 L111 90 Z" fill="#e63946" />
+              <path d="M88 67 H107 M88 75 H108" stroke="rgba(0,0,0,.16)" stroke-width="2" />
+              <circle cx="97" cy="46" r="9.5" fill="#c68642" />
+              <circle cx="101.5" cy="45" r="1.4" fill="#2b1a10" />
+              <path d="M98 51 Q101 52.5 104 51" stroke="#2b1a10" stroke-width="1.2" fill="none" />
+              <path d="M79 40 Q97 33 115 40 Q97 44 79 40Z" fill="#d9a441" />
+              <path d="M88 39 Q97 23 106 39 Z" fill="#f2c45a" />
+              <path d="M88.5 37 Q97 33 105.5 37" stroke="#b3261e" stroke-width="2.6" fill="none" />
+              <g class="cx-rod-arm">
+                <path d="M103 64 Q116 71 128 61" stroke="#e63946" stroke-width="7.5" stroke-linecap="round" fill="none" />
+                <circle cx="129" cy="60" r="4.2" fill="#c68642" />
+                <path d="M120 67 Q182 22 236 8" stroke="#2b1d12" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              </g>
+              <path d="M6 86 H214" stroke="#4a2a14" stroke-width="6" stroke-linecap="round" />
+              <path d="M8 88 H212 Q204 116 174 124 H50 Q18 118 8 88 Z" fill="url(#cxgWood)" />
+              <path d="M14 99 H206 M24 111 H196" stroke="rgba(0,0,0,.22)" stroke-width="2" />
+              <text x="112" y="108" text-anchor="middle" font-family="Sora, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="rgba(255,255,255,.88)">SMART</text>
+            </svg>
+            <span class="cx-fline"></span>
+            <span class="cx-bobber"></span>
+            <svg class="cx-hook" viewBox="0 0 12 20"><path d="M6 0 V13 Q6 18 2 17 Q-1 16 1 12" fill="none" stroke="#d6dde8" stroke-width="1.8" stroke-linecap="round" /></svg>
+            <span class="cx-nibble"><svg viewBox="0 0 80 44" width="46" height="26" set:html={fishSvg('tang')} /></span>
+          </div>
+        </div>
+        <div class="cx-wv s4"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(10, 92)} /></svg></div>
       </div>
+
       <div class="cx-sea-body" data-anim>
         <div class="cx-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="cx-bubbles" aria-hidden="true">
           {bubbles.map((u) => (<i style={`--x:${u.x}%;--s:${u.s}px;--d:${u.d}s;--dl:${u.dl}s`}></i>))}
         </div>
+        <div class="cx-jellies" aria-hidden="true">
+          {jellies.map((j) => (
+            <span class="cx-jelly" style={`left:${j.x}%;top:${j.y}%;--dl:${j.dl}s`}>
+              <svg viewBox="0 0 60 112" width={j.s} height={Math.round(j.s * 1.87)}>
+                <g class="cx-jelly-tent" fill="none" stroke-linecap="round">
+                  <path d="M14 36 Q8 54 15 70 T13 106" stroke="rgba(255,170,230,.55)" stroke-width="1.6" />
+                  <path d="M23 38 Q19 58 25 76 T22 110" stroke="rgba(255,170,230,.5)" stroke-width="1.4" />
+                  <path d="M37 38 Q41 58 35 76 T38 110" stroke="rgba(255,170,230,.5)" stroke-width="1.4" />
+                  <path d="M46 36 Q52 54 45 70 T47 106" stroke="rgba(255,170,230,.55)" stroke-width="1.6" />
+                  <path d="M28 37 Q31 54 26 68 Q24 76 29 84" stroke="rgba(255,220,245,.75)" stroke-width="3.2" />
+                  <path d="M32 37 Q30 56 35 70 Q37 78 32 88" stroke="rgba(255,220,245,.75)" stroke-width="3.2" />
+                </g>
+                <g class="cx-jelly-bell">
+                  <path d="M6 36 Q6 4 30 4 Q54 4 54 36 Q48 32 42 36 Q36 32 30 36 Q24 32 18 36 Q12 32 6 36 Z" fill="url(#cxgJelly)" />
+                  <ellipse cx="22" cy="15" rx="8" ry="4.5" fill="rgba(255,255,255,.4)" />
+                  <path d="M13 29 Q30 21 47 29" stroke="rgba(255,255,255,.4)" fill="none" stroke-width="1.4" />
+                </g>
+              </svg>
+            </span>
+          ))}
+        </div>
         <div class="cx-fishes" aria-hidden="true">
           {fish.map((f) => (
             <span class={`cx-fish${f.rtl ? ' rtl' : ''}`} style={`top:${f.y}%;--dur:${f.dur}s;--dl:${f.dl}s;opacity:${f.o}`}>
               <span class="cx-fish-bob" style={`--bd:${(2.4 + f.s / 40).toFixed(2)}s`}>
-                <svg viewBox="0 0 64 36" width={f.s} height={Math.round(f.s * 0.5625)} style={`--a:${f.a};--b:${f.b}`}>
-                  <path class="cx-fish-tail" d="M15 18 L2 5 Q6 18 2 31 Z" />
-                  <path class="cx-fish-fin" d="M27 8 Q36 -3 47 8 Z" />
-                  <path class="cx-fish-body" d="M11 18 C19 4 44 2 62 18 C44 34 19 32 11 18 Z" />
-                  <path class="cx-fish-stripe" d="M31 6.5 Q27 18 31 29.5" />
-                  <path class="cx-fish-stripe" d="M43 6.2 Q40 18 43 29.8" />
-                  <ellipse cx="40" cy="22" rx="12" ry="4" fill="#fff" opacity=".2" />
-                  <circle cx="53" cy="15" r="2.8" fill="#fff" /><circle cx="53.7" cy="15" r="1.4" fill="#0b1533" />
-                </svg>
+                <svg viewBox="0 0 80 44" width={f.s} height={Math.round(f.s * 0.55)} set:html={fishSvg(f.t)} />
               </span>
             </span>
           ))}
+          <span class="cx-fish cx-school" style="top:50%;--dur:40s;--dl:-22s">
+            <span class="cx-school-in">
+              {school.map(([x, y], i) => (
+                <span class="cx-fish-bob" style={`left:${x}px;top:${y}px;--bd:${(2 + (i % 3) * 0.4).toFixed(1)}s`}><svg viewBox="0 0 80 44" width="30" height="17" set:html={fishSvg('silver')} /></span>
+              ))}
+            </span>
+          </span>
         </div>
         <div class="cx-weeds" aria-hidden="true">
           {weeds.map((w) => (
@@ -280,10 +355,10 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
           <p class="cx-foot-tag">Intelligent solutions. Smarter future.</p>
           <ul class="cx-brands cx-brands-sm" aria-label="SMART on social media">
             {socials.map((s) => (
-          <li><a class={`cx-brand k-${s.key}`} href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color};--c2:${s.color2}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={glyph[s.key]} /><span class="cx-brand-tip">{s.platform}</span></a></li>
-        ))}
+              <li><a class={`cx-brand k-${s.key}`} href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color};--c2:${s.color2}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={glyph[s.key]} /><span class="cx-brand-tip">{s.platform}</span></a></li>
+            ))}
           </ul>
-          <a class="cx-foot-site" href={official}><span class="cx-live" aria-hidden="true"></span> Visit findoursmart.com <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={arrow} /></a>
+          <a class="cx-foot-site" href={official}><span class="cx-live" aria-hidden="true"></span> Explore Our Official Website <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={arrow} /></a>
           <p class="cx-foot-contact"><a href={`tel:${company.contact.phone}`}>{company.contact.phoneDisplay}</a><span aria-hidden="true">·</span><a href={`mailto:${company.contact.email}`}>{company.contact.email}</a></p>
           <p class="cx-foot-copy">© {year} {company.name} · Reg. {company.registration.number} · {company.contact.city}, Sri Lanka</p>
         </div>
