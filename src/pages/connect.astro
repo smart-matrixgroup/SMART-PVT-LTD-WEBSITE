@@ -5,6 +5,7 @@
 import Layout from '../connect/ConnectLayout.astro';
 import { SITE_URL, company } from '../data/site';
 import { socials, glyph, journey, sitePoints } from '../connect/data';
+import { boatSvg } from '../connect/boat';
 
 const title = 'Follow SMART [PVT] LTD on social media | Facebook, Instagram, TikTok and more';
 const description =
@@ -248,76 +249,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
         <div class="cx-wv s3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(14, 80)} /></svg></div>
         <div class="cx-boat">
           <div class="cx-boat-rock">
-            <svg class="cx-boat-svg" viewBox="0 0 310 190" width="310" height="190">
-              <!-- far rim and the inside of the boat -->
-              <path d="M24 124 Q26 118 31 118 Q150 103 284 101 Q289 103 288 106 Q150 134 24 124 Z" fill="url(#cxgDeck)" />
-              <path d="M31 118 Q150 103 284 101" stroke="#7a3e18" stroke-width="3.5" fill="none" stroke-linecap="round" />
-              <path d="M40 121 Q150 110 278 106 M44 123 Q150 116 270 110" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none" />
-              <!-- seats -->
-              <path d="M58 124 L68 112 L88 111 L80 125 Z" fill="#d9965a" /><path d="M58 124 L80 125 L80 127 L58 126 Z" fill="#8f5028" />
-              <path d="M196 120 L204 106 L224 105 L218 119 Z" fill="#d9965a" /><path d="M196 120 L218 119 L218 121 L196 122 Z" fill="#8f5028" />
-              <!-- mast, sail and flag -->
-              <path d="M165 122 V8" stroke="#6b4423" stroke-width="4" stroke-linecap="round" />
-              <path d="M169 26 L169 110 L240 108 Q215 64 169 26 Z" fill="url(#cxgSail)" stroke="#d2c29c" stroke-width="1.2" />
-              <path d="M169 40 Q200 70 228 102" stroke="rgba(0,0,0,.06)" stroke-width="6" fill="none" />
-              <g fill="none" stroke="#2563ff" stroke-width="2.6" stroke-linecap="round"><circle cx="196" cy="66" r="3.6" /><path d="M196 69.6 V91 M189 75 H203 M185 84 Q196 99 207 84" /></g>
-              <path d="M165 110 L242 108" stroke="#6b4423" stroke-width="3" stroke-linecap="round" />
-              <path class="cx-flag" d="M166 9 Q177 5 187 10 Q197 15 207 11 L207 25 Q197 29 187 24 Q177 19 166 23 Z" fill="url(#cxgFlag)" />
-              <text x="187" y="20.5" text-anchor="middle" font-family="Sora, sans-serif" font-size="7" font-weight="700" fill="#fff" class="cx-flag">SMART</text>
-              <!-- lantern on the stern -->
-              <circle class="cx-lamp-glow" cx="45" cy="94" r="22" fill="url(#cxgLamp)" />
-              <path d="M34 122 V82 M34 84 H45" stroke="#4a2a14" stroke-width="2.6" fill="none" stroke-linecap="round" />
-              <path d="M40 88 H50 L49 101 H41 Z" fill="#ffd166" stroke="#3b2a1a" stroke-width="1.4" />
-              <path d="M39 88 H51 M40 101 H50" stroke="#3b2a1a" stroke-width="2" />
-              <!-- sailor boy -->
-              <g class="cx-sailor">
-                <path d="M92 90 Q104 96 122 100" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" fill="none" />
-                <path d="M85 126 L88 86 Q100 78 112 86 L115 126 Z" fill="url(#cxpStripe)" />
-                <path d="M89 84 L100 101 L111 84 Q100 79 89 84 Z" fill="#1e3a8a" />
-                <path d="M96 96 L100 109 L104 96 Z" fill="#e11d48" />
-                <rect x="96" y="77" width="8" height="8" rx="3" fill="#e9b27a" />
-                <circle cx="100" cy="68" r="12.5" fill="#f1c27d" />
-                <circle cx="88.6" cy="69.5" r="3" fill="#e0ac69" />
-                <path d="M87 66 Q87 53 100 53 Q113 53 113.5 63 Q107 59 100 61 Q93 59 87 66 Z" fill="#2b1a10" />
-                <circle cx="88" cy="63" r="3.2" fill="#2b1a10" /><circle cx="112" cy="61" r="2.6" fill="#2b1a10" />
-                <circle cx="105" cy="68" r="1.7" fill="#1b120a" /><circle cx="111" cy="68" r="1.5" fill="#1b120a" />
-                <circle cx="105.5" cy="67.4" r=".5" fill="#fff" /><circle cx="111.4" cy="67.4" r=".45" fill="#fff" />
-                <circle cx="110" cy="73.5" r="2.4" fill="rgba(255,110,110,.35)" />
-                <path d="M104 74.5 Q108 78 112 74.5" stroke="#7a3b1e" stroke-width="1.3" fill="none" stroke-linecap="round" />
-                <path d="M84 58 Q100 43 116 58 Q100 53 84 58 Z" fill="#fff" stroke="#cbd5e1" stroke-width=".8" />
-                <path d="M85 59 Q100 53 115 59 L115 63 Q100 57.5 85 63 Z" fill="#1e3a8a" />
-                <circle cx="100" cy="59" r="2" fill="#fbbf24" />
-                <path d="M101 63 Q112 61 119 65 Q110 66 101 64.5 Z" fill="#111827" />
-                <g class="cx-rod-arm">
-                  <path d="M108 90 Q118 100 128 104" stroke="#f8fafc" stroke-width="7.5" stroke-linecap="round" fill="none" />
-                  <path d="M108 90 Q118 100 128 104" stroke="#1e3a8a" stroke-width="7.5" stroke-dasharray="2.4 3.6" fill="none" />
-                  <circle cx="129" cy="104" r="4.3" fill="#f1c27d" />
-                  <circle cx="125" cy="108" r="3.4" fill="#475569" stroke="#1f2937" stroke-width="1" />
-                  <path d="M118 112 Q210 46 300 26" stroke="#2b1d12" stroke-width="2.8" fill="none" stroke-linecap="round" />
-                </g>
-              </g>
-              <!-- near side of the hull -->
-              <path d="M24 124 Q150 134 288 106 L283 124 Q268 156 230 166 Q150 177 70 170 Q36 162 24 124 Z" fill="url(#cxgWood)" />
-              <path d="M28 136 Q150 148 284 118 M36 148 Q150 160 276 132 M50 160 Q150 170 262 146" stroke="rgba(0,0,0,.24)" stroke-width="1.6" fill="none" />
-              <path d="M30 138 Q150 150 283 120 M40 150 Q150 162 274 134" stroke="rgba(255,220,170,.18)" stroke-width="1" fill="none" />
-              <path d="M26 130 Q150 141 286 112" stroke="#2563ff" stroke-width="4.5" fill="none" />
-              <path d="M27 134.5 Q150 145.5 285 116.5" stroke="#48d6ff" stroke-width="1.6" fill="none" />
-              <g transform="rotate(-5 153 151)"><rect x="118" y="143" width="70" height="17" rx="4" fill="#fdf6e3" stroke="#7a3e18" stroke-width="1.6" /><text x="153" y="155.5" text-anchor="middle" font-family="Sora, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8" fill="#1e3a8a">SMART</text></g>
-              <path d="M24 124 Q150 134 288 106" stroke="#7a3e18" stroke-width="5" fill="none" stroke-linecap="round" />
-              <path d="M26 122.4 Q150 132.2 287 104.4" stroke="#e7a96d" stroke-width="1.4" fill="none" />
-              <path d="M286 108 Q295 94 290 82" stroke="#7a3e18" stroke-width="6" fill="none" stroke-linecap="round" />
-              <path d="M25 124 Q18 112 22 100" stroke="#7a3e18" stroke-width="5" fill="none" stroke-linecap="round" />
-              <path d="M289 112 Q298 130 293 146" stroke="#d4b07a" stroke-width="2.2" fill="none" />
-              <circle cx="293" cy="149" r="3.2" fill="none" stroke="#d4b07a" stroke-width="2" />
-              <!-- a seagull resting on the bow -->
-              <g class="cx-gull">
-                <path d="M258 106 V111 M264 106 V110" stroke="#f59e0b" stroke-width="1.3" />
-                <path d="M252 101 L245 98 L248 104 Z" fill="#64748b" />
-                <ellipse cx="261" cy="101" rx="10" ry="6.2" fill="#fff" />
-                <path d="M254 99 Q263 94 269 101 Q262 104 254 99 Z" fill="#94a3b8" />
-                <g class="cx-gull-head"><circle cx="269.5" cy="94" r="4.8" fill="#fff" /><path d="M273.6 93.6 L280 95 L273.6 96.2 Z" fill="#f59e0b" /><circle cx="271" cy="93" r=".95" fill="#111" /></g>
-              </g>
-            </svg>
+            <svg class="cx-boat-svg" viewBox="0 0 310 190" width="310" height="190" set:html={boatSvg} />
             <span class="cx-fline"></span>
             <span class="cx-bobber"></span>
             <svg class="cx-hook" viewBox="0 0 12 20"><path d="M6 0 V13 Q6 18 2 17 Q-1 16 1 12" fill="none" stroke="#d6dde8" stroke-width="1.8" stroke-linecap="round" /></svg>

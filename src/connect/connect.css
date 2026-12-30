@@ -371,11 +371,12 @@
 .cx-brands-sm .cx-brand { width: 46px; height: 46px; border-radius: 15px; }
 
 /* ═════════ Footer: night sky, a fishing boat, then under the sea ═════════ */
-.cx-sea { position: relative; }
+/* the whole footer (sky + sea) fills exactly one screen; the fixed header sits over the top of the sky */
+.cx-sea { position: relative; display: flex; flex-direction: column; min-height: 100svh; }
 .cx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* the sky sits above the water so the fishing line can hang down into it */
-.cx-sky { position: relative; z-index: 2; height: 260px; margin: 40px 0 -1px; overflow-x: clip; pointer-events: none; }
-.cx-moon { position: absolute; left: 12%; top: 26px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf0, #ffeaa8 58%, #f2cd72); box-shadow: 0 0 40px 12px rgba(255, 236, 170, 0.26), 0 0 130px 46px rgba(255, 236, 170, 0.1); }
+.cx-sky { position: relative; z-index: 2; flex: none; height: clamp(250px, 34svh, 300px); margin: 40px 0 -1px; overflow-x: clip; pointer-events: none; }
+.cx-moon { position: absolute; left: 12%; top: 92px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf0, #ffeaa8 58%, #f2cd72); box-shadow: 0 0 40px 12px rgba(255, 236, 170, 0.26), 0 0 130px 46px rgba(255, 236, 170, 0.1); }
 .cx-moon::after { content: ''; position: absolute; left: 26%; top: 52%; width: 9px; height: 9px; border-radius: 50%; background: rgba(214, 170, 80, 0.35); box-shadow: 14px -12px 0 -2px rgba(214, 170, 80, 0.3); }
 .cx-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: cx-twinkle 2.6s ease-in-out var(--dl) infinite alternate; }
 @keyframes cx-twinkle { from { opacity: 0.25; transform: scale(0.7); } to { opacity: 1; transform: scale(1.2); } }
@@ -391,7 +392,7 @@
 .cx-sky .s3 { animation-duration: 11s; animation-direction: reverse; } .cx-sky .s3 path { fill: #0b63b0; }
 .cx-sky .s4 { animation-duration: 9s; } .cx-sky .s4 path { fill: rgba(11, 99, 176, 0.6); }
 /* the boat drifts a little and rocks on the waves */
-.cx-boat { position: absolute; left: 60%; bottom: -5px; width: 310px; height: 190px; scale: 1.15; transform-origin: 50% 100%; animation: cx-boat-drift 16s ease-in-out infinite alternate; }
+.cx-boat { position: absolute; left: 60%; bottom: -5px; width: 310px; height: 190px; scale: 1; transform-origin: 50% 100%; animation: cx-boat-drift 16s ease-in-out infinite alternate; }
 @keyframes cx-boat-drift { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
 .cx-boat-rock { position: relative; width: 100%; height: 100%; transform-origin: 50% 85%; animation: cx-rock 4.2s ease-in-out infinite; }
 @keyframes cx-rock { 0%, 100% { transform: rotate(-2.4deg) translateY(0); } 50% { transform: rotate(2.4deg) translateY(-5px); } }
@@ -400,21 +401,23 @@
 @keyframes cx-flag { from { transform: skewY(-4deg) scaleX(0.96); } to { transform: skewY(4deg) scaleX(1.02); } }
 .cx-gull-head { transform-origin: 268px 97px; animation: cx-gull 6s ease-in-out infinite; }
 @keyframes cx-gull { 0%, 40%, 100% { transform: rotate(0); } 48%, 60% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
+.cx-ribbon { transform-origin: 86px 61px; animation: cx-ribbon 1.4s ease-in-out infinite alternate; }
+@keyframes cx-ribbon { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
 .cx-lamp-glow { animation: cx-flicker 1.8s ease-in-out infinite alternate; }
 @keyframes cx-flicker { from { opacity: 0.55; } to { opacity: 1; } }
 /* every few seconds a fish nibbles and the rod gives a little tug */
 .cx-rod-arm { transform-origin: 108px 90px; animation: cx-tug 5s ease-in-out infinite; }
 @keyframes cx-tug { 0%, 44%, 66%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } 56% { transform: rotate(1.5deg); } }
-.cx-fline { position: absolute; left: 300px; top: 26px; width: 1px; height: 300px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(220, 235, 255, 0.4)); }
+.cx-fline { position: absolute; left: 300px; top: 26px; width: 1px; height: 230px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(220, 235, 255, 0.4)); }
 .cx-bobber { position: absolute; left: 295.5px; top: 146px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(#ef4444 50%, #fff 50%); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); animation: cx-bobber 5s ease-in-out infinite; }
 @keyframes cx-bobber { 0%, 44%, 66%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } 56% { transform: translateY(-2px); } }
-.cx-hook { position: absolute; left: 294px; top: 322px; width: 12px; height: 20px; overflow: visible; }
-.cx-nibble { position: absolute; left: 234px; top: 322px; animation: cx-nibble 5s ease-in-out infinite; }
+.cx-hook { position: absolute; left: 294px; top: 252px; width: 12px; height: 20px; overflow: visible; }
+.cx-nibble { position: absolute; left: 234px; top: 252px; animation: cx-nibble 5s ease-in-out infinite; }
 .cx-nibble img { display: block; width: 56px; height: auto; }
 @keyframes cx-nibble { 0%, 100% { transform: translate(-46px, 8px); } 40% { transform: translate(-8px, 0); } 50% { transform: translate(0, 0); } 56% { transform: translate(-14px, 3px); } 75% { transform: translate(-46px, 8px); } }
 
-.cx-sea-body { position: relative; isolation: isolate; overflow: hidden; min-height: 560px; display: grid; place-items: center;
-  padding: 110px 20px calc(110px + env(safe-area-inset-bottom));
+.cx-sea-body { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: grid; place-items: center;
+  padding: 36px 20px calc(44px + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, #0b63b0 0%, #08498a 30%, #063366 62%, #04224a 88%, #03193a 100%); }
 /* light from the surface */
 .cx-rays { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
@@ -535,10 +538,10 @@
   .cx-journey .cx-dot { position: absolute; left: 19px; top: 0; margin: 0; }
   .cx-brand { width: 48px; height: 48px; border-radius: 16px; }
   .cx-brands { gap: 9px; }
-  .cx-sea-body { min-height: 620px; padding-top: 130px; }
-  .cx-sky { height: 220px; }
+  .cx-sea-body { padding: 70px 16px calc(36px + env(safe-area-inset-bottom)); }
+  .cx-sky { height: 210px; margin-top: 24px; }
   .cx-sky .cx-wv { height: 80px; }
-  .cx-moon { left: 8%; top: 70px; width: 40px; height: 40px; }
+  .cx-moon { left: 8%; top: 78px; width: 40px; height: 40px; }
   .cx-boat { left: auto; right: 0; bottom: 0; scale: 0.6; transform-origin: 100% 100%; }
   .cx-family, .cx-turtle { zoom: 0.66; }
   .k-shark img { width: 260px; height: auto; }
