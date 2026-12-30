@@ -47,6 +47,7 @@ The single reference for how findoursmart.com looks and behaves. **Read this bef
 | Services showcase | `src/pages/services/index.astro` (Page with `bare`, own hero in the `hero` slot) | /services: centred emblem + editorial headline (Sora light caps + italic serif accents), cover-flow row of service cards (middle one large), bottom sheet with full details (`/services#<id>` opens it), list of all services below |
 | Blog post | `src/layouts/Post.astro` (wraps Page) | Markdown posts in `src/pages/blog/*.md` |
 | Legal | `src/layouts/Legal.astro` | Privacy, terms |
+| Promo / social (standalone) | `src/pages/connect.astro` + `src/connect/` (own layout `ConnectLayout.astro`, styles `connect.css`, script `connect.ts`, data `data.ts`) | /connect: cinematic welcome, social media cards with Follow buttons, scroll-story timeline (who we are, mission and vision, journey, innovation, services, products, projects, roadmap) and an "Explore Our Official Website" button. Fully separate from the main site: it does not load `base.css`, `Base.astro` or the Christmas overlay, and all its classes start with `cx-`. Its social links live in `src/connect/data.ts`. Not linked from the main site; share it in social bios and QR codes. |
 
 ### Content page building blocks (`Page.astro` styles)
 
