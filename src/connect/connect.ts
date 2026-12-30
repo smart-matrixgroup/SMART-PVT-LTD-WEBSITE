@@ -1,4 +1,4 @@
-// /connect page script: welcome sequence, 3D globe, orbiting platform icons, reveals, floating website advert and card tilt.
+// /connect page script: welcome sequence, 3D globe, orbiting platform icons, reveals, sea footer and waves, floating website advert and card tilt.
 // Performance rules (learned on the main site): no layout reads while loading, sizes come from
 // ResizeObserver, every animation loop pauses when off screen or when the tab is hidden.
 
@@ -214,6 +214,16 @@ function initFloat() {
   }, { passive: true });
 }
 
+// ── Waves, fish and bubbles only move while they are on screen ──
+function initAnim() {
+  const els = document.querySelectorAll<HTMLElement>('[data-anim]');
+  if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('on')); return; }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle('on', e.isIntersecting);
+  }, { rootMargin: '120px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
 // ── Cards lean toward the pointer (mouse only) ──
 function initTilt() {
   if (still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -237,4 +247,5 @@ const orbit = document.querySelector<HTMLElement>('.cx-orbit');
 if (orbit) initOrbit(orbit);
 initReveal();
 initFloat();
+initAnim();
 initTilt();

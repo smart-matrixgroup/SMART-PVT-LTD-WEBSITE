@@ -11,6 +11,35 @@ const description =
   'Follow SMART [PVT] LTD, a software company in Trincomalee, Sri Lanka, on Facebook, Instagram, LinkedIn, TikTok, YouTube and Threads. Our full website is findoursmart.com.';
 const official = `${SITE_URL}/`;
 const year = new Date().getFullYear();
+// a wave that repeats every 720 units, drawn over 2880 so a -50% slide loops without a seam
+const wave = (amp: number, base: number) => {
+  let d = `M0 ${base}`;
+  for (let k = 0; k < 8; k++) d += ` Q${k * 360 + 180} ${base + (k % 2 ? amp : -amp)} ${(k + 1) * 360} ${base}`;
+  return d + ' V120 H0 Z';
+};
+// sea footer: fish (y = depth %, s = size px, dur/dl = seconds, a/b = body/fin colours)
+const fish = [
+  { y: 14, s: 74, dur: 24, dl: -4, a: '#ff8a3d', b: '#ffffff', rtl: false, o: 1 },
+  { y: 26, s: 46, dur: 30, dl: -18, a: '#ffd43b', b: '#ff9f1c', rtl: true, o: 0.9 },
+  { y: 8, s: 34, dur: 36, dl: -9, a: '#7dd3fc', b: '#2563ff', rtl: false, o: 0.55 },
+  { y: 40, s: 58, dur: 28, dl: -22, a: '#ff6b9a', b: '#ffe1ea', rtl: true, o: 0.95 },
+  { y: 72, s: 66, dur: 26, dl: -12, a: '#5ef0a8', b: '#0f9f8f', rtl: false, o: 0.95 },
+  { y: 82, s: 40, dur: 33, dl: -2, a: '#a78bfa', b: '#f0abfc', rtl: true, o: 0.75 },
+  { y: 62, s: 30, dur: 40, dl: -27, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.5 },
+  { y: 66, s: 26, dur: 40, dl: -25.6, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.5 },
+  { y: 58, s: 24, dur: 40, dl: -24.4, a: '#48d6ff', b: '#e0f7ff', rtl: false, o: 0.45 },
+];
+const bubbles = Array.from({ length: 16 }, (_, i) => ({ x: (i * 37 + 7) % 100, s: 5 + ((i * 7) % 10), d: 7 + ((i * 5) % 7), dl: -((i * 1.7) % 9) }));
+const weeds = [
+  { x: 2, h: 150, c: '#14b8a6', dl: 0 }, { x: 5.5, h: 100, c: '#22c55e', dl: -1.2 }, { x: 9, h: 130, c: '#0d9488', dl: -0.6 },
+  { x: 88, h: 120, c: '#22c55e', dl: -0.9 }, { x: 92, h: 160, c: '#14b8a6', dl: -1.6 }, { x: 96, h: 105, c: '#0d9488', dl: -0.3 },
+];
+const facts = [
+  { k: 'Founded', v: company.registration.incorporated },
+  { k: 'Registration', v: company.registration.number },
+  { k: 'Head office', v: `${company.contact.city}, Sri Lanka` },
+  { k: 'Languages', v: 'English · Tamil · Sinhala' },
+];
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
 ---
 <Layout title={title} description={description} path="/connect">
@@ -32,7 +61,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
   </div>
 
   <div class="cx" data-cx>
-    <div class="cx-bg" aria-hidden="true"><span class="cx-orb o1"></span><span class="cx-orb o2"></span></div>
+    <div class="cx-bg" aria-hidden="true"><span class="cx-orb o1"></span><span class="cx-orb o2"></span><span class="cx-orb o3"></span></div>
 
     <header class="cx-top">
       <a class="cx-top-logo" href={official} aria-label="SMART [PVT] LTD official website">
@@ -86,6 +115,11 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
           ))}
         </ul>
       </div>
+      <div class="cx-hero-waves" aria-hidden="true" data-anim>
+        <div class="cx-wl w1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(26, 60).replace(' V120 H0 Z', '')} /></svg></div>
+        <div class="cx-wl w2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(18, 70).replace(' V120 H0 Z', '')} /></svg></div>
+        <div class="cx-wl w3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(32, 54).replace(' V120 H0 Z', '')} /></svg></div>
+      </div>
     </section>
 
     <!-- ── 2 · The official website, promoted like an advert ── -->
@@ -130,36 +164,58 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
     </section>
 
     <!-- ── 3 · Who we are, in short ── -->
+    <!-- ── 3 · Who we are (light section between waves) ── -->
     <section class="cx-about" aria-labelledby="about-title">
-      <div class="cx-about-head" data-rv>
-        <p class="cx-kicker">Who we are</p>
-        <h2 id="about-title">A Sri Lankan software company, <em>since 2023</em></h2>
-        <p>{company.description}</p>
-        <ul class="cx-chips">
-          <li>Reg. {company.registration.number}</li>
-          <li>{company.contact.city}, Sri Lanka</li>
-          <li>English · Tamil · Sinhala</li>
-        </ul>
+      <div class="cx-wave cx-wave-top" aria-hidden="true" data-anim>
+        <div class="cx-wv l1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(22, 58)} /></svg></div>
+        <div class="cx-wv l2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(16, 74)} /></svg></div>
+      </div>
+      <span class="cx-about-blob b1" aria-hidden="true"></span><span class="cx-about-blob b2" aria-hidden="true"></span>
+
+      <div class="cx-about-in">
+        <div class="cx-about-grid">
+          <div class="cx-about-head" data-rv>
+            <p class="cx-kicker">Who we are</p>
+            <h2 id="about-title">A Sri Lankan software company, <em>since 2023</em></h2>
+            <p>{company.description}</p>
+            <a class="cx-about-link" href={official}>Read more about us on findoursmart.com <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" set:html={arrow} /></a>
+          </div>
+          <aside class="cx-idcard" data-rv style="--i:1" aria-label="Company facts">
+            <div class="cx-idcard-top">
+              <span class="cx-idcard-logo"><img src="/img/head-180.webp" width="174" height="180" alt="" loading="lazy" decoding="async" /></span>
+              <div><b>{company.name}</b><span>Registered software company</span></div>
+            </div>
+            <dl class="cx-facts">
+              {facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+            </dl>
+          </aside>
+        </div>
+
+        <div class="cx-mv">
+          <div class="cx-mv-i m1" data-rv style="--i:0">
+            <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+            <h3>Our mission</h3>
+            <p>{company.missionShort}</p>
+          </div>
+          <div class="cx-mv-i m2" data-rv style="--i:1">
+            <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <h3>Our vision</h3>
+            <p>{company.visionShort}</p>
+          </div>
+        </div>
+
+        <h3 class="cx-journey-title" data-rv>Our journey</h3>
+        <ol class="cx-journey" data-rv>
+          {journey.map((j, i) => (
+            <li style={`--i:${i}`}><span class="cx-dot" aria-hidden="true"></span><span class="cx-when">{j.when}</span><h3>{j.title}</h3><p>{j.text}</p></li>
+          ))}
+        </ol>
       </div>
 
-      <div class="cx-mv">
-        <div class="cx-mv-i" data-rv style="--i:0">
-          <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
-          <h3>Our mission</h3>
-          <p>{company.missionShort}</p>
-        </div>
-        <div class="cx-mv-i" data-rv style="--i:1">
-          <span class="cx-mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
-          <h3>Our vision</h3>
-          <p>{company.visionShort}</p>
-        </div>
+      <div class="cx-wave cx-wave-bottom" aria-hidden="true" data-anim>
+        <div class="cx-wv l1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(22, 58)} /></svg></div>
+        <div class="cx-wv l2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(16, 74)} /></svg></div>
       </div>
-
-      <ol class="cx-journey" data-rv>
-        {journey.map((j, i) => (
-          <li style={`--i:${i}`}><span class="cx-dot" aria-hidden="true"></span><span class="cx-when">{j.when}</span><h3>{j.title}</h3><p>{j.text}</p></li>
-        ))}
-      </ol>
     </section>
 
     <!-- ── 4 · Final advert ── -->
@@ -173,16 +229,65 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
         <span>Explore Our Official Website</span>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={arrow} />
       </a>
-      <ul class="cx-end-social" aria-label="SMART on social media">
+      <ul class="cx-brands" aria-label="SMART on social media">
         {socials.map((s) => (
-          <li><a href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color}`}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" set:html={glyph[s.key]} /></a></li>
+          <li><a class={`cx-brand k-${s.key}`} href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color};--c2:${s.color2}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={glyph[s.key]} /><span class="cx-brand-tip">{s.platform}</span></a></li>
         ))}
       </ul>
     </section>
 
-    <footer class="cx-foot">
-      <p>© {year} {company.name} · Reg. {company.registration.number} · {company.contact.city}, Sri Lanka</p>
-      <p><a href={`tel:${company.contact.phone}`}>{company.contact.phoneDisplay}</a> · <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a></p>
+    <!-- ── Footer: under the sea ── -->
+    <footer class="cx-sea" data-ad>
+      <div class="cx-sea-waves" aria-hidden="true" data-anim>
+        <div class="cx-wv s1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(24, 54)} /></svg></div>
+        <div class="cx-wv s2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(18, 66)} /></svg></div>
+        <div class="cx-wv s3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(14, 80)} /></svg></div>
+      </div>
+      <div class="cx-sea-body" data-anim>
+        <div class="cx-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cx-bubbles" aria-hidden="true">
+          {bubbles.map((u) => (<i style={`--x:${u.x}%;--s:${u.s}px;--d:${u.d}s;--dl:${u.dl}s`}></i>))}
+        </div>
+        <div class="cx-fishes" aria-hidden="true">
+          {fish.map((f) => (
+            <span class={`cx-fish${f.rtl ? ' rtl' : ''}`} style={`top:${f.y}%;--dur:${f.dur}s;--dl:${f.dl}s;opacity:${f.o}`}>
+              <span class="cx-fish-bob" style={`--bd:${(2.4 + f.s / 40).toFixed(2)}s`}>
+                <svg viewBox="0 0 64 36" width={f.s} height={Math.round(f.s * 0.5625)} style={`--a:${f.a};--b:${f.b}`}>
+                  <path class="cx-fish-tail" d="M15 18 L2 5 Q6 18 2 31 Z" />
+                  <path class="cx-fish-fin" d="M27 8 Q36 -3 47 8 Z" />
+                  <path class="cx-fish-body" d="M11 18 C19 4 44 2 62 18 C44 34 19 32 11 18 Z" />
+                  <path class="cx-fish-stripe" d="M31 6.5 Q27 18 31 29.5" />
+                  <path class="cx-fish-stripe" d="M43 6.2 Q40 18 43 29.8" />
+                  <ellipse cx="40" cy="22" rx="12" ry="4" fill="#fff" opacity=".2" />
+                  <circle cx="53" cy="15" r="2.8" fill="#fff" /><circle cx="53.7" cy="15" r="1.4" fill="#0b1533" />
+                </svg>
+              </span>
+            </span>
+          ))}
+        </div>
+        <div class="cx-weeds" aria-hidden="true">
+          {weeds.map((w) => (
+            <svg class="cx-weed" viewBox="0 0 40 160" preserveAspectRatio="none" style={`left:${w.x}%;height:${w.h}px;--dl:${w.dl}s`}><path d="M20 160 C6 130 34 110 18 80 S30 30 20 0" fill="none" stroke={w.c} stroke-width="7" stroke-linecap="round" /><path d="M20 160 C30 135 10 120 24 95" fill="none" stroke={w.c} stroke-width="5" stroke-linecap="round" opacity=".7" /></svg>
+          ))}
+        </div>
+        <div class="cx-sand" aria-hidden="true"></div>
+
+        <div class="cx-foot-in">
+          <a class="cx-foot-logo" href={official} aria-label="SMART [PVT] LTD official website">
+            <img src="/img/head-180.webp" width="174" height="180" alt="" loading="lazy" decoding="async" />
+            <img src="/img/wordmark-dark.webp" width="420" height="225" alt="SMART [PVT] LTD" loading="lazy" decoding="async" class="cx-foot-word" />
+          </a>
+          <p class="cx-foot-tag">Intelligent solutions. Smarter future.</p>
+          <ul class="cx-brands cx-brands-sm" aria-label="SMART on social media">
+            {socials.map((s) => (
+          <li><a class={`cx-brand k-${s.key}`} href={s.url} target="_blank" rel="noopener" aria-label={`SMART on ${s.platform}`} style={`--c:${s.color};--c2:${s.color2}`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={glyph[s.key]} /><span class="cx-brand-tip">{s.platform}</span></a></li>
+        ))}
+          </ul>
+          <a class="cx-foot-site" href={official}><span class="cx-live" aria-hidden="true"></span> Visit findoursmart.com <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={arrow} /></a>
+          <p class="cx-foot-contact"><a href={`tel:${company.contact.phone}`}>{company.contact.phoneDisplay}</a><span aria-hidden="true">·</span><a href={`mailto:${company.contact.email}`}>{company.contact.email}</a></p>
+          <p class="cx-foot-copy">© {year} {company.name} · Reg. {company.registration.number} · {company.contact.city}, Sri Lanka</p>
+        </div>
+      </div>
     </footer>
 
     <!-- floating advert while scrolling -->
