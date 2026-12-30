@@ -18,38 +18,22 @@ const wave = (amp: number, base: number) => {
   return d + ' V120 H0 Z';
 };
 // ── Sea footer ──
-// fish: t = kind, y = depth %, s = width px, dur/dl = seconds, rtl = swims right to left
-const fish = [
-  { t: 'clown', y: 14, s: 82, dur: 26, dl: -4, rtl: false, o: 1 },
-  { t: 'tang', y: 30, s: 76, dur: 31, dl: -16, rtl: true, o: 1 },
-  { t: 'butter', y: 8, s: 48, dur: 35, dl: -9, rtl: false, o: 0.8 },
-  { t: 'clown', y: 80, s: 56, dur: 29, dl: -21, rtl: true, o: 0.9 },
-  { t: 'tang', y: 88, s: 50, dur: 33, dl: -7, rtl: false, o: 0.85 },
-  { t: 'butter', y: 70, s: 64, dur: 27, dl: -13, rtl: true, o: 0.95 },
-];
-// a small school of silver fish that swims as one
-const school = [
-  [0, 0], [26, -14], [30, 14], [54, -24], [58, 2], [60, 26], [84, -8], [88, 18],
+// Photo fish (CC0 / public domain, Wikimedia Commons; same pictures as the SmartMark footer).
+// Each family swims as one: the first member leads, the rest follow behind it.
+// y = depth %, dur/dl = seconds, from = start offset px, w = width px, x/y = place in the family
+const sea = (k: string) => `/img/connect/sea/${k}.webp`;
+const ratio: Record<string, number> = { clownfish: 204 / 360, tang: 230 / 360, shark: 222 / 720 };
+const families = [
+  { y: 10, dur: 30, dl: -6, rtl: false, o: 1, m: [{ k: 'clownfish', w: 96, x: 0, y: 0 }, { k: 'clownfish', w: 84, x: -74, y: 30 }, { k: 'clownfish', w: 50, x: -124, y: -6 }, { k: 'clownfish', w: 42, x: -150, y: 34 }] },
+  { y: 24, dur: 38, dl: -21, rtl: true, o: 1, m: [{ k: 'tang', w: 96, x: 0, y: 0 }, { k: 'tang', w: 78, x: -80, y: -26 }, { k: 'tang', w: 64, x: -96, y: 34 }, { k: 'tang', w: 50, x: -150, y: 6 }] },
+  { y: 58, dur: 62, dl: -34, rtl: false, o: 0.72, m: [{ k: 'shark', w: 340, x: 0, y: 0 }] },
+  { y: 78, dur: 29, dl: -14, rtl: true, o: 0.95, m: [{ k: 'clownfish', w: 78, x: 0, y: 0 }, { k: 'clownfish', w: 46, x: -64, y: 22 }] },
+  { y: 88, dur: 34, dl: -3, rtl: false, o: 0.9, m: [{ k: 'tang', w: 70, x: 0, y: 0 }, { k: 'tang', w: 52, x: -62, y: -18 }, { k: 'tang', w: 44, x: -96, y: 16 }] },
 ];
 const jellies = [
   { x: 9, y: 34, s: 54, dl: 0 }, { x: 84, y: 22, s: 40, dl: -2.6 }, { x: 70, y: 58, s: 30, dl: -1.3 },
 ];
 const stars = [[6, 20], [18, 46], [31, 12], [44, 34], [57, 16], [73, 40], [88, 14], [95, 50]];
-const BODY = 'M8 22 C16 6 44 2 66 12 C74 16 78 20 78 22 C78 24 74 28 66 32 C44 42 16 38 8 22 Z';
-const kinds: Record<string, { body: string; tail: string; fin: string; marks: string }> = {
-  clown: { body: 'url(#cxgClown)', tail: '#ff7a1a', fin: '#ff9a3c',
-    marks: '<g clip-path="url(#cxcBody)" fill="none"><path d="M36 0 Q29 22 36 44" stroke="#14100c" stroke-width="10"/><path d="M36 0 Q29 22 36 44" stroke="#fff" stroke-width="6.5"/><path d="M59 2 Q54 22 59 42" stroke="#14100c" stroke-width="8.5"/><path d="M59 2 Q54 22 59 42" stroke="#fff" stroke-width="5"/><path d="M12 6 Q8 22 12 38" stroke="#14100c" stroke-width="5"/></g>' },
-  tang: { body: 'url(#cxgTang)', tail: '#ffd43b', fin: '#1d4ed8',
-    marks: '<path clip-path="url(#cxcBody)" d="M20 15 Q42 6 66 14 Q56 21 42 24 Q31 27 27 35 Q33 22 52 17 Q37 15 20 15Z" fill="#081233" opacity=".9"/>' },
-  butter: { body: 'url(#cxgButter)', tail: '#ffe066', fin: '#ffcf33',
-    marks: '<g clip-path="url(#cxcBody)"><path d="M65 0 V44" stroke="#1b1b1b" stroke-width="5"/><circle cx="30" cy="27" r="4.5" fill="#1b1b1b" opacity=".55"/><path d="M8 30 Q40 40 78 26" stroke="#ff9f1c" stroke-width="3" fill="none" opacity=".6"/></g>' },
-  silver: { body: 'url(#cxgSilver)', tail: '#9fb4cc', fin: '#c4d3e6',
-    marks: '<path clip-path="url(#cxcBody)" d="M10 22 Q40 18 78 21" stroke="#4f6f96" stroke-width="2.4" fill="none"/>' },
-};
-const fishSvg = (t: string) => {
-  const k = kinds[t];
-  return `<path class="cx-fish-tail" d="M13 22 L0 7 Q5 22 0 37 Z" fill="${k.tail}"/><path d="M28 8 Q42 -3 57 9 Z" fill="${k.fin}"/><path d="M30 36 Q40 45 50 35 Z" fill="${k.fin}" opacity=".85"/><path d="${BODY}" fill="${k.body}"/>${k.marks}<path d="${BODY}" fill="url(#cxgShade)"/><path d="M60 12 Q56 22 60 32" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.4"/><path class="cx-fish-pec" d="M49 25 Q41 34 35 29 Q42 27 49 25Z" fill="${k.fin}"/><circle cx="68" cy="19" r="3.3" fill="#fff"/><circle cx="68.8" cy="19" r="1.9" fill="#0b1533"/><circle cx="69.5" cy="18.1" r=".7" fill="#fff"/>`;
-};
 const bubbles = Array.from({ length: 16 }, (_, i) => ({ x: (i * 37 + 7) % 100, s: 5 + ((i * 7) % 10), d: 7 + ((i * 5) % 7), dl: -((i * 1.7) % 9) }));
 const weeds = [
   { x: 2, h: 150, c: '#14b8a6', dl: 0 }, { x: 5.5, h: 100, c: '#22c55e', dl: -1.2 }, { x: 9, h: 130, c: '#0d9488', dl: -0.6 },
@@ -243,14 +227,12 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
     <footer class="cx-sea" data-ad>
       <svg class="cx-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
-          <clipPath id="cxcBody"><path d={BODY} /></clipPath>
-          <linearGradient id="cxgShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28" /><stop offset=".42" stop-color="#000" stop-opacity="0" /><stop offset=".72" stop-color="#fff" stop-opacity=".2" /><stop offset="1" stop-color="#000" stop-opacity=".2" /></linearGradient>
-          <linearGradient id="cxgClown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" /><stop offset=".6" stop-color="#ff8f2e" /><stop offset="1" stop-color="#ffb066" /></linearGradient>
-          <linearGradient id="cxgTang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3fd6" /><stop offset=".55" stop-color="#3b82ff" /><stop offset="1" stop-color="#7cc4ff" /></linearGradient>
-          <linearGradient id="cxgButter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc300" /><stop offset=".6" stop-color="#ffe14d" /><stop offset="1" stop-color="#fff3b0" /></linearGradient>
-          <linearGradient id="cxgSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7ea8" /><stop offset=".5" stop-color="#b9cde3" /><stop offset="1" stop-color="#eef5ff" /></linearGradient>
+          <pattern id="cxpStripe" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff" /><rect y="3.2" width="6" height="2.4" fill="#1e3a8a" /></pattern>
+          <linearGradient id="cxgSail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" /><stop offset="1" stop-color="#eadfc4" /></linearGradient>
+          <linearGradient id="cxgFlag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563ff" /><stop offset="1" stop-color="#48d6ff" /></linearGradient>
           <radialGradient id="cxgJelly" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffe0f5" stop-opacity=".95" /><stop offset=".5" stop-color="#f472b6" stop-opacity=".6" /><stop offset="1" stop-color="#a855f7" stop-opacity=".3" /></radialGradient>
-          <linearGradient id="cxgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5652e" /><stop offset=".5" stop-color="#8a4a22" /><stop offset="1" stop-color="#5a2e14" /></linearGradient>
+          <linearGradient id="cxgWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8773a" /><stop offset=".45" stop-color="#a35a28" /><stop offset="1" stop-color="#6a3416" /></linearGradient>
+          <linearGradient id="cxgDeck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3a1c" /><stop offset="1" stop-color="#8f5028" /></linearGradient>
           <radialGradient id="cxgLamp"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9" /><stop offset="1" stop-color="#ffb703" stop-opacity="0" /></radialGradient>
         </defs>
       </svg>
@@ -266,33 +248,80 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
         <div class="cx-wv s3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(14, 80)} /></svg></div>
         <div class="cx-boat">
           <div class="cx-boat-rock">
-            <svg class="cx-boat-svg" viewBox="0 0 250 130" width="250" height="130">
-              <circle class="cx-lamp-glow" cx="37.5" cy="64" r="22" fill="url(#cxgLamp)" />
-              <path d="M28 88 V56" stroke="#3b2a1a" stroke-width="3" />
-              <path d="M28 57 Q33 52 38 57" stroke="#3b2a1a" stroke-width="2" fill="none" />
-              <rect x="33" y="57" width="9.5" height="13" rx="2.6" fill="#ffd166" stroke="#3b2a1a" stroke-width="1.4" />
-              <path d="M84 90 L87 60 Q97 50 108 60 L111 90 Z" fill="#e63946" />
-              <path d="M88 67 H107 M88 75 H108" stroke="rgba(0,0,0,.16)" stroke-width="2" />
-              <circle cx="97" cy="46" r="9.5" fill="#c68642" />
-              <circle cx="101.5" cy="45" r="1.4" fill="#2b1a10" />
-              <path d="M98 51 Q101 52.5 104 51" stroke="#2b1a10" stroke-width="1.2" fill="none" />
-              <path d="M79 40 Q97 33 115 40 Q97 44 79 40Z" fill="#d9a441" />
-              <path d="M88 39 Q97 23 106 39 Z" fill="#f2c45a" />
-              <path d="M88.5 37 Q97 33 105.5 37" stroke="#b3261e" stroke-width="2.6" fill="none" />
-              <g class="cx-rod-arm">
-                <path d="M103 64 Q116 71 128 61" stroke="#e63946" stroke-width="7.5" stroke-linecap="round" fill="none" />
-                <circle cx="129" cy="60" r="4.2" fill="#c68642" />
-                <path d="M120 67 Q182 22 236 8" stroke="#2b1d12" stroke-width="2.8" fill="none" stroke-linecap="round" />
+            <svg class="cx-boat-svg" viewBox="0 0 310 190" width="310" height="190">
+              <!-- far rim and the inside of the boat -->
+              <path d="M24 124 Q26 118 31 118 Q150 103 284 101 Q289 103 288 106 Q150 134 24 124 Z" fill="url(#cxgDeck)" />
+              <path d="M31 118 Q150 103 284 101" stroke="#7a3e18" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M40 121 Q150 110 278 106 M44 123 Q150 116 270 110" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none" />
+              <!-- seats -->
+              <path d="M58 124 L68 112 L88 111 L80 125 Z" fill="#d9965a" /><path d="M58 124 L80 125 L80 127 L58 126 Z" fill="#8f5028" />
+              <path d="M196 120 L204 106 L224 105 L218 119 Z" fill="#d9965a" /><path d="M196 120 L218 119 L218 121 L196 122 Z" fill="#8f5028" />
+              <!-- mast, sail and flag -->
+              <path d="M165 122 V8" stroke="#6b4423" stroke-width="4" stroke-linecap="round" />
+              <path d="M169 26 L169 110 L240 108 Q215 64 169 26 Z" fill="url(#cxgSail)" stroke="#d2c29c" stroke-width="1.2" />
+              <path d="M169 40 Q200 70 228 102" stroke="rgba(0,0,0,.06)" stroke-width="6" fill="none" />
+              <g fill="none" stroke="#2563ff" stroke-width="2.6" stroke-linecap="round"><circle cx="196" cy="66" r="3.6" /><path d="M196 69.6 V91 M189 75 H203 M185 84 Q196 99 207 84" /></g>
+              <path d="M165 110 L242 108" stroke="#6b4423" stroke-width="3" stroke-linecap="round" />
+              <path class="cx-flag" d="M166 9 Q177 5 187 10 Q197 15 207 11 L207 25 Q197 29 187 24 Q177 19 166 23 Z" fill="url(#cxgFlag)" />
+              <text x="187" y="20.5" text-anchor="middle" font-family="Sora, sans-serif" font-size="7" font-weight="700" fill="#fff" class="cx-flag">SMART</text>
+              <!-- lantern on the stern -->
+              <circle class="cx-lamp-glow" cx="45" cy="94" r="22" fill="url(#cxgLamp)" />
+              <path d="M34 122 V82 M34 84 H45" stroke="#4a2a14" stroke-width="2.6" fill="none" stroke-linecap="round" />
+              <path d="M40 88 H50 L49 101 H41 Z" fill="#ffd166" stroke="#3b2a1a" stroke-width="1.4" />
+              <path d="M39 88 H51 M40 101 H50" stroke="#3b2a1a" stroke-width="2" />
+              <!-- sailor boy -->
+              <g class="cx-sailor">
+                <path d="M92 90 Q104 96 122 100" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" fill="none" />
+                <path d="M85 126 L88 86 Q100 78 112 86 L115 126 Z" fill="url(#cxpStripe)" />
+                <path d="M89 84 L100 101 L111 84 Q100 79 89 84 Z" fill="#1e3a8a" />
+                <path d="M96 96 L100 109 L104 96 Z" fill="#e11d48" />
+                <rect x="96" y="77" width="8" height="8" rx="3" fill="#e9b27a" />
+                <circle cx="100" cy="68" r="12.5" fill="#f1c27d" />
+                <circle cx="88.6" cy="69.5" r="3" fill="#e0ac69" />
+                <path d="M87 66 Q87 53 100 53 Q113 53 113.5 63 Q107 59 100 61 Q93 59 87 66 Z" fill="#2b1a10" />
+                <circle cx="88" cy="63" r="3.2" fill="#2b1a10" /><circle cx="112" cy="61" r="2.6" fill="#2b1a10" />
+                <circle cx="105" cy="68" r="1.7" fill="#1b120a" /><circle cx="111" cy="68" r="1.5" fill="#1b120a" />
+                <circle cx="105.5" cy="67.4" r=".5" fill="#fff" /><circle cx="111.4" cy="67.4" r=".45" fill="#fff" />
+                <circle cx="110" cy="73.5" r="2.4" fill="rgba(255,110,110,.35)" />
+                <path d="M104 74.5 Q108 78 112 74.5" stroke="#7a3b1e" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                <path d="M84 58 Q100 43 116 58 Q100 53 84 58 Z" fill="#fff" stroke="#cbd5e1" stroke-width=".8" />
+                <path d="M85 59 Q100 53 115 59 L115 63 Q100 57.5 85 63 Z" fill="#1e3a8a" />
+                <circle cx="100" cy="59" r="2" fill="#fbbf24" />
+                <path d="M101 63 Q112 61 119 65 Q110 66 101 64.5 Z" fill="#111827" />
+                <g class="cx-rod-arm">
+                  <path d="M108 90 Q118 100 128 104" stroke="#f8fafc" stroke-width="7.5" stroke-linecap="round" fill="none" />
+                  <path d="M108 90 Q118 100 128 104" stroke="#1e3a8a" stroke-width="7.5" stroke-dasharray="2.4 3.6" fill="none" />
+                  <circle cx="129" cy="104" r="4.3" fill="#f1c27d" />
+                  <circle cx="125" cy="108" r="3.4" fill="#475569" stroke="#1f2937" stroke-width="1" />
+                  <path d="M118 112 Q210 46 300 26" stroke="#2b1d12" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                </g>
               </g>
-              <path d="M6 86 H214" stroke="#4a2a14" stroke-width="6" stroke-linecap="round" />
-              <path d="M8 88 H212 Q204 116 174 124 H50 Q18 118 8 88 Z" fill="url(#cxgWood)" />
-              <path d="M14 99 H206 M24 111 H196" stroke="rgba(0,0,0,.22)" stroke-width="2" />
-              <text x="112" y="108" text-anchor="middle" font-family="Sora, sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="rgba(255,255,255,.88)">SMART</text>
+              <!-- near side of the hull -->
+              <path d="M24 124 Q150 134 288 106 L283 124 Q268 156 230 166 Q150 177 70 170 Q36 162 24 124 Z" fill="url(#cxgWood)" />
+              <path d="M28 136 Q150 148 284 118 M36 148 Q150 160 276 132 M50 160 Q150 170 262 146" stroke="rgba(0,0,0,.24)" stroke-width="1.6" fill="none" />
+              <path d="M30 138 Q150 150 283 120 M40 150 Q150 162 274 134" stroke="rgba(255,220,170,.18)" stroke-width="1" fill="none" />
+              <path d="M26 130 Q150 141 286 112" stroke="#2563ff" stroke-width="4.5" fill="none" />
+              <path d="M27 134.5 Q150 145.5 285 116.5" stroke="#48d6ff" stroke-width="1.6" fill="none" />
+              <g transform="rotate(-5 153 151)"><rect x="118" y="143" width="70" height="17" rx="4" fill="#fdf6e3" stroke="#7a3e18" stroke-width="1.6" /><text x="153" y="155.5" text-anchor="middle" font-family="Sora, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8" fill="#1e3a8a">SMART</text></g>
+              <path d="M24 124 Q150 134 288 106" stroke="#7a3e18" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M26 122.4 Q150 132.2 287 104.4" stroke="#e7a96d" stroke-width="1.4" fill="none" />
+              <path d="M286 108 Q295 94 290 82" stroke="#7a3e18" stroke-width="6" fill="none" stroke-linecap="round" />
+              <path d="M25 124 Q18 112 22 100" stroke="#7a3e18" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M289 112 Q298 130 293 146" stroke="#d4b07a" stroke-width="2.2" fill="none" />
+              <circle cx="293" cy="149" r="3.2" fill="none" stroke="#d4b07a" stroke-width="2" />
+              <!-- a seagull resting on the bow -->
+              <g class="cx-gull">
+                <path d="M258 106 V111 M264 106 V110" stroke="#f59e0b" stroke-width="1.3" />
+                <path d="M252 101 L245 98 L248 104 Z" fill="#64748b" />
+                <ellipse cx="261" cy="101" rx="10" ry="6.2" fill="#fff" />
+                <path d="M254 99 Q263 94 269 101 Q262 104 254 99 Z" fill="#94a3b8" />
+                <g class="cx-gull-head"><circle cx="269.5" cy="94" r="4.8" fill="#fff" /><path d="M273.6 93.6 L280 95 L273.6 96.2 Z" fill="#f59e0b" /><circle cx="271" cy="93" r=".95" fill="#111" /></g>
+              </g>
             </svg>
             <span class="cx-fline"></span>
             <span class="cx-bobber"></span>
             <svg class="cx-hook" viewBox="0 0 12 20"><path d="M6 0 V13 Q6 18 2 17 Q-1 16 1 12" fill="none" stroke="#d6dde8" stroke-width="1.8" stroke-linecap="round" /></svg>
-            <span class="cx-nibble"><svg viewBox="0 0 80 44" width="46" height="26" set:html={fishSvg('tang')} /></span>
+            <span class="cx-nibble"><img src={sea('tang')} width="56" height="36" alt="" loading="lazy" decoding="async" /></span>
           </div>
         </div>
         <div class="cx-wv s4"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(10, 92)} /></svg></div>
@@ -325,18 +354,25 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
           ))}
         </div>
         <div class="cx-fishes" aria-hidden="true">
-          {fish.map((f) => (
-            <span class={`cx-fish${f.rtl ? ' rtl' : ''}`} style={`top:${f.y}%;--dur:${f.dur}s;--dl:${f.dl}s;opacity:${f.o}`}>
-              <span class="cx-fish-bob" style={`--bd:${(2.4 + f.s / 40).toFixed(2)}s`}>
-                <svg viewBox="0 0 80 44" width={f.s} height={Math.round(f.s * 0.55)} set:html={fishSvg(f.t)} />
+          {families.map((f) => (
+            <span class={`cx-fish${f.rtl ? ' rtl' : ''}`} style={`top:${f.y}%;--dur:${f.dur}s;--dl:${f.dl}s;--from:-${f.m[0].w + 40}px;opacity:${f.o}`}>
+              <span class="cx-family" style={`width:${f.m[0].w}px`}>
+                {f.m.map((m, i) => (
+                  <span class={`cx-fish-bob k-${m.k}`} style={`left:${m.x}px;top:${m.y}px;--bd:${(2.2 + i * 0.35).toFixed(2)}s;--wd:${m.k === 'shark' ? 2.4 : 0.9 + i * 0.07}s`}>
+                    <img src={sea(m.k)} width={m.w} height={Math.round(m.w * ratio[m.k])} alt="" loading="lazy" decoding="async" />
+                  </span>
+                ))}
               </span>
             </span>
           ))}
-          <span class="cx-fish cx-school" style="top:50%;--dur:40s;--dl:-22s">
-            <span class="cx-school-in">
-              {school.map(([x, y], i) => (
-                <span class="cx-fish-bob" style={`left:${x}px;top:${y}px;--bd:${(2 + (i % 3) * 0.4).toFixed(1)}s`}><svg viewBox="0 0 80 44" width="30" height="17" set:html={fishSvg('silver')} /></span>
-              ))}
+          <!-- a sea turtle rowing with its flippers -->
+          <span class="cx-fish rtl cx-turtle-lane" style="top:38%;--dur:70s;--dl:-40s;--from:-280px">
+            <span class="cx-turtle">
+              <img class="tf far" src={sea('turtle-front')} width="240" height="112" alt="" loading="lazy" decoding="async" />
+              <img class="tr far" src={sea('turtle-rear')} width="240" height="112" alt="" loading="lazy" decoding="async" />
+              <img class="tb" src={sea('turtle-body')} width="240" height="112" alt="" loading="lazy" decoding="async" />
+              <img class="tr" src={sea('turtle-rear')} width="240" height="112" alt="" loading="lazy" decoding="async" />
+              <img class="tf" src={sea('turtle-front')} width="240" height="112" alt="" loading="lazy" decoding="async" />
             </span>
           </span>
         </div>

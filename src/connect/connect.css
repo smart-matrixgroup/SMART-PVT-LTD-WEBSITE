@@ -391,22 +391,26 @@
 .cx-sky .s3 { animation-duration: 11s; animation-direction: reverse; } .cx-sky .s3 path { fill: #0b63b0; }
 .cx-sky .s4 { animation-duration: 9s; } .cx-sky .s4 path { fill: rgba(11, 99, 176, 0.6); }
 /* the boat drifts a little and rocks on the waves */
-.cx-boat { position: absolute; left: 62%; bottom: 10px; width: 250px; height: 130px; scale: 1.3; transform-origin: 50% 100%; animation: cx-boat-drift 16s ease-in-out infinite alternate; }
+.cx-boat { position: absolute; left: 60%; bottom: -5px; width: 310px; height: 190px; scale: 1.15; transform-origin: 50% 100%; animation: cx-boat-drift 16s ease-in-out infinite alternate; }
 @keyframes cx-boat-drift { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
 .cx-boat-rock { position: relative; width: 100%; height: 100%; transform-origin: 50% 85%; animation: cx-rock 4.2s ease-in-out infinite; }
 @keyframes cx-rock { 0%, 100% { transform: rotate(-2.4deg) translateY(0); } 50% { transform: rotate(2.4deg) translateY(-5px); } }
-.cx-boat-svg { display: block; width: 250px; height: 130px; overflow: visible; }
+.cx-boat-svg { display: block; width: 310px; height: 190px; overflow: visible; }
+.cx-flag { transform-origin: 166px 16px; animation: cx-flag 1.6s ease-in-out infinite alternate; }
+@keyframes cx-flag { from { transform: skewY(-4deg) scaleX(0.96); } to { transform: skewY(4deg) scaleX(1.02); } }
+.cx-gull-head { transform-origin: 268px 97px; animation: cx-gull 6s ease-in-out infinite; }
+@keyframes cx-gull { 0%, 40%, 100% { transform: rotate(0); } 48%, 60% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
 .cx-lamp-glow { animation: cx-flicker 1.8s ease-in-out infinite alternate; }
 @keyframes cx-flicker { from { opacity: 0.55; } to { opacity: 1; } }
 /* every few seconds a fish nibbles and the rod gives a little tug */
-.cx-rod-arm { transform-origin: 103px 64px; animation: cx-tug 5s ease-in-out infinite; }
+.cx-rod-arm { transform-origin: 108px 90px; animation: cx-tug 5s ease-in-out infinite; }
 @keyframes cx-tug { 0%, 44%, 66%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } 56% { transform: rotate(1.5deg); } }
-.cx-fline { position: absolute; left: 236px; top: 8px; width: 1px; height: 300px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(220, 235, 255, 0.4)); }
-.cx-bobber { position: absolute; left: 231.5px; top: 102px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(#ef4444 50%, #fff 50%); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); animation: cx-bobber 5s ease-in-out infinite; }
+.cx-fline { position: absolute; left: 300px; top: 26px; width: 1px; height: 300px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(220, 235, 255, 0.4)); }
+.cx-bobber { position: absolute; left: 295.5px; top: 146px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(#ef4444 50%, #fff 50%); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); animation: cx-bobber 5s ease-in-out infinite; }
 @keyframes cx-bobber { 0%, 44%, 66%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } 56% { transform: translateY(-2px); } }
-.cx-hook { position: absolute; left: 230px; top: 304px; width: 12px; height: 20px; overflow: visible; }
-.cx-nibble { position: absolute; left: 178px; top: 306px; animation: cx-nibble 5s ease-in-out infinite; }
-.cx-nibble svg { display: block; overflow: visible; }
+.cx-hook { position: absolute; left: 294px; top: 322px; width: 12px; height: 20px; overflow: visible; }
+.cx-nibble { position: absolute; left: 234px; top: 322px; animation: cx-nibble 5s ease-in-out infinite; }
+.cx-nibble img { display: block; width: 56px; height: auto; }
 @keyframes cx-nibble { 0%, 100% { transform: translate(-46px, 8px); } 40% { transform: translate(-8px, 0); } 50% { transform: translate(0, 0); } 56% { transform: translate(-14px, 3px); } 75% { transform: translate(-46px, 8px); } }
 
 .cx-sea-body { position: relative; isolation: isolate; overflow: hidden; min-height: 560px; display: grid; place-items: center;
@@ -430,21 +434,31 @@
 @keyframes cx-bell { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.86, 1.08); } 60% { transform: scale(1.04, 0.96); } }
 .cx-jelly-tent { transform-origin: 30px 36px; animation: cx-tent 2.2s ease-in-out var(--dl) infinite; }
 @keyframes cx-tent { 0%, 100% { transform: skewX(0) scaleY(1); } 30% { transform: skewX(5deg) scaleY(0.94); } 60% { transform: skewX(-5deg) scaleY(1.04); } }
-/* fish: each lane is as wide as the sea, so translateX(100%) carries a fish right across it */
+/* photo fish: each lane is as wide as the sea, so translateX(100%) carries a family right across it */
 .cx-fishes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cx-fish { position: absolute; left: 0; width: 100%; animation: cx-swim var(--dur) linear var(--dl) infinite; }
 .cx-fish.rtl { animation-direction: reverse; }
-.cx-fish.rtl svg { transform: scaleX(-1); }
-@keyframes cx-swim { from { transform: translateX(-140px); } to { transform: translateX(calc(100% + 40px)); } }
+@keyframes cx-swim { from { transform: translateX(calc(var(--from, -140px) - 150px)); } to { transform: translateX(calc(100% + 200px)); } }
+.cx-family { position: relative; display: block; height: 1px; }
+.cx-fish.rtl .cx-family, .cx-fish.rtl .cx-turtle { scale: -1 1; }
+.cx-family .cx-fish-bob { position: absolute; }
 .cx-fish-bob { display: inline-block; animation: cx-fish-bob var(--bd) ease-in-out infinite alternate; }
 @keyframes cx-fish-bob { from { translate: 0 -8px; } to { translate: 0 8px; } }
-.cx-fish svg { display: block; overflow: visible; filter: drop-shadow(0 6px 10px rgba(0, 10, 40, 0.35)); }
-.cx-fish-tail { transform-origin: 13px 22px; animation: cx-tail 0.42s ease-in-out infinite alternate; }
-@keyframes cx-tail { from { transform: rotate(-16deg) scaleX(0.88); } to { transform: rotate(16deg) scaleX(1.05); } }
-.cx-fish-pec { transform-origin: 49px 25px; animation: cx-pec 0.6s ease-in-out infinite alternate; }
-@keyframes cx-pec { from { transform: rotate(-22deg); } to { transform: rotate(14deg); } }
-.cx-school-in { position: relative; display: block; width: 120px; height: 60px; }
-.cx-school .cx-fish-bob { position: absolute; }
+/* a gentle turn from side to side reads as a swimming body */
+.cx-fish-bob img { display: block; max-width: none; transform-origin: 60% 50%; animation: cx-wag var(--wd, 1s) ease-in-out infinite alternate; }
+@keyframes cx-wag { from { transform: perspective(500px) rotateY(-16deg) skewY(1.2deg); } to { transform: perspective(500px) rotateY(16deg) skewY(-1.2deg); } }
+.k-shark img { filter: saturate(0.75) brightness(0.88); animation-name: cx-wag-soft; }
+@keyframes cx-wag-soft { from { transform: perspective(900px) rotateY(-9deg); } to { transform: perspective(900px) rotateY(9deg); } }
+/* the turtle rows: front flippers sweep, back flippers kick, the far ones out of step */
+.cx-turtle { position: relative; display: block; width: 240px; height: 112px; animation: cx-fish-bob 3.4s ease-in-out infinite alternate; --bd: 3.4s; }
+.cx-turtle img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cx-turtle .tf { transform-origin: 77.7% 44.4%; animation: cx-row 3.6s ease-in-out infinite; }
+.cx-turtle .tr { transform-origin: 16% 63%; animation: cx-kick 3.6s ease-in-out -1.2s infinite; }
+.cx-turtle .far { filter: brightness(0.55) saturate(0.8); translate: -2% -9%; }
+.cx-turtle .tf.far { animation-delay: -1.8s; }
+.cx-turtle .tr.far { animation-delay: -3s; }
+@keyframes cx-row { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(20deg); } }
+@keyframes cx-kick { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
 /* seaweed and sand */
 .cx-weeds { position: absolute; left: 0; right: 0; bottom: 18px; height: 170px; z-index: -1; pointer-events: none; }
 .cx-weed { position: absolute; bottom: 0; width: 36px; transform-origin: 50% 100%; animation: cx-weed 4s ease-in-out var(--dl) infinite alternate; }
@@ -525,7 +539,9 @@
   .cx-sky { height: 220px; }
   .cx-sky .cx-wv { height: 80px; }
   .cx-moon { left: 8%; top: 70px; width: 40px; height: 40px; }
-  .cx-boat { left: auto; right: 4px; bottom: 4px; scale: 0.68; transform-origin: 100% 100%; }
+  .cx-boat { left: auto; right: 0; bottom: 0; scale: 0.6; transform-origin: 100% 100%; }
+  .cx-family, .cx-turtle { zoom: 0.66; }
+  .k-shark img { width: 260px; height: auto; }
   .cx-jelly:nth-child(3) { display: none; }
   .cx-weed { width: 26px; }
   .cx-foot-tag { font-size: 11px; letter-spacing: 0.14em; }
