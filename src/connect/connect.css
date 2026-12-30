@@ -387,10 +387,10 @@
 @keyframes cx-bird { from { transform: translateX(-60px); } to { transform: translateX(calc(100vw + 60px)); } }
 @keyframes cx-flap { to { transform: scaleY(0.25); } }
 .cx-sky .cx-wv { top: auto; bottom: 0; height: 100px; }
-.cx-sky .s1 { animation-duration: 20s; animation-direction: reverse; } .cx-sky .s1 path { fill: rgba(72, 214, 255, 0.28); }
-.cx-sky .s2 { animation-duration: 15s; } .cx-sky .s2 path { fill: rgba(37, 140, 255, 0.5); }
-.cx-sky .s3 { animation-duration: 11s; animation-direction: reverse; } .cx-sky .s3 path { fill: #0b63b0; }
-.cx-sky .s4 { animation-duration: 9s; } .cx-sky .s4 path { fill: rgba(11, 99, 176, 0.6); }
+.cx-sky .s1 { animation-duration: 20s; animation-direction: reverse; } .cx-sky .s1 path { fill: rgba(140, 225, 255, 0.32); }
+.cx-sky .s2 { animation-duration: 15s; } .cx-sky .s2 path { fill: rgba(56, 170, 238, 0.6); }
+.cx-sky .s3 { animation-duration: 11s; animation-direction: reverse; } .cx-sky .s3 path { fill: #34b8ee; }
+.cx-sky .s4 { animation-duration: 9s; } .cx-sky .s4 path { fill: rgba(52, 184, 238, 0.6); }
 /* the boat drifts a little and rocks on the waves */
 .cx-boat { position: absolute; left: 60%; bottom: -5px; width: 310px; height: 190px; scale: 1; transform-origin: 50% 100%; animation: cx-boat-drift 16s ease-in-out infinite alternate; }
 @keyframes cx-boat-drift { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
@@ -418,12 +418,13 @@
 
 .cx-sea-body { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: grid; place-items: center;
   padding: 36px 20px calc(44px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #0b63b0 0%, #08498a 30%, #063366 62%, #04224a 88%, #03193a 100%); }
+  background: linear-gradient(180deg, #34b8ee 0%, #1e97dc 22%, #1479c5 48%, #1067b2 72%, #1a78b8 100%); }
 /* light from the surface */
 .cx-rays { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-.cx-rays i { position: absolute; top: 0; width: 110px; height: 90%; background: linear-gradient(90deg, transparent, rgba(190, 235, 255, 0.2) 50%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, transparent 85%); mask-image: linear-gradient(180deg, transparent, #000 18%, transparent 85%); transform: skewX(-20deg); transform-origin: top; animation: cx-ray 7s ease-in-out infinite alternate; }
+.cx-rays i { position: absolute; top: 0; width: 110px; height: 90%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26) 50%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, transparent 85%); mask-image: linear-gradient(180deg, transparent, #000 18%, transparent 85%); transform: skewX(-20deg); transform-origin: top; animation: cx-ray 7s ease-in-out infinite alternate; }
 .cx-rays i:nth-child(1) { left: 8%; } .cx-rays i:nth-child(2) { left: 28%; width: 70px; animation-delay: -2s; } .cx-rays i:nth-child(3) { left: 50%; width: 140px; animation-delay: -4s; }
 .cx-rays i:nth-child(4) { left: 70%; width: 60px; animation-delay: -1s; } .cx-rays i:nth-child(5) { left: 86%; animation-delay: -3s; }
+.cx-rays i:nth-child(6) { left: 40%; width: 50px; animation-delay: -5s; } .cx-rays i:nth-child(7) { left: 60%; width: 90px; animation-delay: -2.5s; }
 @keyframes cx-ray { from { opacity: 0.25; transform: skewX(-20deg) scaleX(0.8); } to { opacity: 1; transform: skewX(-14deg) scaleX(1.15); } }
 .cx-bubbles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cx-bubbles i { position: absolute; left: var(--x); bottom: -20px; width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgba(220, 245, 255, 0.6); background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.08) 45%, transparent 70%); animation: cx-bubble var(--d) ease-in var(--dl) infinite; }
@@ -462,25 +463,45 @@
 .cx-turtle .tr.far { animation-delay: -3s; }
 @keyframes cx-row { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(20deg); } }
 @keyframes cx-kick { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
-/* seaweed and sand */
-.cx-weeds { position: absolute; left: 0; right: 0; bottom: 18px; height: 170px; z-index: -1; pointer-events: none; }
-.cx-weed { position: absolute; bottom: 0; width: 36px; transform-origin: 50% 100%; animation: cx-weed 4s ease-in-out var(--dl) infinite alternate; }
-@keyframes cx-weed { from { transform: rotate(-6deg) skewX(-4deg); } to { transform: rotate(6deg) skewX(4deg); } }
-.cx-sand { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: -1; background: radial-gradient(ellipse 60% 100% at 20% 100%, rgba(214, 186, 130, 0.35), transparent 70%), radial-gradient(ellipse 55% 100% at 80% 100%, rgba(214, 186, 130, 0.3), transparent 70%), linear-gradient(180deg, transparent, rgba(196, 168, 112, 0.22)); }
+/* shimmering light from the surface: a seamless tile, slid by exactly one tile so the loop never jumps */
+.cx-caustics { position: absolute; left: 0; right: 0; top: 0; height: 50%; z-index: -3; overflow: hidden; pointer-events: none; opacity: 0.34;
+  -webkit-mask-image: linear-gradient(rgba(0,0,0,.35), #000 14%, transparent); mask-image: linear-gradient(rgba(0,0,0,.35), #000 14%, transparent); }
+.cx-caustics i, .cx-floor-light::before { position: absolute; left: -512px; top: -512px; right: 0; bottom: 0; background: url(/img/connect/sea/caustics.webp) repeat; background-size: 512px 512px; animation: cx-caus 26s linear infinite; }
+.cx-caustics i:nth-child(2) { background-position: 190px 310px; opacity: 0.55; animation-name: cx-caus2; animation-duration: 19s; animation-direction: reverse; }
+@keyframes cx-caus { to { transform: translate(512px, 512px); } }
+@keyframes cx-caus2 { to { transform: translate(512px, 0); } }
+/* far, misty rocks and the sandy floor */
+.cx-reef-far { position: absolute; left: 0; bottom: calc(clamp(80px, 17%, 130px) - 34px); width: 100%; height: 34%; z-index: -2; pointer-events: none; }
+.cx-floor { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(80px, 17%, 130px); z-index: -2; pointer-events: none; }
+.cx-floor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cx-floor-light { position: absolute; inset: 0; overflow: hidden; opacity: 0.55; -webkit-mask-image: linear-gradient(transparent 10%, #000 45%); mask-image: linear-gradient(transparent 10%, #000 45%); }
+.cx-floor-light::before { content: ''; animation-duration: 30s; }
+/* far-off schools of tiny fish */
+.cx-schools { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.cx-tiny { display: block; fill: #0c4a86; opacity: 0.45; }
+.cx-fish.rtl .cx-tiny { scale: -1 1; }
+/* coral reefs in the bottom corners, in front of the fish */
+.cx-reef { position: absolute; bottom: 0; z-index: 0; width: clamp(230px, 31vw, 450px); height: auto; overflow: visible; pointer-events: none; }
+.cx-reef-l { left: 0; }
+.cx-reef-r { right: 0; }
+.rf-sway { animation: rf-sway 5s ease-in-out var(--sd, 0s) infinite alternate; }
+@keyframes rf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.rf-weed { animation-name: rf-weed; animation-duration: 3.4s; }
+@keyframes rf-weed { from { transform: rotate(-7deg) skewX(-3deg); } to { transform: rotate(7deg) skewX(3deg); } }
 /* footer content floats in the water */
-.cx-foot-in { position: relative; max-width: 620px; text-align: center; color: #e6f3ff; }
+.cx-foot-in { position: relative; z-index: 1; max-width: 620px; text-align: center; color: #fff; text-shadow: 0 1px 10px rgba(0, 30, 70, 0.55); }
 /* a soft shadow of deeper water behind the text, so passing fish never hide it */
-.cx-foot-in::before { content: ""; position: absolute; inset: -50px -80px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 30, 70, 0.72), rgba(4, 30, 70, 0.4) 60%, transparent); pointer-events: none; }
+.cx-foot-in::before { content: ""; position: absolute; inset: -50px -80px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 42, 96, 0.62), rgba(6, 42, 96, 0.34) 60%, transparent); pointer-events: none; }
 .cx-foot-logo { display: inline-flex; align-items: center; gap: 10px; }
 .cx-foot-logo img:first-child { width: 56px; filter: drop-shadow(0 0 16px rgba(72, 214, 255, 0.6)); }
 .cx-foot-word { width: 140px; }
-.cx-foot-tag { margin-top: 10px; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #a9dcff; }
+.cx-foot-tag { margin-top: 10px; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: #e0f4ff; }
 .cx-foot-site { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; padding: 11px 20px; border-radius: 999px; font-family: var(--display); font-size: 15px; font-weight: 600; color: #04122e; background: #fff; box-shadow: 0 16px 34px -14px rgba(0, 10, 40, 0.7); transition: transform 0.3s var(--ease); }
 .cx-foot-site:hover { transform: translateY(-2px) scale(1.03); }
 .cx-foot-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 22px; font-size: 15px; font-weight: 600; }
 .cx-foot-contact a:hover { color: #fff; text-decoration: underline; }
 .cx-foot-contact span { color: #6fb6ff; }
-.cx-foot-copy { margin-top: 8px; font-size: 13px; color: #b5d4f0; }
+.cx-foot-copy { margin-top: 8px; font-size: 13px; color: #e6f3ff; }
 
 /* floating advert pill */
 .cx-float {
@@ -546,7 +567,7 @@
   .cx-family, .cx-turtle { zoom: 0.66; }
   .k-shark img { width: 260px; height: auto; }
   .cx-jelly:nth-child(3) { display: none; }
-  .cx-weed { width: 26px; }
+  .cx-reef { width: 46vw; }
   .cx-foot-tag { font-size: 11px; letter-spacing: 0.14em; }
   .cx-foot-word { width: 116px; }
   .cx-foot-logo img:first-child { width: 48px; }

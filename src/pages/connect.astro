@@ -6,6 +6,7 @@ import Layout from '../connect/ConnectLayout.astro';
 import { SITE_URL, company } from '../data/site';
 import { socials, glyph, journey, sitePoints } from '../connect/data';
 import { boatSvg } from '../connect/boat';
+import { reefLeft, reefRight, reefFar, sandPath } from '../connect/reef';
 
 const title = 'Follow SMART [PVT] LTD on social media | Facebook, Instagram, TikTok and more';
 const description =
@@ -35,10 +36,19 @@ const jellies = [
   { x: 9, y: 34, s: 54, dl: 0 }, { x: 84, y: 22, s: 40, dl: -2.6 }, { x: 70, y: 58, s: 30, dl: -1.3 },
 ];
 const stars = [[6, 20], [18, 46], [31, 12], [44, 34], [57, 16], [73, 40], [88, 14], [95, 50]];
-const bubbles = Array.from({ length: 16 }, (_, i) => ({ x: (i * 37 + 7) % 100, s: 5 + ((i * 7) % 10), d: 7 + ((i * 5) % 7), dl: -((i * 1.7) % 9) }));
-const weeds = [
-  { x: 2, h: 150, c: '#14b8a6', dl: 0 }, { x: 5.5, h: 100, c: '#22c55e', dl: -1.2 }, { x: 9, h: 130, c: '#0d9488', dl: -0.6 },
-  { x: 88, h: 120, c: '#22c55e', dl: -0.9 }, { x: 92, h: 160, c: '#14b8a6', dl: -1.6 }, { x: 96, h: 105, c: '#0d9488', dl: -0.3 },
+// far-off schools: tiny dark fish, drawn as one shape each
+const tiny = (n: number, seed: number) => Array.from({ length: n }, (_, i) => {
+  const x = ((i * 37 + seed * 11) % 90), y = ((i * 23 + seed * 7) % 34);
+  return `<path d="M${x} ${y} q5 -3 10 0 l4 -2.6 v5.2 l-4 -2.6 q-5 3 -10 0z"/>`;
+}).join('');
+const schools = [
+  { y: 20, dur: 70, dl: -10, rtl: false, svg: tiny(14, 1) },
+  { y: 44, dur: 90, dl: -50, rtl: true, svg: tiny(11, 2) },
+];
+const bubbles = [
+  ...Array.from({ length: 14 }, (_, i) => ({ x: (i * 37 + 7) % 100, s: 5 + ((i * 7) % 10), d: 7 + ((i * 5) % 7), dl: -((i * 1.7) % 9) })),
+  ...Array.from({ length: 8 }, (_, i) => ({ x: 7 + (i % 2) * 1.4, s: 4 + (i % 3) * 2, d: 5 + (i % 4), dl: -i * 0.75 })),
+  ...Array.from({ length: 8 }, (_, i) => ({ x: 90 + (i % 2) * 1.2, s: 4 + (i % 3) * 2, d: 5.5 + (i % 3), dl: -i * 0.8 })),
 ];
 const facts = [
   { k: 'Founded', v: company.registration.incorporated },
@@ -260,7 +270,18 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
       </div>
 
       <div class="cx-sea-body" data-anim>
-        <div class="cx-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cx-caustics" aria-hidden="true"><i></i><i></i></div>
+        <div class="cx-rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="cx-reef-far" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={reefFar} />
+        <div class="cx-floor" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><defs><linearGradient id="cxgSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d39c" /><stop offset="1" stop-color="#f6e6bd" /></linearGradient></defs><path d={sandPath} fill="url(#cxgSand)" /></svg>
+          <i class="cx-floor-light"></i>
+        </div>
+        <div class="cx-schools" aria-hidden="true">
+          {schools.map((c) => (
+            <span class={`cx-fish${c.rtl ? ' rtl' : ''}`} style={`top:${c.y}%;--dur:${c.dur}s;--dl:${c.dl}s;--from:-120px`}><svg class="cx-tiny" viewBox="0 0 110 40" width="110" height="40" set:html={c.svg} /></span>
+          ))}
+        </div>
         <div class="cx-bubbles" aria-hidden="true">
           {bubbles.map((u) => (<i style={`--x:${u.x}%;--s:${u.s}px;--d:${u.d}s;--dl:${u.dl}s`}></i>))}
         </div>
@@ -308,12 +329,8 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
             </span>
           </span>
         </div>
-        <div class="cx-weeds" aria-hidden="true">
-          {weeds.map((w) => (
-            <svg class="cx-weed" viewBox="0 0 40 160" preserveAspectRatio="none" style={`left:${w.x}%;height:${w.h}px;--dl:${w.dl}s`}><path d="M20 160 C6 130 34 110 18 80 S30 30 20 0" fill="none" stroke={w.c} stroke-width="7" stroke-linecap="round" /><path d="M20 160 C30 135 10 120 24 95" fill="none" stroke={w.c} stroke-width="5" stroke-linecap="round" opacity=".7" /></svg>
-          ))}
-        </div>
-        <div class="cx-sand" aria-hidden="true"></div>
+        <svg class="cx-reef cx-reef-l" viewBox="0 0 460 300" aria-hidden="true" set:html={reefLeft} />
+        <svg class="cx-reef cx-reef-r" viewBox="0 0 460 320" aria-hidden="true" set:html={reefRight} />
 
         <div class="cx-foot-in">
           <a class="cx-foot-logo" href={official} aria-label="SMART [PVT] LTD official website">
