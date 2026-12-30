@@ -50,6 +50,10 @@ const bubbles = [
   ...Array.from({ length: 8 }, (_, i) => ({ x: 7 + (i % 2) * 1.4, s: 4 + (i % 3) * 2, d: 5 + (i % 4), dl: -i * 0.75 })),
   ...Array.from({ length: 8 }, (_, i) => ({ x: 90 + (i % 2) * 1.2, s: 4 + (i % 3) * 2, d: 5.5 + (i % 3), dl: -i * 0.8 })),
 ];
+const weeds = [
+  { x: 1.5, h: 150, c: '#16a34a', dl: 0 }, { x: 5, h: 105, c: '#22c55e', dl: -1.2 }, { x: 15, h: 120, c: '#15803d', dl: -0.6 },
+  { x: 84, h: 115, c: '#22c55e', dl: -0.9 }, { x: 93, h: 160, c: '#16a34a', dl: -1.6 }, { x: 97.5, h: 100, c: '#4ade80', dl: -0.3 },
+];
 const facts = [
   { k: 'Founded', v: company.registration.incorporated },
   { k: 'Registration', v: company.registration.number },
@@ -259,6 +263,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
         <div class="cx-wv s3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={wave(14, 80)} /></svg></div>
         <div class="cx-boat">
           <div class="cx-boat-rock">
+            <span class="cx-lamp"></span>
             <svg class="cx-boat-svg" viewBox="0 0 310 190" width="310" height="190" set:html={boatSvg} />
             <span class="cx-fline"></span>
             <span class="cx-bobber"></span>
@@ -328,6 +333,11 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
               <img class="tf" src={sea('turtle-front')} width="240" height="112" alt="" loading="lazy" decoding="async" />
             </span>
           </span>
+        </div>
+        <div class="cx-weeds" aria-hidden="true">
+          {weeds.map((w) => (
+            <svg class="cx-weed" viewBox="0 0 40 160" preserveAspectRatio="none" style={`left:${w.x}%;height:${w.h}px;--dl:${w.dl}s`}><path d="M20 160 C6 130 34 110 18 80 S30 30 20 0 C34 34 22 84 40 110 C30 130 26 146 30 160 Z" fill={w.c} /><path d="M20 160 C16 120 26 90 20 40" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none" /></svg>
+          ))}
         </div>
         <svg class="cx-reef cx-reef-l" viewBox="0 0 460 300" aria-hidden="true" set:html={reefLeft} />
         <svg class="cx-reef cx-reef-r" viewBox="0 0 460 320" aria-hidden="true" set:html={reefRight} />

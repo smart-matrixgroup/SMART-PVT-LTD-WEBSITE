@@ -397,17 +397,10 @@
 .cx-boat-rock { position: relative; width: 100%; height: 100%; transform-origin: 50% 85%; animation: cx-rock 4.2s ease-in-out infinite; }
 @keyframes cx-rock { 0%, 100% { transform: rotate(-2.4deg) translateY(0); } 50% { transform: rotate(2.4deg) translateY(-5px); } }
 .cx-boat-svg { display: block; width: 310px; height: 190px; overflow: visible; }
-.cx-flag { transform-origin: 166px 16px; animation: cx-flag 1.6s ease-in-out infinite alternate; }
-@keyframes cx-flag { from { transform: skewY(-4deg) scaleX(0.96); } to { transform: skewY(4deg) scaleX(1.02); } }
-.cx-gull-head { transform-origin: 268px 97px; animation: cx-gull 6s ease-in-out infinite; }
-@keyframes cx-gull { 0%, 40%, 100% { transform: rotate(0); } 48%, 60% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
-.cx-ribbon { transform-origin: 86px 61px; animation: cx-ribbon 1.4s ease-in-out infinite alternate; }
-@keyframes cx-ribbon { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
-.cx-lamp-glow { animation: cx-flicker 1.8s ease-in-out infinite alternate; }
+/* the lantern glow lives outside the boat drawing, so animating it never redraws the boat */
+.cx-lamp { position: absolute; left: 17px; top: 66px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 120, 0.85), rgba(255, 183, 3, 0)); pointer-events: none; animation: cx-flicker 1.8s ease-in-out infinite alternate; }
 @keyframes cx-flicker { from { opacity: 0.55; } to { opacity: 1; } }
 /* every few seconds a fish nibbles and the rod gives a little tug */
-.cx-rod-arm { transform-origin: 108px 90px; animation: cx-tug 5s ease-in-out infinite; }
-@keyframes cx-tug { 0%, 44%, 66%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } 56% { transform: rotate(1.5deg); } }
 .cx-fline { position: absolute; left: 300px; top: 26px; width: 1px; height: 230px; background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(220, 235, 255, 0.4)); }
 .cx-bobber { position: absolute; left: 295.5px; top: 146px; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(#ef4444 50%, #fff 50%); box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); animation: cx-bobber 5s ease-in-out infinite; }
 @keyframes cx-bobber { 0%, 44%, 66%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } 56% { transform: translateY(-2px); } }
@@ -433,7 +426,7 @@
 .cx-jellies { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .cx-jelly { position: absolute; animation: cx-jelly-drift 9s ease-in-out var(--dl) infinite alternate; }
 @keyframes cx-jelly-drift { from { transform: translate(0, 24px); } to { transform: translate(18px, -44px); } }
-.cx-jelly svg { display: block; overflow: visible; filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.55)); }
+.cx-jelly svg { display: block; overflow: visible; }
 .cx-jelly-bell { transform-origin: 30px 4px; animation: cx-bell 2.2s ease-in-out var(--dl) infinite; }
 @keyframes cx-bell { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.86, 1.08); } 60% { transform: scale(1.04, 0.96); } }
 .cx-jelly-tent { transform-origin: 30px 36px; animation: cx-tent 2.2s ease-in-out var(--dl) infinite; }
@@ -480,14 +473,14 @@
 .cx-schools { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .cx-tiny { display: block; fill: #0c4a86; opacity: 0.45; }
 .cx-fish.rtl .cx-tiny { scale: -1 1; }
+/* swaying seaweed: separate little drawings, so moving them is cheap */
+.cx-weeds { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; z-index: 0; pointer-events: none; }
+.cx-weed { position: absolute; bottom: 0; width: 30px; transform-origin: 50% 100%; animation: cx-weed 4s ease-in-out var(--dl) infinite alternate; }
+@keyframes cx-weed { from { transform: rotate(-7deg) skewX(-4deg); } to { transform: rotate(7deg) skewX(4deg); } }
 /* coral reefs in the bottom corners, in front of the fish */
 .cx-reef { position: absolute; bottom: 0; z-index: 0; width: clamp(230px, 31vw, 450px); height: auto; overflow: visible; pointer-events: none; }
 .cx-reef-l { left: 0; }
 .cx-reef-r { right: 0; }
-.rf-sway { animation: rf-sway 5s ease-in-out var(--sd, 0s) infinite alternate; }
-@keyframes rf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-.rf-weed { animation-name: rf-weed; animation-duration: 3.4s; }
-@keyframes rf-weed { from { transform: rotate(-7deg) skewX(-3deg); } to { transform: rotate(7deg) skewX(3deg); } }
 /* footer content floats in the water */
 .cx-foot-in { position: relative; z-index: 1; max-width: 620px; text-align: center; color: #fff; text-shadow: 0 1px 10px rgba(0, 30, 70, 0.55); }
 /* a soft shadow of deeper water behind the text, so passing fish never hide it */

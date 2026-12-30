@@ -93,7 +93,6 @@ ${seat(0.66, 0.07)}
 <circle cx="165" cy="7" r="2.4" fill="#d4a24c"/>
 
 <!-- lantern on the stern -->
-<circle class="cx-lamp-glow" cx="45" cy="94" r="24" fill="url(#cxgLamp)"/>
 <path d="M34 120 V82 M34 84 H45" stroke="#3b2210" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 <path d="M45 84 V87" stroke="#3b2210" stroke-width="1.2"/>
 <path d="M40.5 88 H49.5 L48.5 101 H41.5 Z" fill="#ffe08a" stroke="#2a1a0c" stroke-width="1.3"/>
