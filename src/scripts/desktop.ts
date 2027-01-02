@@ -56,7 +56,9 @@ function initNav(root: HTMLElement) {
   // keep the nav visible right after a menu jump
   nav.addEventListener('click', () => { holdUntil = performance.now() + 1500; nav.classList.remove('hide'); });
   nav.addEventListener('focusin', () => nav.classList.remove('hide'));
-  addEventListener('scroll', onScroll, { passive: true });
+  // read scrollY once per frame, in the frame: reading it inside every scroll event forced an extra full style pass each time
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
   onScroll();
 
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]')];
@@ -232,9 +234,19 @@ function initOrbit(root: HTMLElement) {
     }
     return d;
   };
-  const NS = 'http://www.w3.org/2000/svg';
+  // sparks are small HTML layers over the stage, moved with transform: moving circles inside the
+  // ring SVGs made the browser repaint both (glow filters included) on every frame
   const SPARKS = 5;
-  const sparks: SVGCircleElement[] = [];
+  const sparks: HTMLElement[] = [];
+  const sparkFront: boolean[] = [];
+  for (let i = 0; i < SPARKS; i++) {
+    const c = document.createElement('i');
+    c.className = i % 2 ? 'spark sm' : 'spark';
+    c.setAttribute('aria-hidden', 'true');
+    stage.appendChild(c);
+    sparks.push(c);
+    sparkFront.push(false);
+  }
   const draw = () => {
     W = stage.clientWidth;
     H = stage.clientHeight;
@@ -246,13 +258,6 @@ function initOrbit(root: HTMLElement) {
       svg.innerHTML =
         `<path class="ol ol-outer" d="${arc(from, RX * 1.07, RY * 1.32, tilt - 0.05)}"/>` +
         `<path class="ol ol-main" d="${arc(from, RX, RY)}"/>`;
-    }
-    sparks.length = 0;
-    for (let i = 0; i < SPARKS; i++) {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('class', 'spark');
-      c.setAttribute('r', i % 2 ? '2' : '2.8');
-      sparks.push(c);
     }
   };
   draw();
@@ -318,11 +323,11 @@ function initOrbit(root: HTMLElement) {
           const a = t * (0.5 + i * 0.07) + (i / sparks.length) * Math.PI * 2;
           const [x, y] = pt(a, RX, RY);
           const s = sparks[i];
-          const host = Math.sin(a) > 0 ? frontSvg : backSvg;
-          if (host && s.parentNode !== host) host.appendChild(s);
-          s.setAttribute('cx', x.toFixed(1));
-          s.setAttribute('cy', y.toFixed(1));
-          s.style.opacity = String(0.35 + 0.65 * ((Math.sin(a) + 1) / 2));
+          const front = Math.sin(a) > 0;
+          // in front of the head on the near side of the ring, behind it on the far side
+          if (front !== sparkFront[i] || !s.style.zIndex) { sparkFront[i] = front; s.style.zIndex = front ? '16' : '6'; }
+          s.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          s.style.opacity = String((0.35 + 0.65 * ((Math.sin(a) + 1) / 2)) * e);
         }
       }
       if (hero) {
@@ -473,12 +478,16 @@ function initSteps(root: HTMLElement) {
   const steps = root.querySelector<HTMLElement>('[data-steps]');
   if (!steps) return;
   const line = steps.querySelector<HTMLElement>('.steps-line span')!;
+  // measured once per frame, and only while the steps are near the screen (it read the layout on every scroll event)
+  let near = false, queued = false, prev = '';
   const update = () => {
+    queued = false;
     const r = steps.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / (innerHeight * 0.5)));
-    line.style.setProperty('--p', p.toFixed(3));
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / (innerHeight * 0.5))).toFixed(3);
+    if (p !== prev) line.style.setProperty('--p', (prev = p));
   };
-  addEventListener('scroll', update, { passive: true });
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) update(); }, { rootMargin: '200px 0px' }).observe(steps);
+  addEventListener('scroll', () => { if (near && !queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 }
 

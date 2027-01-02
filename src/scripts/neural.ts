@@ -11,12 +11,14 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer: WebGLRenderer;
   try {
-    // full-hero canvas: skip MSAA on sharp screens and keep the pixel ratio modest, so weaker GPUs stay smooth
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: devicePixelRatio < 1.5, powerPreference: 'high-performance' });
+    // full-hero canvas behind glass panels: no MSAA (the glow points are soft anyway), so laptop GPUs keep up
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
   } catch {
     return; // no WebGL: the CSS glow and DOM orbit still carry the hero
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+  // the halo is soft light, so it is drawn at a lower resolution and scaled up by the browser:
+  // about a third of the pixels of the old canvas, which is what made the home page stutter
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1) * 0.8);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 100);
@@ -199,6 +201,9 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
 
   let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+  // hold the halo still while the page scrolls, so scrolling gets the whole frame budget
+  let scrollingUntil = 0;
+  addEventListener('scroll', () => { scrollingUntil = performance.now() + 180; }, { passive: true });
 
   const t0 = performance.now();
   const render = (now: number) => {
@@ -223,16 +228,20 @@ export function startNeural(canvas: HTMLCanvasElement, stage?: HTMLElement | nul
     renderer.render(scene, camera);
   };
 
-  canvas.classList.add('on');
-  if (reduce) {
-    render(t0 + 4000);
-    return;
-  }
-  // the halo moves slowly, so 30 fps looks the same and halves the GPU work
-  let lastDraw = 0;
-  const loop = (now: number) => {
-    if (visible && !document.hidden && now - lastDraw >= 32) { lastDraw = now; render(now); }
+  const begin = () => {
+    canvas.classList.add('on');
+    if (reduce) {
+      render(t0 + 4000);
+      return;
+    }
+    // the halo moves slowly, so 30 fps looks the same and halves the GPU work
+    let lastDraw = 0;
+    const loop = (now: number) => {
+      if (visible && !document.hidden && now > scrollingUntil && now - lastDraw >= 32) { lastDraw = now; render(now); }
+      requestAnimationFrame(loop);
+    };
     requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+  // compile the shaders off the main thread first, so the first frame does not freeze the page
+  renderer.compileAsync(scene, camera).then(begin, begin);
 }

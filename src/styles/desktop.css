@@ -254,8 +254,9 @@
   transition: opacity 0.6s var(--ease-out), scale 0.9s var(--ease-out);
 }
 .ready .head-wrap { opacity: 1; scale: 1; }
-.head-wrap picture { display: contents; }
-.head { width: 100%; height: 100%; object-fit: contain; animation: float 7s ease-in-out infinite; filter: drop-shadow(0 30px 60px rgba(4,8,23,0.6)); }
+/* the picture floats, the head inside it keeps its shadow: the 60px drop-shadow is drawn once, not on every frame of the float */
+.head-wrap picture { display: block; width: 100%; height: 100%; animation: float 7s ease-in-out infinite; }
+.head { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(4,8,23,0.6)); }
 @keyframes float { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
 .head-glow {
   position: absolute; inset: 8%; border-radius: 50%;
@@ -1112,10 +1113,13 @@
 .orbit-lines .ol-main { stroke: rgba(110,190,255,0.75); stroke-width: 1.4; filter: drop-shadow(0 0 4px rgba(72,170,255,0.9)); }
 .orbit-lines .ol-outer { stroke: rgba(110,170,255,0.32); stroke-width: 1; }
 .orbit-lines.back .ol-main { stroke: rgba(110,190,255,0.4); }
-.orbit-lines .spark { fill: #e8f8ff; filter: drop-shadow(0 0 4px #48d6ff) drop-shadow(0 0 10px #2f6bff); }
+/* sparks are their own small layers (moved with transform), so the ring lines are not repainted every frame */
+.spark { position: absolute; left: 0; top: 0; width: 5.6px; height: 5.6px; margin: -2.8px 0 0 -2.8px; border-radius: 50%; background: #e8f8ff; box-shadow: 0 0 4px 1px #48d6ff, 0 0 10px 2px #2f6bff; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.spark.sm { width: 4px; height: 4px; margin: -2px 0 0 -2px; }
 
 /* Pills: glass capsules with a glowing icon ring */
 .hero-poster .orbit-node {
+  -webkit-backdrop-filter: none; backdrop-filter: none; /* the pill is almost opaque: a moving glass blur over the animated sky cost a lot and showed nothing */
   gap: 9px; padding: 5px 15px 5px 5px; font-size: 13px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.6); letter-spacing: 0.005em;
   background: linear-gradient(180deg, rgba(22,38,94,0.92), rgba(6,12,36,0.94));
   box-shadow: inset 0 0 0 1px rgba(120,190,255,0.45), inset 0 1px 0 rgba(255,255,255,0.08), 0 0 24px -6px rgba(47,107,255,0.55), 0 14px 30px -14px rgba(0,0,0,0.8);
@@ -1213,7 +1217,9 @@ html:lang(ta) .desktop.ready .hero-poster h1.hero-kicker, html:lang(si) .desktop
 .hero-poster .hz-scene { transform: translateY(calc(var(--sp) * -6%)) scale(calc(1 + var(--sp) * 0.55)); }
 .hero-poster .hero-stars, .hero-poster .hero-shoot { opacity: calc(1 - var(--sp) * 1.2); }
 .hero-poster::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(40px + var(--sp) * 300px); z-index: 30; pointer-events: none;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 340px; z-index: 30; pointer-events: none;
+  /* grows with a transform (40px at the top, 340px when the hero has left): changing its height re-laid and repainted it on every scroll frame */
+  transform-origin: 50% 100%; transform: scaleY(calc((40 + var(--sp) * 300) / 340));
   background: linear-gradient(180deg, rgba(4,8,23,0), #040817 92%);
 }
 
